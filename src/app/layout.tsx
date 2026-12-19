@@ -3,7 +3,7 @@ import { Teko } from "next/font/google";
 import "./globals.css";
 
 const teko = Teko({
-  subsets: ["latin"],
+  subsets: ["latin", "devanagari"],
   weight: ["300", "400", "500", "600", "700"],
   variable: "--font-teko",
   display: "swap",

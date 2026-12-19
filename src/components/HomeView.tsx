@@ -25,63 +25,81 @@ type HomeViewProps = {
 };
 
 const STRIP_ITEMS = [
-  "Shudh",
-  "Satvik",
-  "Pavitra",
-  "Made with devotion",
-  "Handpicked for your altar",
-  "Cash on delivery across India",
+  "Shudh desi ghee",
+  "Asli til ka tel",
+  "Halki lavender dhoop",
+  "Bhimseni kapoor",
+  "Cash on Delivery",
+  "₹499 se upar free delivery",
 ];
 
 const PILLARS = [
-  { icon: Flame, title: "Shudh", text: "Pure ingredients, chosen with care." },
-  { icon: Leaf, title: "Satvik", text: "Made for sacred, daily rituals." },
-  { icon: HeartHandshake, title: "Pavitra", text: "Packed to stay fresh and pure." },
+  { icon: Flame, title: "Shudh", text: "Bina milawat, bina shortcut." },
+  { icon: Leaf, title: "Satvik", text: "Roz ki puja ke liye banaya gaya." },
+  { icon: HeartHandshake, title: "Pavitra", text: "Aise pack kiya, jaise ghar ke liye." },
 ];
 
 const PROMISES = [
   {
     icon: Leaf,
-    title: "Pure by nature",
-    text: "Ghee, til oil and camphor chosen for their purity, so every offering feels complete.",
+    title: "Ghee me milawat nahi",
+    text: "Shudh desi ghee hi jar me bharte hain. Na koi mix, na koi bahana.",
   },
   {
     icon: Flame,
-    title: "Made with devotion",
-    text: "Every batch is prepared with care and respect for the traditions you hold close.",
+    title: "Kapoor poora jal jata hai",
+    text: "Bhimseni kapoor aakhri rakh tak jalta hai. Thali me kuch bacha nahi rehta.",
   },
   {
     icon: Sparkles,
-    title: "A fragrance for every prayer",
-    text: "From the warmth of ghee to calming lavender, find the right essence for each ritual.",
+    title: "Halki khushbu, kam dhua",
+    text: "Lavender dhoop tez nahi hai — bas itni ki poora kamra shaant ho jaye.",
   },
   {
     icon: PackageCheck,
-    title: "Packed with care",
-    text: "Sealed jars and pouches keep the freshness, aroma and purity intact until it reaches you.",
+    title: "Packing jaise apne liye",
+    text: "Har jar aur pouch achhe se band. Raaste me kuch leak nahi, kuch toota nahi.",
+  },
+];
+
+const THOUGHTS = [
+  {
+    title: "Diya jalane se pehle",
+    quote: "Haath dho lo, mann halka karo. Diya jalana ek kaam nahi, din ki shuruaat hai.",
+    note: "Subah ka pehla diya — ek minute ki baat hai, par poore din ka mahaul badal deta hai.",
+  },
+  {
+    title: "Shaam ki dhoop",
+    quote: "Dhoop tez nahi, bas itni ho ki kamre ko shaant kar de.",
+    note: "Aarti se pehle lavender dhoop jalao. Poore ghar me ek halki si mehak reh jaati hai.",
+  },
+  {
+    title: "Aarti ke baad",
+    quote: "Kapoor poora jal jaye, to mann me bhi ek saaf-pan sa aa jata hai.",
+    note: "Thoda sa Bhimseni kapoor kaafi hai. Na rakh, na dhua — bas shaanti.",
   },
 ];
 
 const FAQS = [
   {
-    q: "Is Deepamrit Pooja Til Oil edible?",
-    a: "No. Pooja Til Oil is made for diya and puja rituals only. It is non-edible and should not be consumed.",
+    q: "Kya Pooja Til Oil khane ke liye hai?",
+    a: "Nahi. Pooja Til Oil sirf diya aur puja ke liye hai. Ise khana nahi chahiye.",
   },
   {
-    q: "How do I store my puja essentials?",
-    a: "Keep ghee and til oil in a cool, dry place, away from sunlight. Store camphor and dhoop sticks in their resealable packs, away from heat and open flames.",
+    q: "Samaan ko kaise store karein?",
+    a: "Ghee aur til oil ko thandi, sookhi jagah par dhoop se door rakhein. Kapoor aur dhoop sticks ko unke band pouch ya jar me, garmi aur aag se door rakhein.",
   },
   {
-    q: "How long does delivery take?",
-    a: "Orders are usually dispatched within 2 working days. Delivery takes about 4–7 working days, depending on your PIN code.",
+    q: "Delivery me kitna time lagta hai?",
+    a: "Order 1–2 working days me dispatch ho jata hai. Delivery PIN code ke hisaab se 3–7 din me pahunch jaati hai.",
   },
   {
-    q: "What payment options are available?",
-    a: "You can choose cash on delivery at checkout. Pay for your order when it reaches your door.",
+    q: "Payment kaise hota hai?",
+    a: "Cash on Delivery hai. Samaan ghar aane par doorstep par hi pay karna hai.",
   },
   {
-    q: "Do you take bulk or festive orders?",
-    a: "Yes. For bulk, gifting or festive requirements, send us a message on the contact page and our team will get back to you.",
+    q: "Bulk ya festival ke liye order lete ho?",
+    a: "Haan. Function, gifting ya bulk order ke liye WhatsApp ya contact page se message karein. Hum jaldi reply karte hain.",
   },
 ];
 
@@ -170,11 +188,11 @@ export default function HomeView({ products, settings }: HomeViewProps) {
 
             <motion.div variants={fadeUp} className="mt-9 flex flex-wrap justify-center gap-3 lg:justify-start">
               <Link href="/shop" className="btn btn-primary">
-                Explore the collection
+                Samaan dekho
                 <ArrowRight className="h-4 w-4" aria-hidden />
               </Link>
               <Link href="/about" className="btn btn-outline">
-                Our story
+                Hamari kahani
                 <ArrowUpRight className="h-4 w-4" aria-hidden />
               </Link>
             </motion.div>
@@ -333,21 +351,21 @@ export default function HomeView({ products, settings }: HomeViewProps) {
         <div className="container-x">
           <div className="flex flex-col gap-6 md:flex-row md:items-end md:justify-between">
             <Reveal className="max-w-2xl">
-              <p className="eyebrow">The collection</p>
+              <p className="eyebrow">Puja ka saaman</p>
               <h2 className="display-title mt-4 text-[2.6rem] text-espresso sm:text-5xl lg:text-[3.6rem]">
-                Ritual essentials, <em className="text-saffron">reimagined.</em>
+                Ghee se aarti tak, <em className="text-saffron">sab kuch shudh.</em>
               </h2>
             </Reveal>
             <Reveal delay={0.1} className="max-w-sm md:text-right">
               <p className="text-sm leading-relaxed text-clay">
-                Four quiet essentials for a more mindful puja — each one chosen for purity, aroma and the simple joy
-                of a daily ritual.
+                Chaar hi cheezein hain, kyunki roz ki puja me isse zyada chahiye bhi nahi. Shudh ghee, til oil,
+                lavender dhoop aur Bhimseni kapoor — sab ghar ke mandir ke liye chun kar rakhe hain.
               </p>
               <Link
                 href="/shop"
                 className="link-underline mt-4 text-[12px] font-bold tracking-[0.14em] text-espresso uppercase hover:text-saffron"
               >
-                View all products
+                Saara saaman dekho
                 <ArrowUpRight className="h-3.5 w-3.5" aria-hidden />
               </Link>
             </Reveal>
@@ -363,8 +381,8 @@ export default function HomeView({ products, settings }: HomeViewProps) {
             </div>
           ) : (
             <div className="mt-12 rounded-3xl border border-dashed border-espresso/15 bg-ivory px-6 py-16 text-center">
-              <p className="font-display text-3xl font-semibold text-espresso">New essentials are on their way.</p>
-              <p className="mt-2 text-sm text-clay">Please check back soon.</p>
+              <p className="font-display text-3xl font-semibold text-espresso">Naya saaman jald aa raha hai.</p>
+              <p className="mt-2 text-sm text-clay">Thoda time baad phir dekh lena.</p>
             </div>
           )}
 
@@ -376,9 +394,38 @@ export default function HomeView({ products, settings }: HomeViewProps) {
             <span className="hidden h-1 w-1 rounded-full bg-gold sm:block" />
             <span>Cash on delivery</span>
             <span className="hidden h-1 w-1 rounded-full bg-gold sm:block" />
-            <span>Sealed for freshness</span>
+            <span>Achhe se sealed packing</span>
           </Reveal>
         </div>
+      </section>
+
+      {/* ---------------------------------------------------------------- */}
+      {/* Shloka                                                           */}
+      {/* ---------------------------------------------------------------- */}
+      <section className="relative overflow-hidden border-y border-gold/25 bg-sand py-12 md:py-16">
+        <div className="pointer-events-none absolute -top-20 -right-16 h-72 w-72 opacity-40">
+          <div className="mandala absolute inset-0" />
+        </div>
+        <div className="pointer-events-none absolute -bottom-20 -left-16 h-72 w-72 opacity-40">
+          <div className="mandala absolute inset-0" />
+        </div>
+        <Reveal className="container-x relative text-center">
+          <span className="mx-auto flex h-11 w-11 items-center justify-center rounded-full border border-gold/40 bg-ivory text-saffron shadow-sm">
+            <Flame className="h-5 w-5" aria-hidden />
+          </span>
+          <p className="mt-5 font-display text-[1.9rem] leading-[1.55] font-medium text-espresso sm:text-[2.45rem]">
+            शुभं करोति कल्याणं आरोग्यं धनसंपदा।
+            <br />
+            शत्रुबुद्धिविनाशाय दीपज्योतिर्नमोऽस्तु ते॥
+          </p>
+          <p className="mx-auto mt-4 max-w-2xl text-[15px] leading-relaxed text-clay italic">
+            &ldquo;He jalte hue diye, tumhe pranaam. Tum kalyan, arogya aur dhan dete ho, aur agyaan ka andhera
+            door karte ho.&rdquo;
+          </p>
+          <p className="mt-4 text-[10.5px] font-semibold tracking-[0.22em] text-saffron uppercase">
+            Deepa Shloka • Skanda Purana
+          </p>
+        </Reveal>
       </section>
 
       {/* ---------------------------------------------------------------- */}
@@ -427,20 +474,19 @@ export default function HomeView({ products, settings }: HomeViewProps) {
 
           <div>
             <Reveal>
-              <p className="eyebrow">Our story</p>
+              <p className="eyebrow">Hamari kahani</p>
               <h2 className="display-title mt-4 text-[2.6rem] text-espresso sm:text-5xl lg:text-[3.5rem]">
-                A little light. <em className="text-saffron">A lot of devotion.</em>
+                Ek diye se shuru hui <em className="text-saffron">Deepamrit ki kahani.</em>
               </h2>
             </Reveal>
             <Reveal delay={0.08}>
               <p className="mt-6 text-[15px] leading-relaxed text-clay">
-                Deepamrit began with a simple belief: the things we offer in our puja should be as pure as the
-                intention behind them. A clean-burning diya. A fragrance that settles the mind. Camphor that dissolves
-                completely, leaving only stillness.
+                Deepamrit kisi bade office me nahi, ek chhote se ghar ke mandir ke saamne baith kar socha gaya tha.
+                Humne bas itna poocha — jab roz diya jalana hi hai, to ghee shudh kyun na ho?
               </p>
               <p className="mt-4 text-[15px] leading-relaxed text-clay">
-                So we kept it simple. A small collection of daily essentials, made with devotion and packed with care —
-                so every morning and every evening feels a little more sacred.
+                Isliye humne sirf wahi cheezein rakhi jo khud ghar me use karte hain. Na 50 products ki line, na
+                bade-bade claims. Bas ghee, til oil, dhoop aur kapoor — jo puja me sach me kaam aate hain.
               </p>
             </Reveal>
 
@@ -460,7 +506,7 @@ export default function HomeView({ products, settings }: HomeViewProps) {
 
             <Reveal delay={0.2}>
               <Link href="/about" className="btn btn-outline mt-8">
-                Read our story
+                Poori kahani padho
                 <ArrowUpRight className="h-4 w-4" aria-hidden />
               </Link>
             </Reveal>
@@ -484,13 +530,13 @@ export default function HomeView({ products, settings }: HomeViewProps) {
 
         <div className="container-x relative">
           <Reveal className="mx-auto max-w-2xl text-center">
-            <p className="eyebrow eyebrow-center justify-center text-gold">The Deepamrit promise</p>
+            <p className="eyebrow eyebrow-center justify-center text-gold">Deepamrit ka waada</p>
             <h2 className="display-title mt-4 text-[2.6rem] text-cream sm:text-5xl lg:text-[3.5rem]">
-              Small rituals. <em className="text-flame">Deep devotion.</em>
+              Na milawat. <em className="text-flame">Na bahaane.</em>
             </h2>
             <p className="mx-auto mt-5 max-w-xl text-sm leading-relaxed text-cream/65 sm:text-[15px]">
-              We do not make a hundred things. We make a few, and we make them with care — so you can focus on what
-              matters: your prayer.
+              Hum 50 tarah ka saaman nahi banate. Jo banate hain, uske peeche khade rehte hain — chaar cheezein,
+              poori imaandari se.
             </p>
           </Reveal>
 
@@ -516,6 +562,43 @@ export default function HomeView({ products, settings }: HomeViewProps) {
       </section>
 
       {/* ---------------------------------------------------------------- */}
+      {/* Puja ghar ki baatein                                             */}
+      {/* ---------------------------------------------------------------- */}
+      <section className="section-pad relative bg-cream">
+        <div className="container-x">
+          <Reveal className="mx-auto max-w-2xl text-center">
+            <p className="eyebrow eyebrow-center justify-center">Roz ki puja</p>
+            <h2 className="display-title mt-4 text-[2.6rem] text-espresso sm:text-5xl">
+              Puja ghar ki chhoti si <em className="text-saffron">baatein.</em>
+            </h2>
+            <p className="mx-auto mt-4 max-w-xl text-sm leading-relaxed text-clay sm:text-[15px]">
+              Kuch baatein jo humne apne ghar ke mandir se seekhi hain. Shayad aapke kaam bhi aayein.
+            </p>
+          </Reveal>
+
+          <div className="mt-10 grid gap-5 md:grid-cols-3">
+            {THOUGHTS.map((item, index) => (
+              <Reveal key={item.title} delay={index * 0.09} className="h-full">
+                <article className="relative flex h-full flex-col rounded-[1.75rem] border border-gold/25 bg-ivory p-6 shadow-[0_18px_45px_-34px_rgba(43,23,14,0.45)] sm:p-7">
+                  <span className="font-display text-[2.4rem] leading-none text-gold/70">&ldquo;</span>
+                  <p className="mt-1 font-display text-[1.2rem] leading-snug font-medium text-espresso italic sm:text-[1.3rem]">
+                    {item.quote}
+                  </p>
+                  <div className="mt-auto pt-6">
+                    <span className="block h-px w-8 bg-gold/60" />
+                    <h3 className="mt-3 font-display text-[1.4rem] leading-none font-semibold text-espresso">
+                      {item.title}
+                    </h3>
+                    <p className="mt-1.5 text-[12.5px] leading-relaxed text-clay">{item.note}</p>
+                  </div>
+                </article>
+              </Reveal>
+            ))}
+          </div>
+        </div>
+      </section>
+
+      {/* ---------------------------------------------------------------- */}
       {/* CTA                                                              */}
       {/* ---------------------------------------------------------------- */}
       <section className="relative overflow-hidden py-16 md:py-24">
@@ -534,21 +617,20 @@ export default function HomeView({ products, settings }: HomeViewProps) {
                 <div className="mx-auto flex h-16 w-16 items-center justify-center rounded-full border border-gold/30 bg-ivory shadow-card">
                   <Image src="/images/logo-mark.png" alt="" width={128} height={128} className="h-11 w-11" />
                 </div>
-                <p className="eyebrow eyebrow-center mt-6 justify-center">Begin today</p>
+                <p className="eyebrow eyebrow-center mt-6 justify-center">Aaj se shuru karo</p>
                 <h2 className="display-title mt-4 text-[2.5rem] text-espresso sm:text-5xl lg:text-[3.7rem]">
-                  Let every day begin with <em className="text-saffron">a little light.</em>
+                  Jaise ghar ka diya, <em className="text-saffron">waisa hi shudh.</em>
                 </h2>
                 <p className="mx-auto mt-5 max-w-xl text-sm leading-relaxed text-clay sm:text-[15px]">
-                  Bring home the Deepamrit collection and turn your everyday puja into a moment of calm, purity and
-                  connection.
+                  Apni puja ka saaman aaj hi ghar mangao. Cash on delivery bhi hai, aur ₹499 se upar delivery free.
                 </p>
                 <div className="mt-8 flex flex-wrap justify-center gap-3">
                   <Link href="/shop" className="btn btn-primary">
-                    Shop the collection
+                    Samaan dekho
                     <ArrowRight className="h-4 w-4" aria-hidden />
                   </Link>
                   <Link href="/contact" className="btn btn-outline">
-                    Talk to us
+                    Baat karein
                   </Link>
                 </div>
                 {settings.freeShippingAbove > 0 && (
@@ -568,15 +650,16 @@ export default function HomeView({ products, settings }: HomeViewProps) {
       <section className="relative bg-cream pb-20 md:pb-28">
         <div className="container-x grid gap-12 lg:grid-cols-[0.8fr_1.2fr] lg:gap-20">
           <Reveal>
-            <p className="eyebrow">Good to know</p>
+            <p className="eyebrow">Aapke sawaal</p>
             <h2 className="display-title mt-4 text-[2.6rem] text-espresso sm:text-5xl">
-              Questions, <em className="text-saffron">answered.</em>
+              Sawaal aapke, <em className="text-saffron">jawaab hamare.</em>
             </h2>
             <p className="mt-5 max-w-sm text-sm leading-relaxed text-clay">
-              Everything you may want to know before bringing Deepamrit home. Still unsure? We are a message away.
+              Jo log sabse zyada poochte hain, unke jawaab yahan hain. Fir bhi kuch poochna ho, to WhatsApp par
+              message kar do — hum seedha reply karte hain.
             </p>
             <Link href="/contact" className="btn btn-outline btn-sm mt-6">
-              Ask us anything
+              Kuch bhi poochho
               <ArrowUpRight className="h-3.5 w-3.5" aria-hidden />
             </Link>
           </Reveal>

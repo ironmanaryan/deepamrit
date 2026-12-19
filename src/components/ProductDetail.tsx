@@ -222,16 +222,16 @@ export default function ProductDetail({ product, related, settings }: ProductDet
               </div>
 
               <p className="mt-3 text-center text-[11.5px] text-clay/80 sm:text-left">
-                Cash on delivery available across India.
+                Cash on Delivery poore India me hai.
                 {settings.freeShippingAbove > 0 && (
-                  <> Free shipping on orders above {formatINR(settings.freeShippingAbove)}.</>
+                  <> {formatINR(settings.freeShippingAbove)} se upar delivery free.</>
                 )}
               </p>
 
               {/* Highlights */}
               {product.features.length > 0 && (
                 <div className="mt-8 rounded-[1.6rem] border border-espresso/8 bg-ivory/70 p-5 sm:p-6">
-                  <h2 className="text-[10.5px] font-bold tracking-[0.2em] text-saffron uppercase">Why you will love it</h2>
+                  <h2 className="text-[10.5px] font-bold tracking-[0.2em] text-saffron uppercase">Isme kya khaas hai</h2>
                   <ul className="mt-4 grid gap-3 sm:grid-cols-2">
                     {product.features.map((feature) => (
                       <li key={feature} className="flex items-start gap-2.5 text-[13.5px] leading-snug text-cocoa">
@@ -272,12 +272,17 @@ export default function ProductDetail({ product, related, settings }: ProductDet
                   </details>
                 )}
                 <div className="flex flex-col gap-2 border-b border-espresso/10 py-5 text-sm text-clay sm:flex-row sm:items-center sm:justify-between">
-                  <span>Need help with this product?</span>
+                  <span>Is product ke baare me kuch poochna hai?</span>
                   <Link href="/contact" className="link-underline font-semibold text-espresso hover:text-saffron">
-                    Talk to us
+                    Message karein
                     <ArrowRight className="h-3.5 w-3.5" aria-hidden />
                   </Link>
                 </div>
+              </div>
+
+              <div className="mt-7 rounded-2xl border border-gold/25 bg-sand/60 px-5 py-4 text-center">
+                <p className="font-display text-[1.4rem] leading-snug font-medium text-espresso">ॐ दीपाय नमः</p>
+                <p className="mt-1 text-[11px] tracking-[0.04em] text-clay">Diye ko pranaam — roz, shraddha se.</p>
               </div>
             </motion.div>
           </div>
@@ -290,16 +295,16 @@ export default function ProductDetail({ product, related, settings }: ProductDet
           <div className="container-x">
             <Reveal className="flex flex-col gap-4 sm:flex-row sm:items-end sm:justify-between">
               <div>
-                <p className="eyebrow">Complete your ritual</p>
+                <p className="eyebrow">Puja thali poori karo</p>
                 <h2 className="display-title mt-4 text-[2.4rem] text-espresso sm:text-[2.9rem]">
-                  You may also <em className="text-saffron">like.</em>
+                  Iske saath <em className="text-saffron">ye bhi lo.</em>
                 </h2>
               </div>
               <Link
                 href="/shop"
                 className="link-underline text-[12px] font-bold tracking-[0.14em] text-espresso uppercase hover:text-saffron"
               >
-                View all products
+                Saara saaman dekho
                 <ArrowRight className="h-3.5 w-3.5" aria-hidden />
               </Link>
             </Reveal>

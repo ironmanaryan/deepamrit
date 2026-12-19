@@ -9,24 +9,24 @@ export const dynamic = "force-dynamic";
 
 export const metadata = pageMetadata(
   "Our Story",
-  "Deepamrit began with a simple belief: the things we offer in our puja should be as pure as the intention behind them. Read our story.",
+  "Deepamrit ek chhota Indian brand hai. Hum ghar ki puja ke liye shudh ghee, til oil, dhoop aur kapoor banate hain. Padho hamari kahani.",
 );
 
 const VALUES = [
   {
     icon: Leaf,
     title: "Shudh",
-    text: "We choose ingredients for their purity, not for shortcuts. What you offer should feel whole.",
+    text: "Samagri shudh hai ya nahi, isi par sabse pehle dhyan dete hain. Shortcut nahi, sirf asli cheez.",
   },
   {
     icon: Flame,
     title: "Satvik",
-    text: "Our essentials are made for sacred daily rituals — calm, clean and rooted in tradition.",
+    text: "Puja ke liye hi bana, puja ke liye hi socha gaya. Har cheez roz ke diya aur aarti ke hisaab se.",
   },
   {
     icon: HeartHandshake,
     title: "Pavitra",
-    text: "From prep to packing, everything is handled with care so it reaches you fresh and pure.",
+    text: "Bharne se lekar pack karne tak, sab kuch khud dekhte hain — taaki aapke ghar tak naya aur saaf pahunche.",
   },
 ];
 
@@ -59,11 +59,11 @@ export default async function AboutPage() {
           </nav>
           <p className="eyebrow eyebrow-center mt-7 justify-center">Our story</p>
           <h1 className="display-title mx-auto mt-4 max-w-4xl text-[2.9rem] text-espresso sm:text-6xl lg:text-[4.6rem]">
-            Born from a diya. <em className="text-saffron">Built on devotion.</em>
+            Ek diye se shuru hua. <em className="text-saffron">Ab aapke ghar tak.</em>
           </h1>
           <p className="mx-auto mt-6 max-w-2xl text-[15px] leading-relaxed text-clay sm:text-base">
-            Deepamrit is a small, heartfelt collection of puja essentials. We make a few things, and we make them
-            with care — so every ritual at your home feels pure, calm and complete.
+            Deepamrit ek chhota, family-run brand hai. Hum zyada cheezein nahi banate — bas puja ke chaar zaroori
+            saamaan, poori imaandari se.
           </p>
         </div>
       </section>
@@ -103,29 +103,28 @@ export default async function AboutPage() {
         </div>
         <div className="container-x relative grid gap-12 lg:grid-cols-[1.05fr_0.95fr] lg:gap-20">
           <Reveal>
-            <p className="eyebrow">Why Deepamrit</p>
+            <p className="eyebrow">Deepamrit kyun?</p>
             <h2 className="display-title mt-4 text-[2.5rem] text-espresso sm:text-5xl">
-              The things we offer should be as pure as the <em className="text-saffron">intention.</em>
+              Jo puja me chadhta hai, wo <em className="text-saffron">shudh hona chahiye.</em>
             </h2>
             <div className="mt-6 space-y-4 text-[15px] leading-relaxed text-clay">
               <p>
-                Every home has its own little ritual. A diya lit before the first cup of tea. A few minutes of quiet
-                in front of the altar. The soft fragrance of dhoop drifting through the room at dusk. These are small
-                moments, but they hold our days together.
+                Har ghar ka apna ek chhota ritual hota hai. Chai se pehle jala hua diya. Mandir ke saamne baithkar
+                do minute ki chuppi. Shaam ko dhoop ki halki mehak jo poore ghar me fail jaati hai. Ye chhoti baatein
+                hain, par din inhi se juda rehta hai.
               </p>
               <p>
-                Deepamrit began with a simple belief: the things we use in these moments should be as pure as the
-                intention behind them. A clean-burning diya. Ghee that glows warm and steady. Camphor that dissolves
-                completely, leaving only stillness. Dhoop whose fragrance helps the mind settle.
+                Humara manna simple hai — in lamhon me jo cheezein use hoti hain, wo bhi utni hi saaf honi chahiye
+                jitni aapki niyat. Saaf jalne wala diya. Ghee jo dhire-dhire jalne par bhi lau thik rakhe. Kapoor jo
+                poora khatam ho jaye. Aur dhoop jiski khushbu se mann halka ho jaye.
               </p>
               <p>
-                So we kept our collection small and intentional. Four daily essentials — Pure Pooja Ghee, Pooja Til
-                Oil, Lavender Dhoop Sticks and Bhimseni Camphor — each chosen for purity, aroma and a quiet sense of
-                devotion.
+                Isliye humara collection chhota hai. Sirf chaar cheezein — Pure Pooja Ghee, Pooja Til Oil, Lavender
+                Dhoop Sticks aur Bhimseni Camphor. Har ek ko humne khud use karke, test karke rakha hai.
               </p>
               <p>
-                We do not claim to be more than this: a small Indian brand that cares about your rituals. Shudh.
-                Satvik. Pavitra. That is the promise we carry into every batch.
+                Hum koi badi company nahi hain, aur hone ka dawa bhi nahi karte. Bas ek chhota Indian brand hai jo
+                aapki puja ki parwah karta hai. Shudh. Satvik. Pavitra.
               </p>
             </div>
           </Reveal>
@@ -140,13 +139,12 @@ export default async function AboutPage() {
                   <Sparkles className="h-5 w-5 text-flame" aria-hidden />
                 </div>
                 <p className="mt-8 font-display text-[2rem] leading-[1.15] font-medium text-cream italic sm:text-[2.35rem]">
-                  “One clean flame. One calming fragrance. One sincere prayer. That is enough to make a home feel
-                  sacred.”
+                  “Ghar ka mandir chhota ho ya bada, diya shudh hona chahiye. Baaki shraddha khud kar leti hai.”
                 </p>
                 <div className="mt-8 flex items-center gap-3">
                   <span className="h-px w-10 bg-gold/60" />
                   <span className="text-[10.5px] font-semibold tracking-[0.2em] text-gold uppercase">
-                    The Deepamrit promise
+                    Deepamrit ka waada
                   </span>
                 </div>
               </div>
@@ -178,7 +176,7 @@ export default async function AboutPage() {
             तमसो मा ज्योतिर्गमय
           </p>
           <p className="mt-3 font-display text-xl text-cream/65 italic sm:text-2xl">
-            From darkness, lead me to light.
+            Andhere se mujhe roshni ki taraf le chalo.
           </p>
           <p className="mt-5 text-[10.5px] font-semibold tracking-[0.22em] text-gold uppercase">
             Bṛhadāraṇyaka Upaniṣad • 1.3.28
@@ -192,10 +190,10 @@ export default async function AboutPage() {
           <Reveal className="flex flex-col items-center justify-between gap-6 rounded-[2rem] border border-gold/25 bg-sand px-6 py-10 text-center sm:px-10 md:flex-row md:text-left">
             <div>
               <h2 className="display-title text-[2.3rem] text-espresso sm:text-4xl">
-                Bring home a little <em className="text-saffron">devotion.</em>
+                Chaliye, aaj ka diya <em className="text-saffron">shudh ghee se jalayein.</em>
               </h2>
               <p className="mt-2 max-w-lg text-sm leading-relaxed text-clay">
-                Explore the Deepamrit collection, or write to us at{" "}
+                Samaan mangwaane ke liye shop kholo, ya phir hume likho{" "}
                 <a href={`mailto:${settings.contactEmail}`} className="font-semibold text-espresso underline-offset-4 hover:underline">
                   {settings.contactEmail}
                 </a>
@@ -204,11 +202,11 @@ export default async function AboutPage() {
             </div>
             <div className="flex shrink-0 flex-wrap justify-center gap-3">
               <Link href="/shop" className="btn btn-primary">
-                Shop the collection
+                Samaan dekho
                 <ArrowRight className="h-4 w-4" aria-hidden />
               </Link>
               <Link href="/contact" className="btn btn-outline">
-                Contact us
+                Baat karein
                 <ArrowUpRight className="h-4 w-4" aria-hidden />
               </Link>
             </div>

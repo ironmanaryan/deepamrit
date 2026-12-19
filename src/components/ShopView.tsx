@@ -79,14 +79,14 @@ export default function ShopView({ products, initialCategory }: ShopViewProps) {
           </nav>
           <div className="mt-6 flex flex-col gap-6 md:flex-row md:items-end md:justify-between">
             <div className="max-w-3xl">
-              <p className="eyebrow">The collection</p>
+              <p className="eyebrow">Puja ka saaman</p>
               <h1 className="display-title mt-4 text-[2.7rem] text-espresso sm:text-5xl lg:text-[3.9rem]">
-                Everyday essentials for a <em className="text-saffron">sacred home.</em>
+                Roz ki puja ke liye, <em className="text-saffron">shudh saaman.</em>
               </h1>
             </div>
             <p className="max-w-sm text-sm leading-relaxed text-clay md:pb-1 md:text-right">
-              Pure ghee, til oil, lavender dhoop and Bhimseni camphor — a small collection, chosen with care for your
-              daily rituals.
+              Shudh desi ghee, til oil, lavender dhoop aur Bhimseni kapoor. Chaar cheezein, jo har puja ghar me kaam
+              aati hain.
             </p>
           </div>
         </div>
@@ -106,7 +106,7 @@ export default function ShopView({ products, initialCategory }: ShopViewProps) {
                 type="search"
                 value={search}
                 onChange={(event) => setSearch(event.target.value)}
-                placeholder="Search ghee, dhoop, camphor…"
+                placeholder="Ghee, dhoop, kapoor dhundo…"
                 className="field !rounded-full !py-3 !pr-10 !pl-11 text-sm"
               />
               {search && (
@@ -195,23 +195,23 @@ export default function ShopView({ products, initialCategory }: ShopViewProps) {
               <div className="flex h-16 w-16 items-center justify-center rounded-full bg-sand">
                 <Search className="h-6 w-6 text-saffron" aria-hidden />
               </div>
-              <h2 className="mt-5 font-display text-3xl font-semibold text-espresso">Nothing matches that search.</h2>
+              <h2 className="mt-5 font-display text-3xl font-semibold text-espresso">Is naam se kuch nahi mila.</h2>
               <p className="mt-2 max-w-sm text-sm leading-relaxed text-clay">
-                Try a different product name or clear the filters to see the full collection.
+                Koi aur naam try karo, ya filter hata kar poora saaman dekho.
               </p>
               <button type="button" onClick={clearFilters} className="btn btn-primary btn-sm mt-6">
-                Clear filters
+                Filter hatao
               </button>
             </div>
           )}
 
           <div className="mt-16 flex flex-col items-center justify-between gap-4 rounded-[1.75rem] border border-gold/25 bg-ivory px-6 py-7 text-center sm:flex-row sm:text-left">
             <div>
-              <h2 className="font-display text-2xl font-semibold text-espresso">Not sure where to begin?</h2>
-              <p className="mt-1 text-sm text-clay">Start with Pure Pooja Ghee, or ask us for a recommendation.</p>
+              <h2 className="font-display text-2xl leading-tight font-semibold text-espresso">Pehli baar le rahe ho?</h2>
+              <p className="mt-1 text-sm text-clay">Pure Pooja Ghee se shuru karo, ya hume message karo — hum batayenge kya lena chahiye.</p>
             </div>
             <Link href="/contact" className="btn btn-outline btn-sm shrink-0">
-              Talk to us
+              Message karein
               <ArrowUpRight className="h-3.5 w-3.5" aria-hidden />
             </Link>
           </div>

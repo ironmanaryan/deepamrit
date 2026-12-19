@@ -145,7 +145,16 @@ export default function SiteFooter({ settings }: { settings: Settings }) {
           </div>
         </div>
 
-        <div className="mt-14 flex flex-col gap-4 border-t border-cream/10 pt-6 text-xs text-cream/50 md:flex-row md:items-center md:justify-between">
+        <div className="mt-14 border-t border-cream/10 pt-8 text-center">
+          <p className="font-display text-[1.45rem] leading-snug text-gold/90 sm:text-[1.7rem]">
+            ॐ शान्तिः शान्तिः शान्तिः
+          </p>
+          <p className="mt-1 text-[11.5px] tracking-[0.04em] text-cream/45 italic">
+            Shanti, shanti, shanti — har ghar me.
+          </p>
+        </div>
+
+        <div className="mt-8 flex flex-col gap-4 border-t border-cream/10 pt-6 text-xs text-cream/50 md:flex-row md:items-center md:justify-between">
           <p>
             © {year} Deepamrit Products Private Limited. All rights reserved.
           </p>
