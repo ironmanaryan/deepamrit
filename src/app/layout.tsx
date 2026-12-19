@@ -1,18 +1,11 @@
 import type { Metadata, Viewport } from "next";
-import { Cormorant_Garamond, Manrope } from "next/font/google";
+import { Teko } from "next/font/google";
 import "./globals.css";
 
-const cormorant = Cormorant_Garamond({
+const teko = Teko({
   subsets: ["latin"],
-  weight: ["400", "500", "600", "700"],
-  style: ["normal", "italic"],
-  variable: "--font-cormorant",
-  display: "swap",
-});
-
-const manrope = Manrope({
-  subsets: ["latin"],
-  variable: "--font-manrope",
+  weight: ["300", "400", "500", "600", "700"],
+  variable: "--font-teko",
   display: "swap",
 });
 
@@ -66,7 +59,7 @@ export const viewport: Viewport = {
 
 export default function RootLayout({ children }: { children: React.ReactNode }) {
   return (
-    <html lang="en-IN" className={`${cormorant.variable} ${manrope.variable}`}>
+    <html lang="en-IN" className={teko.variable}>
       <body className="min-h-screen bg-cream font-sans text-espresso antialiased">{children}</body>
     </html>
   );

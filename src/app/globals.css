@@ -15,8 +15,8 @@
   --color-maroon: #5f2119;
   --color-leaf: #4c6b45;
 
-  --font-sans: var(--font-manrope), ui-sans-serif, system-ui, sans-serif;
-  --font-display: var(--font-cormorant), Georgia, "Times New Roman", serif;
+  --font-sans: var(--font-teko), ui-sans-serif, system-ui, sans-serif;
+  --font-display: var(--font-teko), ui-sans-serif, system-ui, sans-serif;
 
   --shadow-soft: 0 24px 70px -28px rgba(43, 23, 14, 0.28);
   --shadow-card: 0 16px 40px -24px rgba(43, 23, 14, 0.22);
@@ -32,6 +32,7 @@
     background-color: var(--color-cream);
     color: var(--color-espresso);
     font-family: var(--font-sans);
+    letter-spacing: 0.01em;
     -webkit-font-smoothing: antialiased;
     text-rendering: optimizeLegibility;
     overflow-x: hidden;
@@ -129,8 +130,8 @@
 .display-title {
   font-family: var(--font-display);
   font-weight: 600;
-  letter-spacing: -0.015em;
-  line-height: 1.02;
+  letter-spacing: 0.005em;
+  line-height: 1.1;
 }
 
 .text-balance {
@@ -260,6 +261,28 @@
 @keyframes spin-slow {
   to {
     transform: rotate(360deg);
+  }
+}
+
+/* WhatsApp floating button */
+.whatsapp-fab {
+  background: linear-gradient(145deg, #2fe57c 0%, #1fb857 100%);
+}
+.whatsapp-fab-ring {
+  background: #25d366;
+  opacity: 0.45;
+  animation: whatsapp-ping 2.2s cubic-bezier(0, 0, 0.2, 1) infinite;
+  z-index: -1;
+}
+@keyframes whatsapp-ping {
+  0% {
+    transform: scale(1);
+    opacity: 0.45;
+  }
+  70%,
+  100% {
+    transform: scale(1.65);
+    opacity: 0;
   }
 }
 
@@ -428,6 +451,7 @@ input[type="number"] {
     scroll-behavior: auto;
   }
   .marquee-track,
+  .whatsapp-fab-ring,
   .mandala,
   .floaty,
   .floaty-slow,
