@@ -1,0 +1,20 @@
+import ShopView from "@/components/ShopView";
+import { getCatalog } from "@/lib/store";
+import { pageMetadata } from "@/lib/site";
+
+export const dynamic = "force-dynamic";
+
+export const metadata = pageMetadata(
+  "Shop Puja Essentials",
+  "Shop Deepamrit Pure Pooja Ghee, Pooja Til Oil, Lavender Dhoop Sticks and Bhimseni Camphor. Pure puja essentials, made with devotion.",
+);
+
+export default async function ShopPage({
+  searchParams,
+}: {
+  searchParams: Promise<{ category?: string | string[] }>;
+}) {
+  const [catalog, params] = await Promise.all([getCatalog(), searchParams]);
+  const category = typeof params.category === "string" ? params.category : undefined;
+  return <ShopView products={catalog.products} initialCategory={category} />;
+}

@@ -1,0 +1,23 @@
+import type { ReactNode } from "react";
+import { getCatalog } from "@/lib/store";
+import { CartProvider } from "@/components/CartProvider";
+import SiteHeader from "@/components/SiteHeader";
+import SiteFooter from "@/components/SiteFooter";
+import CartDrawer from "@/components/CartDrawer";
+
+export const dynamic = "force-dynamic";
+
+export default async function SiteLayout({ children }: { children: ReactNode }) {
+  const { settings } = await getCatalog();
+
+  return (
+    <CartProvider>
+      <div className="flex min-h-screen flex-col">
+        <SiteHeader settings={settings} />
+        <main className="flex-1">{children}</main>
+        <SiteFooter settings={settings} />
+      </div>
+      <CartDrawer settings={settings} />
+    </CartProvider>
+  );
+}
