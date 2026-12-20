@@ -9,12 +9,12 @@ import WhatsAppButton from "@/components/WhatsAppButton";
 export const dynamic = "force-dynamic";
 
 export default async function SiteLayout({ children }: { children: ReactNode }) {
-  const { settings } = await getCatalog();
+  const { settings, products } = await getCatalog();
 
   return (
     <CartProvider>
       <div className="flex min-h-screen flex-col">
-        <SiteHeader settings={settings} />
+        <SiteHeader settings={settings} products={products} />
         <main className="flex-1">{children}</main>
         <SiteFooter settings={settings} />
       </div>

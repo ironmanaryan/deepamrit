@@ -7,7 +7,7 @@ import { usePathname } from "next/navigation";
 import { AnimatePresence, motion, useReducedMotion } from "motion/react";
 import { ArrowUpRight, Menu, ShoppingBag, Sparkles, X } from "lucide-react";
 import { useCart } from "./CartProvider";
-import type { Settings } from "@/lib/types";
+import type { Product, Settings } from "@/lib/types";
 
 const NAV = [
   { href: "/", label: "Home" },
@@ -22,7 +22,7 @@ function isActive(pathname: string, href: string): boolean {
   return pathname.startsWith(href);
 }
 
-export default function SiteHeader({ settings }: { settings: Settings }) {
+export default function SiteHeader({ settings, products }: { settings: Settings; products: Product[] }) {
   const pathname = usePathname();
   const { count, hydrated, openCart, closeCart } = useCart();
   const [scrolled, setScrolled] = useState(false);
@@ -54,18 +54,34 @@ export default function SiteHeader({ settings }: { settings: Settings }) {
     };
   }, [menuOpen]);
 
-  const announcement =
-    settings.announcements[0] ?? "Free delivery above ₹499 · Cash on Delivery & UPI across India";
+  const announceItems = [
+    ...products.map((product) => product.name),
+    ...(settings.announcements.length > 0
+      ? settings.announcements
+      : ["Free delivery above ₹499 · Cash on Delivery & UPI across India"]),
+  ];
+
+  const marqueeGroup = (ariaHidden: boolean) => (
+    <div className="marquee-group" aria-hidden={ariaHidden || undefined}>
+      {announceItems.map((item, index) => (
+        <span key={`${item}-${index}`} className="flex items-center gap-3 px-3.5">
+          <Sparkles className="h-3 w-3 shrink-0 text-gold" aria-hidden />
+          <span className="whitespace-nowrap text-[10px] font-medium tracking-[0.14em] text-cream/90 uppercase sm:text-[10.5px]">
+            {item}
+          </span>
+        </span>
+      ))}
+    </div>
+  );
 
   return (
     <header className="sticky top-0 z-50">
-      {/* Single static announcement line */}
-      <div className="border-b border-white/5 bg-espresso px-4 py-2 text-cream/85">
-        <p className="flex items-center justify-center gap-2 text-center text-[10px] font-medium tracking-[0.14em] uppercase sm:text-[10.5px]">
-          <Sparkles className="hidden h-3 w-3 shrink-0 text-gold sm:block" aria-hidden />
-          <span className="truncate">{announcement}</span>
-          <Sparkles className="hidden h-3 w-3 shrink-0 text-gold sm:block" aria-hidden />
-        </p>
+      {/* Scrolling announcement line with products */}
+      <div className="marquee border-b border-white/5 bg-espresso py-2 text-cream/90 [--marquee-duration:32s]">
+        <div className="marquee-track">
+          {marqueeGroup(false)}
+          {marqueeGroup(true)}
+        </div>
       </div>
 
       {/* Main navigation */}
