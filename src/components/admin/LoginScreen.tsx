@@ -104,7 +104,7 @@ export default function LoginScreen({ onSuccess }: { onSuccess: () => Promise<vo
         <div className="pointer-events-none absolute -top-24 -right-24 h-80 w-80 rounded-full bg-saffron/10 blur-3xl lg:hidden" />
         <div className="relative mx-auto w-full max-w-[420px]">
           <div className="flex items-center justify-between lg:hidden">
-            <Image src="/images/logo.png" alt="Deepamrit" width={541} height={232} className="h-11 w-auto" />
+            <Image src="/images/logo.png" alt="Deepamrit" width={307} height={143} className="h-11 w-auto" />
             <span className="rounded-full border border-gold/30 bg-ivory px-3 py-1.5 text-[9.5px] font-bold tracking-[0.18em] text-saffron uppercase">
               Admin Studio
             </span>

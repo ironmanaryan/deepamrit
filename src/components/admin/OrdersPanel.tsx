@@ -19,6 +19,7 @@ import { formatDate, formatDateTime, formatINR, whatsappLink } from "@/lib/forma
 import {
   ORDER_STATUSES,
   ORDER_STATUS_LABELS,
+  PAYMENT_LABELS,
   type Order,
   type OrderStatus,
 } from "@/lib/types";
@@ -212,6 +213,15 @@ export default function OrdersPanel({ orders, onRefresh, toast }: OrdersPanelPro
                             {order.id}
                           </button>
                           <p className="mt-0.5 text-[11px] text-clay">{formatDate(order.createdAt)}</p>
+                          <span
+                            className={`mt-1.5 inline-flex rounded-full px-2 py-0.5 text-[9px] font-bold tracking-[0.08em] uppercase ${
+                              order.payment === "upi"
+                                ? "bg-leaf/10 text-leaf"
+                                : "bg-gold/15 text-[#8a6625]"
+                            }`}
+                          >
+                            {order.payment === "upi" ? "UPI" : "COD"}
+                          </span>
                         </td>
                         <td className="px-3 py-4">
                           <p className="text-[13px] font-medium text-espresso">{order.customer.name}</p>
@@ -280,7 +290,7 @@ export default function OrdersPanel({ orders, onRefresh, toast }: OrdersPanelPro
                         </span>
                         <span className="mt-0.5 block text-[11px] text-clay">
                           {formatDate(order.createdAt)} • {itemCount} {itemCount === 1 ? "item" : "items"} •{" "}
-                          {order.customer.city}
+                          {order.customer.city} • {order.payment === "upi" ? "UPI" : "COD"}
                         </span>
                       </span>
                       <ChevronRight className="mt-1 h-4 w-4 shrink-0 text-clay" aria-hidden />
@@ -509,8 +519,20 @@ export default function OrdersPanel({ orders, onRefresh, toast }: OrdersPanelPro
                     </dd>
                   </div>
                 </dl>
-                <p className="mt-3 rounded-xl bg-cream/70 px-3.5 py-2.5 text-[12px] text-clay">
-                  Payment method: <strong className="font-semibold text-espresso">Cash on Delivery</strong>
+                <p className="mt-3 flex items-center justify-between gap-3 rounded-xl bg-cream/70 px-3.5 py-2.5 text-[12px] text-clay">
+                  <span>
+                    Payment method:{" "}
+                    <strong className="font-semibold text-espresso">
+                      {PAYMENT_LABELS[selected.payment] ?? PAYMENT_LABELS.cod}
+                    </strong>
+                  </span>
+                  <span
+                    className={`rounded-full px-2.5 py-0.5 text-[9.5px] font-bold tracking-[0.08em] uppercase ${
+                      selected.payment === "upi" ? "bg-leaf/10 text-leaf" : "bg-gold/15 text-[#8a6625]"
+                    }`}
+                  >
+                    {selected.payment === "upi" ? "Verify payment" : "Collect on delivery"}
+                  </span>
                 </p>
               </div>
             </div>

@@ -6,7 +6,7 @@ export const dynamic = "force-dynamic";
 
 export const metadata = pageMetadata(
   "Checkout",
-  "Complete your Deepamrit order with cash on delivery across India.",
+  "Complete your Deepamrit order with Cash on Delivery or UPI across India.",
 );
 
 export default async function CheckoutPage() {

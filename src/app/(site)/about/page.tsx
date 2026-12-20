@@ -1,6 +1,6 @@
 import Image from "next/image";
 import Link from "next/link";
-import { ArrowRight, ArrowUpRight, Flame, HeartHandshake, Leaf, Sparkles } from "lucide-react";
+import { ArrowRight, ArrowUpRight, HeartHandshake, Leaf, ShieldCheck, Sparkles } from "lucide-react";
 import Reveal from "@/components/Reveal";
 import { getCatalog } from "@/lib/store";
 import { pageMetadata } from "@/lib/site";
@@ -9,24 +9,24 @@ export const dynamic = "force-dynamic";
 
 export const metadata = pageMetadata(
   "Our Story",
-  "Deepamrit ek chhota Indian brand hai. Hum ghar ki puja ke liye shudh ghee, til oil, dhoop aur kapoor banate hain. Padho hamari kahani.",
+  "Deepamrit is a small Indian brand for daily puja essentials — pure ghee, til oil, dhoop and camphor. Read our story.",
 );
 
 const VALUES = [
   {
     icon: Leaf,
-    title: "Shudh",
-    text: "Samagri shudh hai ya nahi, isi par sabse pehle dhyan dete hain. Shortcut nahi, sirf asli cheez.",
+    title: "Pure",
+    text: "Purity comes first. No shortcuts, only the real thing.",
   },
   {
-    icon: Flame,
-    title: "Satvik",
-    text: "Puja ke liye hi bana, puja ke liye hi socha gaya. Har cheez roz ke diya aur aarti ke hisaab se.",
+    icon: ShieldCheck,
+    title: "Authentic",
+    text: "Made for everyday puja, chosen with the daily diya and aarti in mind.",
   },
   {
     icon: HeartHandshake,
-    title: "Pavitra",
-    text: "Bharne se lekar pack karne tak, sab kuch khud dekhte hain — taaki aapke ghar tak naya aur saaf pahunche.",
+    title: "Careful",
+    text: "From filling to packing, we check everything ourselves so it reaches you fresh and clean.",
   },
 ];
 
@@ -36,9 +36,9 @@ export default async function AboutPage() {
   const dhoop = products.find((p) => p.slug === "lavender-dhoop-stick") ?? products[1] ?? products[0] ?? null;
   const camphor = products.find((p) => p.slug === "bhimseni-camphor") ?? products[2] ?? products[0] ?? null;
   const frames = [
-    { product: ghee, label: "For the daily deep" },
+    { product: ghee, label: "For the daily diya" },
     { product: dhoop, label: "For a calmer room" },
-    { product: camphor, label: "For the final aarti" },
+    { product: camphor, label: "For the evening aarti" },
   ].filter((frame) => frame.product);
 
   return (
@@ -58,12 +58,12 @@ export default async function AboutPage() {
             <span className="text-espresso">Our Story</span>
           </nav>
           <p className="eyebrow eyebrow-center mt-7 justify-center">Our story</p>
-          <h1 className="display-title mx-auto mt-4 max-w-4xl text-[2.9rem] text-espresso sm:text-6xl lg:text-[4.6rem]">
-            Ek diye se shuru hua. <em className="text-saffron">Ab aapke ghar tak.</em>
+          <h1 className="display-title mx-auto mt-4 max-w-4xl text-[2.5rem] text-espresso sm:text-5xl lg:text-[4rem]">
+            Started with one diya. <em className="text-gleam not-italic">Now at your door.</em>
           </h1>
           <p className="mx-auto mt-6 max-w-2xl text-[15px] leading-relaxed text-clay sm:text-base">
-            Deepamrit ek chhota, family-run brand hai. Hum zyada cheezein nahi banate — bas puja ke chaar zaroori
-            saamaan, poori imaandari se.
+            Deepamrit is a small, family-run brand. We do not make many things — only the four puja essentials every
+            home needs, made honestly.
           </p>
         </div>
       </section>
@@ -75,16 +75,16 @@ export default async function AboutPage() {
             {frames.map((frame, index) => (
               <Reveal
                 key={frame.product!.id}
-                delay={index * 0.1}
+                delay={index * 0.08}
                 className={index === 1 ? "md:mt-14" : index === 2 ? "md:mt-5" : ""}
               >
-                <div className="arch relative aspect-[3/4] overflow-hidden border-[5px] border-ivory bg-sand shadow-soft transition-transform duration-500 hover:-translate-y-1.5">
+                <div className="arch shine group relative aspect-[3/4] overflow-hidden border-[5px] border-ivory bg-sand shadow-soft transition-transform duration-500 hover:-translate-y-1.5">
                   <Image
                     src={frame.product!.image}
                     alt={frame.product!.name}
                     fill
                     sizes="(max-width: 768px) 32vw, 28vw"
-                    className="object-cover"
+                    className="object-cover transition-transform duration-700 group-hover:scale-105"
                   />
                 </div>
                 <p className="mt-3 text-center text-[10px] font-semibold tracking-[0.16em] text-clay uppercase sm:text-[11px]">
@@ -103,33 +103,33 @@ export default async function AboutPage() {
         </div>
         <div className="container-x relative grid gap-12 lg:grid-cols-[1.05fr_0.95fr] lg:gap-20">
           <Reveal>
-            <p className="eyebrow">Deepamrit kyun?</p>
-            <h2 className="display-title mt-4 text-[2.5rem] text-espresso sm:text-5xl">
-              Jo puja me chadhta hai, wo <em className="text-saffron">shudh hona chahiye.</em>
+            <p className="eyebrow">Why Deepamrit?</p>
+            <h2 className="display-title mt-4 text-[2.2rem] text-espresso sm:text-4xl">
+              What goes into your puja should be <em className="text-gleam not-italic">pure.</em>
             </h2>
             <div className="mt-6 space-y-4 text-[15px] leading-relaxed text-clay">
               <p>
-                Har ghar ka apna ek chhota ritual hota hai. Chai se pehle jala hua diya. Mandir ke saamne baithkar
-                do minute ki chuppi. Shaam ko dhoop ki halki mehak jo poore ghar me fail jaati hai. Ye chhoti baatein
-                hain, par din inhi se juda rehta hai.
+                Every home has its own small ritual. A diya lit before tea. Two quiet minutes in front of the mandir.
+                The soft smell of dhoop that settles over the whole house in the evening. These seem like small
+                things, but our days are built around them.
               </p>
               <p>
-                Humara manna simple hai — in lamhon me jo cheezein use hoti hain, wo bhi utni hi saaf honi chahiye
-                jitni aapki niyat. Saaf jalne wala diya. Ghee jo dhire-dhire jalne par bhi lau thik rakhe. Kapoor jo
-                poora khatam ho jaye. Aur dhoop jiski khushbu se mann halka ho jaye.
+                We believe the things used in those moments should be as clean as your intention. A diya that burns
+                clean. Ghee that keeps a steady flame. Camphor that burns away completely. And a dhoop that leaves the
+                mind light.
               </p>
               <p>
-                Isliye humara collection chhota hai. Sirf chaar cheezein — Pure Pooja Ghee, Pooja Til Oil, Lavender
-                Dhoop Sticks aur Bhimseni Camphor. Har ek ko humne khud use karke, test karke rakha hai.
+                That is why our collection is small — only Pure Pooja Ghee, Pooja Til Oil, Lavender Dhoop Sticks and
+                Bhimseni Camphor. We use and test every single one ourselves before selling it.
               </p>
               <p>
-                Hum koi badi company nahi hain, aur hone ka dawa bhi nahi karte. Bas ek chhota Indian brand hai jo
-                aapki puja ki parwah karta hai. Shudh. Satvik. Pavitra.
+                We are not a big company, and we do not pretend to be. We are a small Indian brand that cares about
+                your daily puja — pure, authentic and carefully packed.
               </p>
             </div>
           </Reveal>
 
-          <Reveal delay={0.1} className="lg:pt-10">
+          <Reveal delay={0.08} className="lg:pt-10">
             <div className="relative overflow-hidden rounded-[2rem] bg-espresso p-8 text-cream shadow-soft sm:p-10">
               <div className="pointer-events-none absolute -top-20 -right-20 h-64 w-64 opacity-40">
                 <div className="mandala absolute inset-0" />
@@ -138,13 +138,14 @@ export default async function AboutPage() {
                 <div className="flex h-12 w-12 items-center justify-center rounded-full border border-gold/30 bg-cream/[0.06]">
                   <Sparkles className="h-5 w-5 text-flame" aria-hidden />
                 </div>
-                <p className="mt-8 font-display text-[2rem] leading-[1.15] font-medium text-cream italic sm:text-[2.35rem]">
-                  “Ghar ka mandir chhota ho ya bada, diya shudh hona chahiye. Baaki shraddha khud kar leti hai.”
+                <p className="mt-8 font-display text-[1.7rem] leading-[1.25] font-medium text-cream italic sm:text-[2rem]">
+                  &ldquo;A small mandir or a big one, the diya should be pure. The rest, your devotion takes care
+                  of.&rdquo;
                 </p>
                 <div className="mt-8 flex items-center gap-3">
                   <span className="h-px w-10 bg-gold/60" />
                   <span className="text-[10.5px] font-semibold tracking-[0.2em] text-gold uppercase">
-                    Deepamrit ka waada
+                    The Deepamrit promise
                   </span>
                 </div>
               </div>
@@ -152,11 +153,14 @@ export default async function AboutPage() {
 
             <div className="mt-6 grid gap-4 sm:grid-cols-3">
               {VALUES.map((value) => (
-                <div key={value.title} className="rounded-2xl border border-espresso/8 bg-cream/70 p-4">
+                <div
+                  key={value.title}
+                  className="rounded-2xl border border-espresso/8 bg-cream/70 p-4 transition-all duration-300 hover:-translate-y-0.5 hover:border-gold/40 hover:shadow-card"
+                >
                   <span className="flex h-9 w-9 items-center justify-center rounded-full bg-saffron/10 text-saffron">
                     <value.icon className="h-4 w-4" aria-hidden />
                   </span>
-                  <h3 className="mt-3 font-display text-xl leading-none font-semibold text-espresso">{value.title}</h3>
+                  <h3 className="mt-3 font-display text-xl leading-none text-espresso">{value.title}</h3>
                   <p className="mt-2 text-xs leading-relaxed text-clay">{value.text}</p>
                 </div>
               ))}
@@ -165,48 +169,32 @@ export default async function AboutPage() {
         </div>
       </section>
 
-      {/* Shloka */}
-      <section className="relative overflow-hidden bg-espresso py-16 text-center text-cream md:py-20">
-        <div className="pointer-events-none absolute top-1/2 left-1/2 h-[26rem] w-[26rem] -translate-x-1/2 -translate-y-1/2 opacity-25">
-          <div className="mandala absolute inset-0" />
-        </div>
-        <Reveal className="container-x relative">
-          <Flame className="mx-auto h-7 w-7 text-flame" aria-hidden />
-          <p className="mt-5 font-display text-[2.4rem] leading-tight font-medium text-cream sm:text-5xl">
-            तमसो मा ज्योतिर्गमय
-          </p>
-          <p className="mt-3 font-display text-xl text-cream/65 italic sm:text-2xl">
-            Andhere se mujhe roshni ki taraf le chalo.
-          </p>
-          <p className="mt-5 text-[10.5px] font-semibold tracking-[0.22em] text-gold uppercase">
-            Bṛhadāraṇyaka Upaniṣad • 1.3.28
-          </p>
-        </Reveal>
-      </section>
-
       {/* CTA */}
       <section className="bg-cream py-16 md:py-24">
         <div className="container-x">
           <Reveal className="flex flex-col items-center justify-between gap-6 rounded-[2rem] border border-gold/25 bg-sand px-6 py-10 text-center sm:px-10 md:flex-row md:text-left">
             <div>
-              <h2 className="display-title text-[2.3rem] text-espresso sm:text-4xl">
-                Chaliye, aaj ka diya <em className="text-saffron">shudh ghee se jalayein.</em>
+              <h2 className="display-title text-[2rem] text-espresso sm:text-[2.4rem]">
+                Ready to shop <em className="text-gleam not-italic">pure puja essentials?</em>
               </h2>
               <p className="mt-2 max-w-lg text-sm leading-relaxed text-clay">
-                Samaan mangwaane ke liye shop kholo, ya phir hume likho{" "}
-                <a href={`mailto:${settings.contactEmail}`} className="font-semibold text-espresso underline-offset-4 hover:underline">
+                Visit the shop, or write to us at{" "}
+                <a
+                  href={`mailto:${settings.contactEmail}`}
+                  className="font-semibold text-espresso underline-offset-4 hover:underline"
+                >
                   {settings.contactEmail}
                 </a>
                 .
               </p>
             </div>
             <div className="flex shrink-0 flex-wrap justify-center gap-3">
-              <Link href="/shop" className="btn btn-primary">
-                Samaan dekho
+              <Link href="/shop" className="btn btn-primary shine shadow-glow">
+                Shop all products
                 <ArrowRight className="h-4 w-4" aria-hidden />
               </Link>
               <Link href="/contact" className="btn btn-outline">
-                Baat karein
+                Contact us
                 <ArrowUpRight className="h-4 w-4" aria-hidden />
               </Link>
             </div>

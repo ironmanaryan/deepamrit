@@ -268,7 +268,7 @@ export async function createOrder(input: OrderInput): Promise<Order> {
       subtotal,
       shipping,
       total: Math.round((subtotal + shipping) * 100) / 100,
-      payment: "cod",
+      payment: input.payment === "upi" ? "upi" : "cod",
       status: "new",
     };
 

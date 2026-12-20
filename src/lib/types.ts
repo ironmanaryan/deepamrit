@@ -50,6 +50,13 @@ export type OrderStatus =
   | "delivered"
   | "cancelled";
 
+export type PaymentMethod = "cod" | "upi";
+
+export const PAYMENT_LABELS: Record<PaymentMethod, string> = {
+  cod: "Cash on Delivery",
+  upi: "UPI / QR Code",
+};
+
 export type OrderItem = {
   productId: string;
   name: string;
@@ -80,7 +87,7 @@ export type Order = {
   subtotal: number;
   shipping: number;
   total: number;
-  payment: "cod";
+  payment: PaymentMethod;
   status: OrderStatus;
 };
 

@@ -212,7 +212,7 @@ export default function SettingsPanel({ settings, onRefresh, toast }: SettingsPa
                   type="text"
                   value={form.heroNote}
                   onChange={(event) => setField("heroNote", event.target.value)}
-                  placeholder="Shudh • Satvik • Pavitra"
+                  placeholder="Pure • Authentic • Fast delivery"
                   className="field"
                 />
               </div>

@@ -15,8 +15,8 @@
   --color-maroon: #5f2119;
   --color-leaf: #4c6b45;
 
-  --font-sans: var(--font-teko), ui-sans-serif, system-ui, sans-serif;
-  --font-display: var(--font-teko), ui-sans-serif, system-ui, sans-serif;
+  --font-sans: var(--font-hammersmith), ui-sans-serif, system-ui, sans-serif;
+  --font-display: var(--font-hammersmith), ui-sans-serif, system-ui, sans-serif;
 
   --shadow-soft: 0 24px 70px -28px rgba(43, 23, 14, 0.28);
   --shadow-card: 0 16px 40px -24px rgba(43, 23, 14, 0.22);
@@ -32,7 +32,7 @@
     background-color: var(--color-cream);
     color: var(--color-espresso);
     font-family: var(--font-sans);
-    letter-spacing: 0.01em;
+    letter-spacing: 0;
     -webkit-font-smoothing: antialiased;
     text-rendering: optimizeLegibility;
     overflow-x: hidden;
@@ -129,9 +129,86 @@
 
 .display-title {
   font-family: var(--font-display);
-  font-weight: 600;
-  letter-spacing: 0.005em;
-  line-height: 1.1;
+  font-weight: 400;
+  letter-spacing: 0;
+  line-height: 1.12;
+}
+
+/* Glossy shine sweep */
+.shine {
+  position: relative;
+  overflow: hidden;
+  isolation: isolate;
+}
+.shine::after {
+  content: "";
+  position: absolute;
+  top: -60%;
+  left: -80%;
+  width: 45%;
+  height: 220%;
+  background: linear-gradient(
+    100deg,
+    transparent 0%,
+    rgba(255, 255, 255, 0.5) 45%,
+    rgba(255, 255, 255, 0.85) 50%,
+    rgba(255, 255, 255, 0.5) 55%,
+    transparent 100%
+  );
+  transform: rotate(18deg);
+  transition: left 0.75s cubic-bezier(0.22, 1, 0.36, 1);
+  pointer-events: none;
+  z-index: 1;
+  opacity: 0.75;
+}
+.shine:hover::after,
+.group:hover .shine::after {
+  left: 140%;
+}
+
+.btn-primary {
+  position: relative;
+  overflow: hidden;
+  isolation: isolate;
+}
+.btn-primary::after {
+  content: "";
+  position: absolute;
+  top: -50%;
+  left: -70%;
+  width: 40%;
+  height: 200%;
+  background: linear-gradient(100deg, transparent, rgba(255, 255, 255, 0.42), transparent);
+  transform: rotate(20deg);
+  transition: left 0.65s cubic-bezier(0.22, 1, 0.36, 1);
+  pointer-events: none;
+}
+.btn-primary:hover:not(:disabled)::after {
+  left: 130%;
+}
+
+.text-gleam {
+  background: linear-gradient(100deg, #c85f18 0%, #f0a13a 35%, #e07a22 55%, #b95412 100%);
+  background-size: 200% auto;
+  -webkit-background-clip: text;
+  background-clip: text;
+  color: transparent;
+  animation: gleam 6s ease-in-out infinite;
+}
+@keyframes gleam {
+  0%,
+  100% {
+    background-position: 0% center;
+  }
+  50% {
+    background-position: 100% center;
+  }
+}
+
+.shadow-glow {
+  box-shadow:
+    0 18px 45px -22px rgba(217, 106, 31, 0.45),
+    0 4px 14px -8px rgba(43, 23, 14, 0.25);
 }
 
 .text-balance {
@@ -456,7 +533,12 @@ input[type="number"] {
   .floaty,
   .floaty-slow,
   .floaty-slower,
-  .flame-pulse {
+  .flame-pulse,
+  .text-gleam {
+    animation: none !important;
+  }
+  .shine::after,
+  .btn-primary::after {
     animation: none !important;
   }
   *,

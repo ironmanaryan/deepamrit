@@ -1,4 +1,4 @@
-import { ORDER_STATUSES, type OrderStatus, type Settings } from "./types";
+import { ORDER_STATUSES, type OrderStatus, type PaymentMethod, type Settings } from "./types";
 import { slugify } from "./format";
 
 export class ValidationError extends Error {
@@ -84,6 +84,7 @@ export function parseProductInput(raw: unknown): ProductInput {
 }
 
 export type OrderInput = {
+  payment: PaymentMethod;
   items: { id: string; quantity: number }[];
   customer: {
     name: string;
@@ -139,7 +140,9 @@ export function parseOrderInput(raw: unknown): OrderInput {
   if (state.length < 2) throw new ValidationError("Please enter your state.");
   if (!/^\d{6}$/.test(pincode)) throw new ValidationError("Please enter a valid 6-digit PIN code.");
 
-  return { items, customer: { name, phone, email, address, city, state, pincode, notes } };
+  const payment: PaymentMethod = r.payment === "upi" ? "upi" : "cod";
+
+  return { payment, items, customer: { name, phone, email, address, city, state, pincode, notes } };
 }
 
 export function parseMessageInput(raw: unknown) {

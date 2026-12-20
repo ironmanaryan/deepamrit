@@ -240,7 +240,7 @@ export default function CartDrawer({ settings }: { settings: Settings }) {
                     Continue shopping
                   </button>
                   <p className="mt-4 text-center text-[11px] text-clay/80">
-                    Cash on delivery available across India.
+                    Cash on Delivery and UPI available across India.
                   </p>
                 </div>
               </>

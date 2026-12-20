@@ -1,11 +1,11 @@
 import type { Metadata, Viewport } from "next";
-import { Teko } from "next/font/google";
+import { Hammersmith_One } from "next/font/google";
 import "./globals.css";
 
-const teko = Teko({
-  subsets: ["latin", "devanagari"],
-  weight: ["300", "400", "500", "600", "700"],
-  variable: "--font-teko",
+const hammersmith = Hammersmith_One({
+  subsets: ["latin"],
+  weight: "400",
+  variable: "--font-hammersmith",
   display: "swap",
 });
 
@@ -18,7 +18,7 @@ export const metadata: Metadata = {
     template: "%s | Deepamrit",
   },
   description:
-    "Pure Pooja Ghee, Pooja Til Oil, Lavender Dhoop Sticks and Bhimseni Camphor for your daily puja. Shudh, satvik and pavitra essentials, made with devotion in India.",
+    "Buy Pure Pooja Ghee, Pooja Til Oil, Lavender Dhoop Sticks and Bhimseni Camphor online. Pure, authentic puja essentials delivered across India with Cash on Delivery and UPI.",
   keywords: [
     "Deepamrit",
     "pooja ghee",
@@ -26,7 +26,7 @@ export const metadata: Metadata = {
     "lavender dhoop stick",
     "bhimseni camphor",
     "puja essentials online",
-    "satvik puja products",
+    "puja products online",
   ],
   applicationName: "Deepamrit",
   authors: [{ name: "Deepamrit" }],
@@ -36,14 +36,14 @@ export const metadata: Metadata = {
     siteName: "Deepamrit",
     title: "Deepamrit — Pure Puja Essentials, Made with Devotion",
     description:
-      "Handpicked ghee, til oil, dhoop and camphor for your daily puja. Shudh, satvik and pavitra — made with devotion in India.",
+      "Handpicked ghee, til oil, dhoop and camphor for your daily puja. Pure, authentic essentials delivered across India.",
     url: siteUrl,
   },
   twitter: {
     card: "summary_large_image",
     title: "Deepamrit — Pure Puja Essentials, Made with Devotion",
     description:
-      "Handpicked ghee, til oil, dhoop and camphor for your daily puja. Made with devotion in India.",
+      "Handpicked ghee, til oil, dhoop and camphor for your daily puja. Made in India.",
   },
   icons: {
     icon: [{ url: "/icon.png", type: "image/png" }],
@@ -59,7 +59,7 @@ export const viewport: Viewport = {
 
 export default function RootLayout({ children }: { children: React.ReactNode }) {
   return (
-    <html lang="en-IN" className={teko.variable}>
+    <html lang="en-IN" className={hammersmith.variable}>
       <body className="min-h-screen bg-cream font-sans text-espresso antialiased">{children}</body>
     </html>
   );

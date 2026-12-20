@@ -28,22 +28,20 @@ export default function SiteFooter({ settings }: { settings: Settings }) {
       <div className="container-x relative pt-16 pb-8 md:pt-20">
         <div className="grid gap-12 md:grid-cols-2 lg:grid-cols-12 lg:gap-8">
           <div className="lg:col-span-4">
-            <Link href="/" aria-label="Deepamrit home" className="inline-block">
-              <Image
-                src="/images/logo-light.png"
-                alt="Deepamrit"
-                width={541}
-                height={232}
-                className="h-12 w-auto sm:h-14"
-              />
+            <Link
+              href="/"
+              aria-label="Deepamrit home"
+              className="inline-flex items-center rounded-2xl bg-ivory px-4 py-2.5 shadow-card transition-transform duration-300 hover:-translate-y-0.5"
+            >
+              <Image src="/images/logo.png" alt="Deepamrit" width={307} height={143} className="h-10 w-auto sm:h-11" />
             </Link>
             <p className="mt-5 max-w-sm text-sm leading-relaxed text-cream/65">{settings.footerNote}</p>
             <div className="mt-6 flex items-center gap-2.5 text-[10.5px] font-semibold tracking-[0.22em] text-gold uppercase">
-              <span>Shudh</span>
+              <span>Pure</span>
               <span className="h-1 w-1 rounded-full bg-gold/70" />
-              <span>Satvik</span>
+              <span>Authentic</span>
               <span className="h-1 w-1 rounded-full bg-gold/70" />
-              <span>Pavitra</span>
+              <span>Fast delivery</span>
             </div>
           </div>
 
@@ -146,11 +144,11 @@ export default function SiteFooter({ settings }: { settings: Settings }) {
         </div>
 
         <div className="mt-14 border-t border-cream/10 pt-8 text-center">
-          <p className="font-display text-[1.45rem] leading-snug text-gold/90 sm:text-[1.7rem]">
-            ॐ शान्तिः शान्तिः शान्तिः
+          <p className="font-display text-[1.35rem] leading-snug text-gold/90 sm:text-[1.55rem]">
+            Pure puja essentials, delivered with care.
           </p>
-          <p className="mt-1 text-[11.5px] tracking-[0.04em] text-cream/45 italic">
-            Shanti, shanti, shanti — har ghar me.
+          <p className="mt-1 text-[11.5px] tracking-[0.06em] text-cream/45 uppercase">
+            Cash on Delivery • UPI • Free delivery above ₹499
           </p>
         </div>
 

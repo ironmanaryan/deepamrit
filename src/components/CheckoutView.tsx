@@ -13,13 +13,14 @@ import {
   Lock,
   Minus,
   Plus,
+  QrCode,
   ShieldCheck,
   ShoppingBag,
   Truck,
 } from "lucide-react";
 import { useCart } from "./CartProvider";
 import { formatINR } from "@/lib/format";
-import type { Order, Settings } from "@/lib/types";
+import type { Order, PaymentMethod, Settings } from "@/lib/types";
 
 const STATES = [
   "Andhra Pradesh",
@@ -113,6 +114,7 @@ export default function CheckoutView({ settings }: { settings: Settings }) {
   const [formError, setFormError] = useState("");
   const [submitting, setSubmitting] = useState(false);
   const [placed, setPlaced] = useState(false);
+  const [payment, setPayment] = useState<PaymentMethod>("cod");
 
   const shipping =
     items.length === 0 ? 0 : settings.freeShippingAbove > 0 && subtotal >= settings.freeShippingAbove ? 0 : settings.shippingFee;
@@ -153,6 +155,7 @@ export default function CheckoutView({ settings }: { settings: Settings }) {
         method: "POST",
         headers: { "Content-Type": "application/json" },
         body: JSON.stringify({
+          payment,
           items: items.map((line) => ({ id: line.id, quantity: line.quantity })),
           customer: {
             name: fields.name,
@@ -486,30 +489,93 @@ export default function CheckoutView({ settings }: { settings: Settings }) {
                 </span>
                 <div>
                   <h2 className="font-display text-[1.6rem] leading-none font-semibold text-espresso">Payment method</h2>
-                  <p className="mt-1 text-xs text-clay">Simple and secure — pay when it arrives.</p>
+                  <p className="mt-1 text-xs text-clay">Pay at your door or scan the UPI QR code.</p>
                 </div>
               </div>
 
-              <label className="mt-6 flex cursor-pointer items-start gap-3.5 rounded-2xl border-2 border-saffron/50 bg-saffron/[0.05] p-4">
-                <input type="radio" name="payment" value="cod" checked readOnly className="sr-only" />
-                <span className="mt-0.5 flex h-5 w-5 shrink-0 items-center justify-center rounded-full border-2 border-saffron bg-saffron text-white">
-                  <Check className="h-3 w-3" strokeWidth={3} aria-hidden />
-                </span>
-                <span className="flex h-10 w-10 shrink-0 items-center justify-center rounded-full bg-ivory text-saffron">
-                  <Banknote className="h-5 w-5" aria-hidden />
-                </span>
-                <span className="min-w-0 flex-1">
-                  <span className="flex flex-wrap items-center gap-2 font-semibold text-espresso">
-                    Cash on Delivery
-                    <span className="rounded-full bg-leaf/10 px-2 py-0.5 text-[9.5px] font-bold tracking-[0.1em] text-leaf uppercase">
-                      Available
+              <div className="mt-6 grid gap-3 sm:grid-cols-2">
+                {(
+                  [
+                    {
+                      value: "cod" as const,
+                      icon: Banknote,
+                      title: "Cash on Delivery",
+                      text: "Pay in cash when your order reaches your door.",
+                    },
+                    {
+                      value: "upi" as const,
+                      icon: QrCode,
+                      title: "UPI / QR Code",
+                      text: "Scan the QR with any UPI app and pay instantly.",
+                    },
+                  ] as const
+                ).map((option) => {
+                  const active = payment === option.value;
+                  return (
+                    <label
+                      key={option.value}
+                      className={`flex cursor-pointer items-start gap-3.5 rounded-2xl border-2 p-4 transition-all duration-200 ${
+                        active
+                          ? "border-saffron/60 bg-saffron/[0.06] shadow-[0_10px_28px_-20px_rgba(217,106,31,0.7)]"
+                          : "border-espresso/10 bg-cream/40 hover:border-espresso/25"
+                      }`}
+                    >
+                      <input
+                        type="radio"
+                        name="payment"
+                        value={option.value}
+                        checked={active}
+                        onChange={() => setPayment(option.value)}
+                        className="sr-only"
+                        disabled={submitting}
+                      />
+                      <span
+                        className={`mt-0.5 flex h-5 w-5 shrink-0 items-center justify-center rounded-full border-2 ${
+                          active ? "border-saffron bg-saffron text-white" : "border-espresso/20 bg-ivory"
+                        }`}
+                      >
+                        {active && <Check className="h-3 w-3" strokeWidth={3} aria-hidden />}
+                      </span>
+                      <span className="min-w-0 flex-1">
+                        <span className="flex items-center gap-2 font-semibold text-espresso">
+                          <option.icon className="h-4 w-4 text-saffron" aria-hidden />
+                          {option.title}
+                        </span>
+                        <span className="mt-1 block text-[12.5px] leading-relaxed text-clay">{option.text}</span>
+                      </span>
+                    </label>
+                  );
+                })}
+              </div>
+
+              {payment === "upi" && (
+                <div className="mt-4 flex flex-col items-center gap-4 rounded-2xl border border-gold/30 bg-cream/60 p-5 text-center sm:flex-row sm:text-left">
+                  <span className="arch-sm relative h-[168px] w-[168px] shrink-0 overflow-hidden border-4 border-ivory bg-ivory shadow-card">
+                    {/* eslint-disable-next-line @next/next/no-img-element */}
+                    <img
+                      src="/images/upi-qr.svg"
+                      alt="Demo UPI QR code"
+                      width={168}
+                      height={168}
+                      className="h-full w-full object-contain"
+                    />
+                  </span>
+                  <span className="min-w-0">
+                    <span className="inline-flex items-center gap-2 font-display text-[1.4rem] leading-none text-espresso">
+                      <QrCode className="h-4 w-4 text-saffron" aria-hidden />
+                      Scan &amp; pay {formatINR(total)}
+                    </span>
+                    <span className="mt-2 block text-[12.5px] leading-relaxed text-clay">
+                      Open any UPI app (GPay, PhonePe, Paytm), scan this QR code and complete the payment. Then place
+                      your order below.
+                    </span>
+                    <span className="mt-2 inline-flex items-center gap-1.5 rounded-full bg-gold/15 px-2.5 py-1 text-[10px] font-bold tracking-[0.08em] text-cocoa uppercase">
+                      Demo QR — UPI ID coming soon
                     </span>
                   </span>
-                  <span className="mt-1 block text-[13px] leading-relaxed text-clay">
-                    Pay in cash when your order reaches your door. No advance payment needed.
-                  </span>
-                </span>
-              </label>
+                </div>
+              )}
+
               <p className="mt-3 flex items-start gap-2 text-[11.5px] leading-relaxed text-clay/85">
                 <ShieldCheck className="mt-0.5 h-4 w-4 shrink-0 text-leaf" aria-hidden />
                 Our team may call you to confirm your order before dispatch.
@@ -650,7 +716,7 @@ export default function CheckoutView({ settings }: { settings: Settings }) {
 
                 <p className="mt-3 flex items-center justify-center gap-1.5 text-center text-[11px] text-clay/85">
                   <ShieldCheck className="h-3.5 w-3.5 text-leaf" aria-hidden />
-                  Cash on delivery • No advance payment
+                  {payment === "upi" ? "Pay by UPI QR code" : "Cash on delivery • No advance payment"}
                 </p>
                 <p className="mt-2 text-center text-[10.5px] leading-relaxed text-clay/70">
                   By placing this order, you agree to be contacted on the number provided for delivery updates.

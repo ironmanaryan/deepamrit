@@ -89,17 +89,17 @@ export default function SiteHeader({ settings }: { settings: Settings }) {
       >
         <div
           className={`container-x flex items-center justify-between transition-all duration-500 ${
-            scrolled ? "h-[68px]" : "h-[80px]"
+            scrolled ? "h-[64px]" : "h-[76px]"
           }`}
         >
           <Link href="/" aria-label="Deepamrit home" className="shrink-0">
             <Image
               src="/images/logo.png"
               alt="Deepamrit"
-              width={541}
-              height={232}
+              width={307}
+              height={143}
               priority
-              className={`w-auto transition-all duration-500 ${scrolled ? "h-9 sm:h-10" : "h-10 sm:h-12"}`}
+              className={`w-auto transition-all duration-500 ${scrolled ? "h-9 sm:h-10" : "h-11 sm:h-12"}`}
             />
           </Link>
 
@@ -182,7 +182,8 @@ export default function SiteHeader({ settings }: { settings: Settings }) {
             <div className="pointer-events-none absolute -top-24 -right-24 h-80 w-80 rounded-full bg-saffron/12 blur-3xl" />
             <div className="container-x relative flex h-[80px] shrink-0 items-center justify-between">
               <Link href="/" onClick={() => setMenuOpen(false)} aria-label="Deepamrit home">
-                <Image src="/images/logo.png" alt="Deepamrit" width={541} height={232} className="h-11 w-auto" />
+                <Image src="/images/logo.png" alt="Deepamrit"               width={307}
+              height={143} className="h-11 w-auto" />
               </Link>
               <button
                 type="button"
@@ -230,7 +231,7 @@ export default function SiteHeader({ settings }: { settings: Settings }) {
                   <ArrowUpRight className="h-4 w-4" aria-hidden />
                 </Link>
                 <p className="text-center text-xs tracking-[0.14em] text-clay uppercase">
-                  Shudh • Satvik • Pavitra
+                  Pure • Authentic • Fast delivery
                 </p>
               </motion.div>
             </nav>

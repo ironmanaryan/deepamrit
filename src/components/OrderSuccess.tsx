@@ -12,10 +12,11 @@ import {
   MapPin,
   PackageCheck,
   Phone,
+  QrCode,
   ShoppingBag,
 } from "lucide-react";
 import { formatDateTime, formatINR } from "@/lib/format";
-import type { Order } from "@/lib/types";
+import { PAYMENT_LABELS, type Order } from "@/lib/types";
 
 export default function OrderSuccess({ orderId }: { orderId: string }) {
   const reduce = useReducedMotion();
@@ -203,12 +204,20 @@ export default function OrderSuccess({ orderId }: { orderId: string }) {
 
               <div className="rounded-2xl border border-espresso/8 bg-cream/60 p-4">
                 <div className="flex items-center gap-2 text-[10px] font-bold tracking-[0.16em] text-saffron uppercase">
-                  <CreditCard className="h-3.5 w-3.5" aria-hidden />
+                  {order.payment === "upi" ? (
+                    <QrCode className="h-3.5 w-3.5" aria-hidden />
+                  ) : (
+                    <CreditCard className="h-3.5 w-3.5" aria-hidden />
+                  )}
                   Payment
                 </div>
-                <p className="mt-2.5 text-sm font-semibold text-espresso">Cash on Delivery</p>
+                <p className="mt-2.5 text-sm font-semibold text-espresso">
+                  {PAYMENT_LABELS[order.payment] ?? PAYMENT_LABELS.cod}
+                </p>
                 <p className="mt-1 text-[12.5px] leading-relaxed text-clay">
-                  Pay {formatINR(order.total)} in cash when your order arrives.
+                  {order.payment === "upi"
+                    ? `Pay ${formatINR(order.total)} via UPI QR code. We will confirm your payment on call before dispatch.`
+                    : `Pay ${formatINR(order.total)} in cash when your order arrives.`}
                 </p>
               </div>
 
