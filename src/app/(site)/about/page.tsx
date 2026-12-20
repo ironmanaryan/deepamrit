@@ -9,7 +9,7 @@ export const dynamic = "force-dynamic";
 
 export const metadata = pageMetadata(
   "Our Story",
-  "Deepamrit is a small Indian brand for daily puja essentials — pure Pooja Til Oil and Bhimseni Camphor. Read our story.",
+  "Deepamrit is a small Indian brand for daily puja essentials — pure Pooja Ghee, Til Oil, Bhimseni Camphor and Rose Agarbatti. Read our story.",
 );
 
 const VALUES = [
@@ -32,13 +32,13 @@ const VALUES = [
 
 export default async function AboutPage() {
   const { products, settings } = await getCatalog();
-  const tilOil = products.find((p) => p.slug === "pooja-til-oil-1l") ?? products[0] ?? null;
+  const ghee = products.find((p) => p.slug === "pure-pooja-ghee-1l") ?? products[0] ?? null;
   const camphor = products.find((p) => p.slug === "bhimseni-camphor-jar") ?? products[1] ?? products[0] ?? null;
-  const packOf3 = products.find((p) => p.slug === "pooja-til-oil-pack-of-3") ?? products[2] ?? products[0] ?? null;
+  const agarbatti = products.find((p) => p.slug === "rose-agarbatti-pack-of-2") ?? products[2] ?? products[0] ?? null;
   const frames = [
-    { product: tilOil, label: "For the daily diya" },
+    { product: ghee, label: "For the daily diya" },
     { product: camphor, label: "For the evening aarti" },
-    { product: packOf3, label: "For festivals and havan" },
+    { product: agarbatti, label: "For a calm, fragrant room" },
   ].filter((frame) => frame.product);
 
   return (
@@ -110,16 +110,17 @@ export default async function AboutPage() {
             <div className="mt-6 space-y-4 text-[15px] leading-relaxed text-clay">
               <p>
                 Every home has its own small ritual. A diya lit before tea. Two quiet minutes in front of the mandir.
-                The soft smell of camphor that settles over the whole house in the evening. These seem like small
-                things, but our days are built around them.
+                The soft smell of agarbatti and camphor that settles over the whole house in the evening. These seem
+                like small things, but our days are built around them.
               </p>
               <p>
                 We believe the things used in those moments should be as clean as your intention. A diya that burns
-                clean with pure til oil. Camphor that burns away completely and leaves the air fresh.
+                clean with pure ghee and til oil. Camphor that burns away completely, and a rose agarbatti that settles
+                the mind.
               </p>
               <p>
-                That is why our collection is small — only Pooja Til Oil and Bhimseni Camphor, in a few easy sizes.
-                We use and test every single one ourselves before selling it.
+                That is why our collection is small — only Pooja Ghee, Pooja Til Oil, Bhimseni Camphor and Rose
+                Agarbatti, in a few easy sizes. We use and test every single one ourselves before selling it.
               </p>
               <p>
                 We are not a big company, and we do not pretend to be. We are a small Indian brand that cares about

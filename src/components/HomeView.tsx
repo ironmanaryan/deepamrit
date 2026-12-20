@@ -37,7 +37,7 @@ const BENEFITS = [
   { icon: Truck, title: "Fast delivery", text: "Dispatched in 1–2 working days" },
   { icon: Banknote, title: "COD & UPI", text: "Pay at your door or scan to pay" },
   { icon: PackageCheck, title: "Safe packing", text: "Leak-proof, tightly sealed" },
-  { icon: Sparkles, title: "Just 2 essentials", text: "Til oil & camphor, tried and trusted" },
+  { icon: Sparkles, title: "Puja, all sorted", text: "Ghee, til oil, camphor & agarbatti" },
 ];
 
 const RITUAL = [
@@ -45,13 +45,13 @@ const RITUAL = [
     icon: Flame,
     step: "01",
     title: "Light the diya",
-    text: "Fill a clean diya with a little Pooja Til Oil. A cotton wick and a steady flame is all it takes.",
+    text: "Fill a clean diya with a little Pure Pooja Ghee or Pooja Til Oil. A cotton wick and a steady flame is all it takes.",
   },
   {
     icon: Leaf,
     step: "02",
-    title: "Offer camphor",
-    text: "Place a small piece of Bhimseni Camphor in the aarti plate. Its fresh, divine aroma settles the room before you sit down to pray.",
+    title: "Offer agarbatti",
+    text: "Light one Rose Agarbatti stick and let the soft fragrance settle the room before you sit down to pray.",
   },
   {
     icon: Sparkles,
@@ -70,8 +70,8 @@ const RITUAL = [
 const PROMISES = [
   {
     icon: Leaf,
-    title: "No mixing in til oil",
-    text: "Only pure sesame til oil goes into every bottle. No blends, no shortcuts.",
+    title: "Pure ghee and til oil",
+    text: "Only pure Pooja Ghee and sesame til oil go into every jar and bottle. No blends, no shortcuts.",
   },
   {
     icon: Flame,
@@ -81,7 +81,7 @@ const PROMISES = [
   {
     icon: Sparkles,
     title: "Clean burn, less smoke",
-    text: "Our til oil and camphor burn clean — a steady flame and a fresh, light fragrance.",
+    text: "Our ghee, til oil, camphor and agarbatti burn clean — a steady flame and a fresh, light fragrance.",
   },
   {
     icon: PackageCheck,
@@ -97,7 +97,7 @@ const FAQS = [
   },
   {
     q: "How should I store the products?",
-    a: "Keep til oil in a cool, dry place away from sunlight. Store camphor in its sealed jar or pouch, away from heat and fire.",
+    a: "Keep ghee and til oil in a cool, dry place away from sunlight. Store camphor and agarbatti in their sealed jar or pouch, away from heat and fire.",
   },
   {
     q: "How long does delivery take?",
@@ -117,7 +117,7 @@ export default function HomeView({ products, settings }: HomeViewProps) {
   const reduce = useReducedMotion();
 
   const heroProduct =
-    products.find((p) => p.slug === "pooja-til-oil-pack-of-3") ?? products.find((p) => p.featured) ?? products[0] ?? null;
+    products.find((p) => p.slug === "pure-pooja-ghee-1l") ?? products.find((p) => p.featured) ?? products[0] ?? null;
   const tilOil = products.find((p) => p.slug === "pooja-til-oil-1l") ?? products[1] ?? null;
   const camphor = products.find((p) => p.slug === "bhimseni-camphor-jar") ?? products[2] ?? null;
   const storyMain =
@@ -436,8 +436,8 @@ export default function HomeView({ products, settings }: HomeViewProps) {
             </Reveal>
             <Reveal delay={0.08} className="max-w-sm md:text-right">
               <p className="text-[13.5px] leading-relaxed text-clay">
-                Just two essentials in four easy packs. Pure Pooja Til Oil for your diya and Bhimseni Camphor for
-                aarti — handpicked for your home mandir.
+                Pooja Ghee and Til Oil for your diya, Bhimseni Camphor for aarti and Rose Agarbatti for a calm room —
+                handpicked for your home mandir.
               </p>
               <Link
                 href="/shop"
@@ -532,8 +532,8 @@ export default function HomeView({ products, settings }: HomeViewProps) {
               Four small steps, <em className="text-gleam not-italic">one calm moment.</em>
             </h2>
             <p className="mx-auto mt-4 max-w-xl text-[13.5px] leading-relaxed text-clay">
-              A puja at home does not need to be long or loud. Two essentials and a few quiet minutes are enough to
-              start the day well, or to close it with a peaceful mind.
+              A puja at home does not need to be long or loud. A few good essentials and some quiet minutes are enough
+              to start the day well, or to close it with a peaceful mind.
             </p>
           </Reveal>
 
@@ -609,12 +609,13 @@ export default function HomeView({ products, settings }: HomeViewProps) {
             </Reveal>
             <Reveal delay={0.07}>
               <p className="mt-5 text-[14px] leading-relaxed text-clay">
-                Deepamrit started with a simple question: if we light a diya every day, why not use til oil that is
-                actually pure? We could not find a brand we fully trusted, so we made our own.
+                Deepamrit started with a simple question: if we light a diya every day, why not use ghee and oil that
+                are actually pure? We could not find a brand we fully trusted, so we made our own.
               </p>
               <p className="mt-3.5 text-[14px] leading-relaxed text-clay">
-                So we kept the range small. Just Pooja Til Oil and Bhimseni Camphor — the two things a puja at home
-                really needs. No fifty-product catalogue, no big claims. Only products we use ourselves.
+                So we kept the range small. Just Pooja Ghee, Til Oil, Bhimseni Camphor and Rose Agarbatti — the few
+                things a puja at home really needs. No fifty-product catalogue, no big claims. Only products we use
+                ourselves.
               </p>
             </Reveal>
 
@@ -663,7 +664,7 @@ export default function HomeView({ products, settings }: HomeViewProps) {
               No mixing. <em className="text-flame not-italic">No excuses.</em>
             </h2>
             <p className="mx-auto mt-4 max-w-xl text-[13.5px] leading-relaxed text-cream/65">
-              We do not make fifty things. We make two essentials, and we stand behind each one — honestly.
+              We do not make fifty things. We make a few essentials, and we stand behind each one — honestly.
             </p>
           </Reveal>
 

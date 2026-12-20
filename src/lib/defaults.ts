@@ -6,7 +6,7 @@ export const DEFAULT_SETTINGS: Settings = {
   heroTitle: "Pure puja essentials,",
   heroHighlight: "made for every home.",
   heroText:
-    "Pure sesame Pooja Til Oil for your diya and Bhimseni Camphor for aarti — the two essentials for your daily puja. Made with care, packed tight and delivered to your door. Pay by Cash on Delivery or UPI.",
+    "Pure Pooja Ghee and Til Oil for your diya, Bhimseni Camphor for aarti and Rose Agarbatti for a calm, fragrant room — everything your daily puja needs. Made with care, packed tight and delivered to your door. Pay by Cash on Delivery or UPI.",
   heroNote: "Pure • Authentic • Fast delivery",
   shippingFee: 49,
   freeShippingAbove: 499,
@@ -16,13 +16,97 @@ export const DEFAULT_SETTINGS: Settings = {
   whatsapp: "918169514286",
   instagram: "",
   footerNote:
-    "Deepamrit is a small Indian brand for daily puja essentials. We keep our range short — pure Pooja Til Oil and Bhimseni Camphor — and make each one with care.",
+    "Deepamrit is a small Indian brand for daily puja essentials. We keep our range short — pure Pooja Ghee, Til Oil, Bhimseni Camphor and Rose Agarbatti — and make each one with care.",
 };
 
 const SEED_DATE = "2026-01-01T00:00:00.000Z";
 
 function seedProducts(): Product[] {
   return [
+    {
+      id: "ghee-1l",
+      slug: "pure-pooja-ghee-1l",
+      name: "Pure Pooja Ghee 1 L",
+      tagline: "Non-edible ghee for a clean, steady diya and havan",
+      description:
+        "Pure non-edible Pooja Ghee made for diya and havan. Enriched with cow ghee, it burns with a steady, clean flame, leaves no residue after burning and spreads a pleasant, devotional fragrance. Not for consumption. Comes in a sealed 1 litre jar.",
+      price: 351,
+      mrp: 599,
+      weight: "1 Litre",
+      category: "Puja Ghee",
+      image: "/images/products/pure-pooja-ghee-1l.webp",
+      badge: "Bestseller",
+      featured: true,
+      inStock: true,
+      stock: 60,
+      features: [
+        "Non-edible ghee — for diya and havan only",
+        "Enriched with cow ghee",
+        "Burns clean with a steady flame",
+        "Leaves no residue after burning",
+        "Pleasant, devotional fragrance",
+      ],
+      ingredients: "Pooja ghee blend enriched with cow ghee. Non-edible — not for consumption.",
+      usage:
+        "Use a clean spoon and a cotton wick for diya or havan. Not for food use. Store in a cool, dry place away from sunlight.",
+      createdAt: SEED_DATE,
+    },
+    {
+      id: "ghee-2l",
+      slug: "pure-pooja-ghee-pack-of-2",
+      name: "Pure Pooja Ghee Pack of 2",
+      tagline: "Two 1 litre jars of non-edible ghee for daily puja",
+      description:
+        "A pack of two 1 litre jars of pure non-edible Pooja Ghee. Enriched with cow ghee, it burns clean with a steady flame and leaves a pleasant fragrance for diya, lamp and havan. Not for consumption. A full 2 litres for regular puja at home.",
+      price: 662,
+      mrp: 998,
+      weight: "2 × 1 Litre",
+      category: "Puja Ghee",
+      image: "/images/products/pure-pooja-ghee-pack-of-2.webp",
+      badge: "Family pack",
+      featured: true,
+      inStock: true,
+      stock: 40,
+      features: [
+        "Pack of two 1 litre jars (2 L total)",
+        "Non-edible ghee — for diya and havan only",
+        "Enriched with cow ghee",
+        "Burns clean, leaves no residue",
+        "Pleasant fragrance for daily puja",
+      ],
+      ingredients: "Pooja ghee blend enriched with cow ghee. Non-edible — not for consumption.",
+      usage:
+        "Use a clean spoon and a cotton wick for diya or havan. Not for food use. Store in a cool, dry place away from sunlight.",
+      createdAt: SEED_DATE,
+    },
+    {
+      id: "ghee-3l",
+      slug: "pure-pooja-ghee-pack-of-3",
+      name: "Pure Pooja Ghee Pack of 3",
+      tagline: "Festival pack — three 1 litre jars of non-edible ghee",
+      description:
+        "A festival pack of three 1 litre jars of pure non-edible Pooja Ghee. Enriched with cow ghee, it burns clean with a steady flame and leaves a pleasant fragrance for diya, lamp and havan. Not for consumption. A full 3 litres that lasts through festive weeks.",
+      price: 904,
+      mrp: 1497,
+      weight: "3 × 1 Litre",
+      category: "Puja Ghee",
+      image: "/images/products/pure-pooja-ghee-pack-of-3.webp",
+      badge: "Best value",
+      featured: true,
+      inStock: true,
+      stock: 30,
+      features: [
+        "Pack of three 1 litre jars (3 L total)",
+        "Non-edible ghee — for diya and havan only",
+        "Enriched with cow ghee",
+        "Best value for festivals and daily puja",
+        "Burns clean, leaves no residue",
+      ],
+      ingredients: "Pooja ghee blend enriched with cow ghee. Non-edible — not for consumption.",
+      usage:
+        "Use a clean spoon and a cotton wick for diya or havan. Not for food use. Store in a cool, dry place away from sunlight.",
+      createdAt: SEED_DATE,
+    },
     {
       id: "til-oil-1l",
       slug: "pooja-til-oil-1l",
@@ -133,6 +217,34 @@ function seedProducts(): Product[] {
       ingredients: "Pure Bhimseni camphor.",
       usage:
         "Light a small piece in an aarti plate or camphor holder. Keep away from children, pets and curtains.",
+      createdAt: SEED_DATE,
+    },
+    {
+      id: "agarbatti-rose",
+      slug: "rose-agarbatti-pack-of-2",
+      name: "Rose Agarbatti Pack of 2",
+      tagline: "Soft rose fragrance for daily puja and a peaceful room",
+      description:
+        "Premium rose agarbatti in a pack of two 100 g jars. The fragrance is soft and long-lasting — just right for daily puja, havan and quiet prayer time. Light one stick in the morning or evening aarti and let the room settle into a peaceful atmosphere.",
+      price: 133,
+      mrp: 199,
+      weight: "2 × 100 g",
+      category: "Agarbatti",
+      image: "/images/products/rose-agarbatti.webp",
+      badge: "New",
+      featured: true,
+      inStock: true,
+      stock: 70,
+      features: [
+        "Rose fragrance — premium agarbatti",
+        "Long-lasting fragrance",
+        "Ideal for daily pooja and havan",
+        "Pack of 2 jars (100 g each)",
+        "Creates a peaceful atmosphere",
+      ],
+      ingredients: "Natural masala blend with rose fragrance.",
+      usage:
+        "Light the tip, let it glow and place it in an agarbatti holder. Burn in a ventilated room, away from children and curtains.",
       createdAt: SEED_DATE,
     },
   ];
