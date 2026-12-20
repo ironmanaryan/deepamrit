@@ -10,7 +10,7 @@ export const DEFAULT_SETTINGS: Settings = {
   heroNote: "Pure • Authentic • Fast delivery",
   shippingFee: 49,
   freeShippingAbove: 499,
-  contactEmail: "tarunsbansal1992@gmail.com",
+  contactEmail: "info@deepamrit.com",
   contactPhone: "+91 81695 14286",
   address: "1904 Maxima A Casa Bella Gold, Dombivali East, Mumbai, Maharashtra - 421204",
   whatsapp: "918169514286",

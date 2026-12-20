@@ -154,9 +154,7 @@ export default function SiteFooter({ settings }: { settings: Settings }) {
         </div>
 
         <div className="mt-8 flex flex-col gap-4 border-t border-cream/10 pt-6 text-xs text-cream/50 md:flex-row md:items-center md:justify-between">
-          <p>
-            © {year} Deepamrit. All rights reserved.
-          </p>
+          <p>© {year} Deepamrit Products Private Limited. All rights reserved.</p>
           <div className="flex flex-wrap items-center gap-x-5 gap-y-2">
             <span>Made with devotion in India</span>
             <Link href="/admin" className="text-cream/45 transition-colors hover:text-gold">
@@ -164,6 +162,11 @@ export default function SiteFooter({ settings }: { settings: Settings }) {
             </Link>
           </div>
         </div>
+        <p className="mt-4 text-center text-[10.5px] leading-relaxed text-cream/35">
+          CIN: U10500MH2026PTC474063 · GSTIN: 27AAMCD9370P1ZP · DPIIT Recognised Startup · MSME Registered · GST
+          Registered Business · Registered Office: R C Barrack No. 37/434, Chembur Colony, Mumbai, Maharashtra –
+          400074
+        </p>
       </div>
     </footer>
   );

@@ -40,7 +40,7 @@ export default function BannerSlider({ slides, interval = 5000 }: BannerSliderPr
     <section aria-label="Featured collections" className="relative bg-cream pt-8 md:pt-10">
       <div className="container-x">
         <div
-          className="group relative overflow-hidden rounded-[1.6rem] border border-gold/30 bg-sand shadow-soft sm:rounded-[2.2rem]"
+          className="group relative mx-auto max-w-[820px] overflow-hidden rounded-[1.3rem] border border-gold/30 bg-sand shadow-soft sm:rounded-[1.7rem] lg:max-w-[920px]"
           onMouseEnter={() => setPaused(true)}
           onMouseLeave={() => setPaused(false)}
           onFocus={() => setPaused(true)}

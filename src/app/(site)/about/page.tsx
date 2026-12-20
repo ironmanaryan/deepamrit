@@ -2,6 +2,7 @@ import Image from "next/image";
 import Link from "next/link";
 import { ArrowRight, ArrowUpRight, HeartHandshake, Leaf, ShieldCheck, Sparkles } from "lucide-react";
 import Reveal from "@/components/Reveal";
+import TrustBadges from "@/components/TrustBadges";
 import { getCatalog } from "@/lib/store";
 import { pageMetadata } from "@/lib/site";
 
@@ -169,6 +170,9 @@ export default async function AboutPage() {
           </Reveal>
         </div>
       </section>
+
+      {/* Registrations & recognition */}
+      <TrustBadges />
 
       {/* CTA */}
       <section className="bg-cream py-16 md:py-24">
