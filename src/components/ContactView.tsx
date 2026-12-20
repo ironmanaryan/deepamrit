@@ -86,7 +86,7 @@ export default function ContactView({ settings }: { settings: Settings }) {
             {/* Info */}
             <div>
               <p className="eyebrow">Contact</p>
-              <h1 className="display-title mt-4 text-[2.8rem] text-espresso sm:text-5xl">
+              <h1 className="display-title mt-3 text-[1.9rem] text-espresso sm:text-[2.3rem]">
                 We would love to <em className="text-saffron">hear from you.</em>
               </h1>
               <p className="mt-5 max-w-md text-[15px] leading-relaxed text-clay">
@@ -173,7 +173,7 @@ export default function ContactView({ settings }: { settings: Settings }) {
                     <div className="flex h-20 w-20 items-center justify-center rounded-full bg-leaf/10 text-leaf">
                       <CheckCircle2 className="h-9 w-9" strokeWidth={1.6} aria-hidden />
                     </div>
-                    <h2 className="mt-6 font-display text-[2.3rem] leading-tight font-semibold text-espresso">
+                    <h2 className="mt-5 font-display text-[1.5rem] leading-tight font-semibold text-espresso">
                       Your message is with us.
                     </h2>
                     <p className="mt-3 max-w-sm text-sm leading-relaxed text-clay">

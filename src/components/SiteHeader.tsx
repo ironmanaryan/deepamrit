@@ -54,29 +54,18 @@ export default function SiteHeader({ settings }: { settings: Settings }) {
     };
   }, [menuOpen]);
 
-  const announcements = settings.announcements.length > 0 ? settings.announcements : ["Made with devotion in India"];
-
-  const marqueeGroup = (ariaHidden: boolean) => (
-    <div className="marquee-group" aria-hidden={ariaHidden || undefined}>
-      {announcements.map((line, index) => (
-        <span key={`${line}-${index}`} className="flex items-center gap-6 px-6">
-          <Sparkles className="h-3 w-3 text-gold" aria-hidden />
-          <span className="whitespace-nowrap text-[11px] font-medium tracking-[0.14em] uppercase sm:text-[11.5px]">
-            {line}
-          </span>
-        </span>
-      ))}
-    </div>
-  );
+  const announcement =
+    settings.announcements[0] ?? "Free delivery above ₹499 · Cash on Delivery & UPI across India";
 
   return (
     <header className="sticky top-0 z-50">
-      {/* Announcement marquee */}
-      <div className="marquee border-b border-white/5 bg-espresso py-2.5 text-cream/90 [--marquee-duration:42s]">
-        <div className="marquee-track">
-          {marqueeGroup(false)}
-          {marqueeGroup(true)}
-        </div>
+      {/* Single static announcement line */}
+      <div className="border-b border-white/5 bg-espresso px-4 py-2 text-cream/85">
+        <p className="flex items-center justify-center gap-2 text-center text-[10px] font-medium tracking-[0.14em] uppercase sm:text-[10.5px]">
+          <Sparkles className="hidden h-3 w-3 shrink-0 text-gold sm:block" aria-hidden />
+          <span className="truncate">{announcement}</span>
+          <Sparkles className="hidden h-3 w-3 shrink-0 text-gold sm:block" aria-hidden />
+        </p>
       </div>
 
       {/* Main navigation */}
@@ -89,17 +78,17 @@ export default function SiteHeader({ settings }: { settings: Settings }) {
       >
         <div
           className={`container-x flex items-center justify-between transition-all duration-500 ${
-            scrolled ? "h-[64px]" : "h-[76px]"
+            scrolled ? "h-[58px]" : "h-[68px]"
           }`}
         >
-          <Link href="/" aria-label="Deepamrit home" className="shrink-0">
+          <Link href="/" aria-label="Deepamrit home" className="logo-shine shrink-0">
             <Image
               src="/images/logo.png"
               alt="Deepamrit"
               width={307}
-              height={143}
+              height={132}
               priority
-              className={`w-auto transition-all duration-500 ${scrolled ? "h-9 sm:h-10" : "h-11 sm:h-12"}`}
+              className={`w-auto transition-all duration-500 ${scrolled ? "h-8 sm:h-9" : "h-9 sm:h-10"}`}
             />
           </Link>
 
@@ -111,7 +100,7 @@ export default function SiteHeader({ settings }: { settings: Settings }) {
                   key={link.href}
                   href={link.href}
                   aria-current={active ? "page" : undefined}
-                  className={`relative py-2 text-[13px] font-medium tracking-[0.06em] transition-colors ${
+                  className={`relative py-2 text-[12.5px] font-medium tracking-[0.06em] transition-colors ${
                     active ? "text-espresso" : "text-clay hover:text-espresso"
                   }`}
                 >
@@ -127,7 +116,7 @@ export default function SiteHeader({ settings }: { settings: Settings }) {
           <div className="flex items-center gap-2">
             <Link
               href="/shop"
-              className="group mr-1 hidden items-center gap-1.5 text-[13px] font-semibold tracking-[0.04em] text-espresso transition-colors hover:text-saffron md:inline-flex"
+              className="group mr-1 hidden items-center gap-1.5 text-[12.5px] font-semibold tracking-[0.04em] text-espresso transition-colors hover:text-saffron md:inline-flex"
             >
               Shop all
               <ArrowUpRight
@@ -142,9 +131,9 @@ export default function SiteHeader({ settings }: { settings: Settings }) {
                 openCart();
               }}
               aria-label={`Open shopping bag${hydrated && count > 0 ? `, ${count} item${count > 1 ? "s" : ""}` : ""}`}
-              className="relative flex h-11 w-11 items-center justify-center rounded-full border border-espresso/12 bg-ivory/60 text-espresso transition-all duration-300 hover:border-espresso hover:bg-espresso hover:text-cream"
+              className="relative flex h-10 w-10 items-center justify-center rounded-full border border-espresso/12 bg-ivory/60 text-espresso transition-all duration-300 hover:border-espresso hover:bg-espresso hover:text-cream"
             >
-              <ShoppingBag className="h-[18px] w-[18px]" aria-hidden />
+              <ShoppingBag className="h-[17px] w-[17px]" aria-hidden />
               {hydrated && count > 0 && (
                 <span className="absolute -top-1 -right-1 flex h-5 min-w-5 items-center justify-center rounded-full bg-saffron px-1 text-[10px] font-bold text-white shadow-sm">
                   {count > 99 ? "99+" : count}
@@ -158,9 +147,9 @@ export default function SiteHeader({ settings }: { settings: Settings }) {
                 setMenuOpen(true);
               }}
               aria-label="Open menu"
-              className="flex h-11 w-11 items-center justify-center rounded-full border border-espresso/12 bg-ivory/60 text-espresso transition-all duration-300 hover:border-espresso hover:bg-espresso hover:text-cream lg:hidden"
+              className="flex h-10 w-10 items-center justify-center rounded-full border border-espresso/12 bg-ivory/60 text-espresso transition-all duration-300 hover:border-espresso hover:bg-espresso hover:text-cream lg:hidden"
             >
-              <Menu className="h-5 w-5" aria-hidden />
+              <Menu className="h-[18px] w-[18px]" aria-hidden />
             </button>
           </div>
         </div>
@@ -180,16 +169,15 @@ export default function SiteHeader({ settings }: { settings: Settings }) {
             aria-label="Menu"
           >
             <div className="pointer-events-none absolute -top-24 -right-24 h-80 w-80 rounded-full bg-saffron/12 blur-3xl" />
-            <div className="container-x relative flex h-[80px] shrink-0 items-center justify-between">
-              <Link href="/" onClick={() => setMenuOpen(false)} aria-label="Deepamrit home">
-                <Image src="/images/logo.png" alt="Deepamrit"               width={307}
-              height={143} className="h-11 w-auto" />
+            <div className="container-x relative flex h-[68px] shrink-0 items-center justify-between">
+              <Link href="/" onClick={() => setMenuOpen(false)} aria-label="Deepamrit home" className="logo-shine">
+                <Image src="/images/logo.png" alt="Deepamrit" width={307} height={132} className="h-9 w-auto" />
               </Link>
               <button
                 type="button"
                 onClick={() => setMenuOpen(false)}
                 aria-label="Close menu"
-                className="flex h-11 w-11 items-center justify-center rounded-full border border-espresso/12 text-espresso"
+                className="flex h-10 w-10 items-center justify-center rounded-full border border-espresso/12 text-espresso"
               >
                 <X className="h-5 w-5" aria-hidden />
               </button>
@@ -208,12 +196,12 @@ export default function SiteHeader({ settings }: { settings: Settings }) {
                       href={link.href}
                       onClick={() => setMenuOpen(false)}
                       aria-current={active ? "page" : undefined}
-                      className={`group flex items-center justify-between border-b border-espresso/8 py-5 font-display text-[2.2rem] leading-none font-semibold transition-colors ${
+                      className={`group flex items-center justify-between border-b border-espresso/8 py-4 font-display text-[1.5rem] leading-none font-semibold transition-colors ${
                         active ? "text-saffron" : "text-espresso"
                       }`}
                     >
                       {link.label}
-                      <span className="flex h-9 w-9 items-center justify-center rounded-full border border-espresso/12 transition-colors group-hover:border-saffron group-hover:text-saffron">
+                      <span className="flex h-8 w-8 items-center justify-center rounded-full border border-espresso/12 transition-colors group-hover:border-saffron group-hover:text-saffron">
                         <ArrowUpRight className="h-4 w-4" aria-hidden />
                       </span>
                     </Link>

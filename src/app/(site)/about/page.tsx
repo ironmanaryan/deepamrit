@@ -58,7 +58,7 @@ export default async function AboutPage() {
             <span className="text-espresso">Our Story</span>
           </nav>
           <p className="eyebrow eyebrow-center mt-7 justify-center">Our story</p>
-          <h1 className="display-title mx-auto mt-4 max-w-4xl text-[2.5rem] text-espresso sm:text-5xl lg:text-[4rem]">
+          <h1 className="display-title mx-auto mt-4 max-w-3xl text-[1.9rem] text-espresso sm:text-[2.4rem] lg:text-[2.8rem]">
             Started with one diya. <em className="text-gleam not-italic">Now at your door.</em>
           </h1>
           <p className="mx-auto mt-6 max-w-2xl text-[15px] leading-relaxed text-clay sm:text-base">
@@ -104,7 +104,7 @@ export default async function AboutPage() {
         <div className="container-x relative grid gap-12 lg:grid-cols-[1.05fr_0.95fr] lg:gap-20">
           <Reveal>
             <p className="eyebrow">Why Deepamrit?</p>
-            <h2 className="display-title mt-4 text-[2.2rem] text-espresso sm:text-4xl">
+            <h2 className="display-title mt-3 text-[1.65rem] text-espresso sm:text-[2rem]">
               What goes into your puja should be <em className="text-gleam not-italic">pure.</em>
             </h2>
             <div className="mt-6 space-y-4 text-[15px] leading-relaxed text-clay">
@@ -138,7 +138,7 @@ export default async function AboutPage() {
                 <div className="flex h-12 w-12 items-center justify-center rounded-full border border-gold/30 bg-cream/[0.06]">
                   <Sparkles className="h-5 w-5 text-flame" aria-hidden />
                 </div>
-                <p className="mt-8 font-display text-[1.7rem] leading-[1.25] font-medium text-cream italic sm:text-[2rem]">
+                <p className="mt-7 font-display text-[1.3rem] leading-[1.35] font-medium text-cream italic sm:text-[1.5rem]">
                   &ldquo;A small mandir or a big one, the diya should be pure. The rest, your devotion takes care
                   of.&rdquo;
                 </p>
@@ -160,7 +160,7 @@ export default async function AboutPage() {
                   <span className="flex h-9 w-9 items-center justify-center rounded-full bg-saffron/10 text-saffron">
                     <value.icon className="h-4 w-4" aria-hidden />
                   </span>
-                  <h3 className="mt-3 font-display text-xl leading-none text-espresso">{value.title}</h3>
+                  <h3 className="mt-3 font-display text-[1.05rem] leading-none text-espresso">{value.title}</h3>
                   <p className="mt-2 text-xs leading-relaxed text-clay">{value.text}</p>
                 </div>
               ))}
@@ -174,7 +174,7 @@ export default async function AboutPage() {
         <div className="container-x">
           <Reveal className="flex flex-col items-center justify-between gap-6 rounded-[2rem] border border-gold/25 bg-sand px-6 py-10 text-center sm:px-10 md:flex-row md:text-left">
             <div>
-              <h2 className="display-title text-[2rem] text-espresso sm:text-[2.4rem]">
+              <h2 className="display-title text-[1.55rem] text-espresso sm:text-[1.9rem]">
                 Ready to shop <em className="text-gleam not-italic">pure puja essentials?</em>
               </h2>
               <p className="mt-2 max-w-lg text-sm leading-relaxed text-clay">

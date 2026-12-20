@@ -31,9 +31,9 @@ export default function SiteFooter({ settings }: { settings: Settings }) {
             <Link
               href="/"
               aria-label="Deepamrit home"
-              className="inline-flex items-center rounded-2xl bg-ivory px-4 py-2.5 shadow-card transition-transform duration-300 hover:-translate-y-0.5"
+              className="logo-shine inline-flex items-center rounded-2xl bg-ivory px-3.5 py-2 shadow-card transition-transform duration-300 hover:-translate-y-0.5"
             >
-              <Image src="/images/logo.png" alt="Deepamrit" width={307} height={143} className="h-10 w-auto sm:h-11" />
+              <Image src="/images/logo.png" alt="Deepamrit" width={307} height={132} className="h-9 w-auto sm:h-10" />
             </Link>
             <p className="mt-5 max-w-sm text-sm leading-relaxed text-cream/65">{settings.footerNote}</p>
             <div className="mt-6 flex items-center gap-2.5 text-[10.5px] font-semibold tracking-[0.22em] text-gold uppercase">
@@ -144,7 +144,7 @@ export default function SiteFooter({ settings }: { settings: Settings }) {
         </div>
 
         <div className="mt-14 border-t border-cream/10 pt-8 text-center">
-          <p className="font-display text-[1.35rem] leading-snug text-gold/90 sm:text-[1.55rem]">
+          <p className="font-display text-[1.1rem] leading-snug text-gold/90 sm:text-[1.25rem]">
             Pure puja essentials, delivered with care.
           </p>
           <p className="mt-1 text-[11.5px] tracking-[0.06em] text-cream/45 uppercase">

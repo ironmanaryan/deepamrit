@@ -208,7 +208,7 @@ export default function CheckoutView({ settings }: { settings: Settings }) {
             <div className="flex h-20 w-20 items-center justify-center rounded-full bg-sand">
               <ShoppingBag className="h-8 w-8 text-saffron" strokeWidth={1.4} aria-hidden />
             </div>
-            <h1 className="display-title mt-6 text-[2.6rem] text-espresso">Your bag is empty.</h1>
+            <h1 className="display-title mt-5 text-[1.8rem] text-espresso">Your bag is empty.</h1>
             <p className="mt-3 max-w-sm text-sm leading-relaxed text-clay">
               Add a puja essential to your bag before heading to checkout.
             </p>
@@ -247,7 +247,7 @@ export default function CheckoutView({ settings }: { settings: Settings }) {
         <div className="mt-6 flex flex-col gap-4 md:flex-row md:items-end md:justify-between">
           <div>
             <p className="eyebrow">Checkout</p>
-            <h1 className="display-title mt-4 text-[2.7rem] text-espresso sm:text-5xl">
+            <h1 className="display-title mt-3 text-[1.9rem] text-espresso sm:text-[2.2rem]">
               Almost there. <em className="text-saffron">One last step.</em>
             </h1>
           </div>

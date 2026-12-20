@@ -131,15 +131,15 @@ export default function ProductDetail({ product, related, settings }: ProductDet
                 <span className="text-[10.5px] font-semibold tracking-[0.12em] text-clay uppercase">{product.weight}</span>
               </div>
 
-              <h1 className="display-title mt-4 text-[2.9rem] text-espresso sm:text-5xl lg:text-[3.7rem]">
+              <h1 className="display-title mt-3 text-[2rem] text-espresso sm:text-[2.4rem] lg:text-[2.8rem]">
                 {product.name}
               </h1>
               {product.tagline && (
-                <p className="mt-3 font-display text-[1.45rem] leading-snug text-cocoa italic">{product.tagline}</p>
+                <p className="mt-2.5 font-display text-[1.15rem] leading-snug text-cocoa italic">{product.tagline}</p>
               )}
 
               <div className="mt-6 flex flex-wrap items-baseline gap-x-3 gap-y-1">
-                <span className="text-[1.9rem] font-semibold text-espresso tabular-nums">{formatINR(product.price)}</span>
+                <span className="text-[1.55rem] font-semibold text-espresso tabular-nums">{formatINR(product.price)}</span>
                 {off > 0 && (
                   <>
                     <span className="text-base text-clay/70 line-through tabular-nums">{formatINR(product.mrp)}</span>
@@ -250,7 +250,7 @@ export default function ProductDetail({ product, related, settings }: ProductDet
                 {product.ingredients && (
                   <details className="faq-item group border-b border-espresso/10 py-5" open>
                     <summary className="flex items-center justify-between gap-4">
-                      <span className="font-display text-[1.4rem] font-semibold text-espresso">
+                      <span className="font-display text-[1.12rem] font-semibold text-espresso">
                         Ingredients &amp; care
                       </span>
                       <span className="faq-icon flex h-8 w-8 shrink-0 items-center justify-center rounded-full border border-espresso/15 text-espresso transition-all duration-300">
@@ -263,7 +263,7 @@ export default function ProductDetail({ product, related, settings }: ProductDet
                 {product.usage && (
                   <details className="faq-item group border-b border-espresso/10 py-5">
                     <summary className="flex items-center justify-between gap-4">
-                      <span className="font-display text-[1.4rem] font-semibold text-espresso">How to use</span>
+                      <span className="font-display text-[1.12rem] font-semibold text-espresso">How to use</span>
                       <span className="faq-icon flex h-8 w-8 shrink-0 items-center justify-center rounded-full border border-espresso/15 text-espresso transition-all duration-300">
                         <Plus className="h-4 w-4" aria-hidden />
                       </span>
@@ -304,7 +304,7 @@ export default function ProductDetail({ product, related, settings }: ProductDet
             <Reveal className="flex flex-col gap-4 sm:flex-row sm:items-end sm:justify-between">
               <div>
                 <p className="eyebrow">You may also like</p>
-                <h2 className="display-title mt-4 text-[2.1rem] text-espresso sm:text-[2.6rem]">
+                <h2 className="display-title mt-3 text-[1.6rem] text-espresso sm:text-[2rem]">
                   Complete your <em className="text-gleam not-italic">puja essentials.</em>
                 </h2>
               </div>

@@ -80,7 +80,7 @@ export default function ShopView({ products, initialCategory }: ShopViewProps) {
           <div className="mt-6 flex flex-col gap-6 md:flex-row md:items-end md:justify-between">
             <div className="max-w-3xl">
               <p className="eyebrow">Shop puja essentials</p>
-              <h1 className="display-title mt-4 text-[2.3rem] text-espresso sm:text-4xl lg:text-[3.3rem]">
+              <h1 className="display-title mt-3 text-[1.8rem] text-espresso sm:text-[2.1rem] lg:text-[2.4rem]">
                 Pure essentials for your <em className="text-gleam not-italic">daily puja.</em>
               </h1>
             </div>
@@ -195,7 +195,7 @@ export default function ShopView({ products, initialCategory }: ShopViewProps) {
               <div className="flex h-16 w-16 items-center justify-center rounded-full bg-sand">
                 <Search className="h-6 w-6 text-saffron" aria-hidden />
               </div>
-              <h2 className="mt-5 font-display text-3xl text-espresso">No products found.</h2>
+              <h2 className="mt-4 font-display text-2xl text-espresso">No products found.</h2>
               <p className="mt-2 max-w-sm text-sm leading-relaxed text-clay">
                 Try another name, or clear the filters to see everything.
               </p>

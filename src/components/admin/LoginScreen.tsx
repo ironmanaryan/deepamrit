@@ -72,7 +72,7 @@ export default function LoginScreen({ onSuccess }: { onSuccess: () => Promise<vo
             <Flame className="h-3.5 w-3.5 text-flame" aria-hidden />
             Store owner access
           </span>
-          <h1 className="display-title mt-6 text-[3.6rem] leading-[0.98] text-cream xl:text-[4.4rem]">
+          <h1 className="display-title mt-5 text-[2.5rem] leading-[1.02] text-cream xl:text-[3rem]">
             The Deepamrit <em className="text-flame">Studio.</em>
           </h1>
           <p className="mt-5 max-w-md text-[15px] leading-relaxed text-cream/65">
@@ -104,7 +104,7 @@ export default function LoginScreen({ onSuccess }: { onSuccess: () => Promise<vo
         <div className="pointer-events-none absolute -top-24 -right-24 h-80 w-80 rounded-full bg-saffron/10 blur-3xl lg:hidden" />
         <div className="relative mx-auto w-full max-w-[420px]">
           <div className="flex items-center justify-between lg:hidden">
-            <Image src="/images/logo.png" alt="Deepamrit" width={307} height={143} className="h-11 w-auto" />
+            <Image src="/images/logo.png" alt="Deepamrit" width={307} height={132} className="h-10 w-auto" />
             <span className="rounded-full border border-gold/30 bg-ivory px-3 py-1.5 text-[9.5px] font-bold tracking-[0.18em] text-saffron uppercase">
               Admin Studio
             </span>
@@ -112,7 +112,7 @@ export default function LoginScreen({ onSuccess }: { onSuccess: () => Promise<vo
 
           <div className="mt-10 lg:mt-0">
             <p className="text-[10px] font-bold tracking-[0.22em] text-saffron uppercase">Welcome back</p>
-            <h2 className="display-title mt-3 text-[2.8rem] leading-none text-espresso">Sign in to your studio.</h2>
+            <h2 className="display-title mt-3 text-[2rem] leading-[1.05] text-espresso">Sign in to your studio.</h2>
             <p className="mt-4 text-sm leading-relaxed text-clay">
               Enter your admin password to manage products, orders and the storefront.
             </p>

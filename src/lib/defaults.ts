@@ -1,16 +1,12 @@
 import type { Catalog, Product, Settings } from "./types";
 
 export const DEFAULT_SETTINGS: Settings = {
-  announcements: [
-    "Free delivery on orders above ₹499",
-    "Pure ghee, til oil, dhoop and camphor",
-    "Cash on Delivery and UPI — across India",
-  ],
+  announcements: ["Free delivery above ₹499 · Cash on Delivery & UPI across India"],
   heroEyebrow: "Puja essentials, delivered",
   heroTitle: "Pure puja essentials,",
   heroHighlight: "made for every home.",
   heroText:
-    "Pure desi ghee, til oil, lavender dhoop and Bhimseni camphor for your daily puja — packed with care and delivered to your door. Cash on Delivery and UPI accepted.",
+    "Pure desi ghee, til oil, lavender dhoop and Bhimseni camphor — the four essentials for your daily puja. Made with care, packed tight and delivered to your door. Pay by Cash on Delivery or UPI.",
   heroNote: "Pure • Authentic • Fast delivery",
   shippingFee: 49,
   freeShippingAbove: 499,

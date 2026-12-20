@@ -88,7 +88,7 @@ export default function CartDrawer({ settings }: { settings: Settings }) {
                   <div className="absolute inset-0 rounded-full bg-saffron/15 blur-xl" />
                   <ShoppingBag className="relative h-9 w-9 text-saffron" strokeWidth={1.4} aria-hidden />
                 </div>
-                <h3 className="font-display text-3xl font-semibold text-espresso">A little light awaits.</h3>
+                <h3 className="font-display text-[1.5rem] font-semibold text-espresso">A little light awaits.</h3>
                 <p className="mt-3 max-w-xs text-sm leading-relaxed text-clay">
                   Your bag is empty. Add a puja essential and bring some warmth to your daily ritual.
                 </p>

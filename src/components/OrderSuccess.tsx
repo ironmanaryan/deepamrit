@@ -55,7 +55,7 @@ export default function OrderSuccess({ orderId }: { orderId: string }) {
               <PackageCheck className="h-9 w-9" strokeWidth={1.5} aria-hidden />
             </div>
             <p className="eyebrow eyebrow-center mt-6 justify-center">Order reference</p>
-            <h1 className="display-title mt-3 text-[2.6rem] text-espresso">Thank you for your order.</h1>
+            <h1 className="display-title mt-3 text-[1.8rem] text-espresso">Thank you for your order.</h1>
             <p className="mt-3 text-sm text-clay">Your order reference is</p>
             <p className="mt-2 rounded-full bg-sand px-5 py-2 font-display text-2xl font-semibold tracking-wide text-espresso">
               {orderId}
@@ -103,7 +103,7 @@ export default function OrderSuccess({ orderId }: { orderId: string }) {
           </motion.div>
 
           <p className="eyebrow eyebrow-center mt-7 justify-center">Order confirmed</p>
-          <h1 className="display-title mt-3 text-[2.8rem] text-espresso sm:text-5xl lg:text-[3.7rem]">
+          <h1 className="display-title mt-3 text-[1.9rem] text-espresso sm:text-[2.2rem] lg:text-[2.5rem]">
             Thank you, <em className="text-saffron">{firstName}.</em>
           </h1>
           <p className="mx-auto mt-4 max-w-xl text-[15px] leading-relaxed text-clay">
