@@ -9,7 +9,7 @@ export const dynamic = "force-dynamic";
 
 export const metadata = pageMetadata(
   "Our Story",
-  "Deepamrit is a small Indian brand for daily puja essentials — pure Pooja Ghee, Til Oil, Bhimseni Camphor and Rose Agarbatti. Read our story.",
+  "Deepamrit is a small Indian brand for daily puja essentials — pure Pooja Ghee, Til Oil, Bhimseni Camphor and premium Agarbatti. Read our story.",
 );
 
 const VALUES = [
@@ -34,7 +34,7 @@ export default async function AboutPage() {
   const { products, settings } = await getCatalog();
   const ghee = products.find((p) => p.slug === "pure-pooja-ghee-1l") ?? products[0] ?? null;
   const camphor = products.find((p) => p.slug === "bhimseni-camphor-jar") ?? products[1] ?? products[0] ?? null;
-  const agarbatti = products.find((p) => p.slug === "rose-agarbatti-pack-of-2") ?? products[2] ?? products[0] ?? null;
+  const agarbatti = products.find((p) => p.slug === "loban-agarbatti-100g") ?? products[2] ?? products[0] ?? null;
   const frames = [
     { product: ghee, label: "For the daily diya" },
     { product: camphor, label: "For the evening aarti" },
@@ -115,11 +115,11 @@ export default async function AboutPage() {
               </p>
               <p>
                 We believe the things used in those moments should be as clean as your intention. A diya that burns
-                clean with pure ghee and til oil. Camphor that burns away completely, and a rose agarbatti that settles
-                the mind.
+                clean with pure ghee and til oil. Camphor that burns away completely, and a fragrant agarbatti that
+                settles the mind.
               </p>
               <p>
-                That is why our collection is small — only Pooja Ghee, Pooja Til Oil, Bhimseni Camphor and Rose
+                That is why our collection is small — only Pooja Ghee, Pooja Til Oil, Bhimseni Camphor and premium
                 Agarbatti, in a few easy sizes. We use and test every single one ourselves before selling it.
               </p>
               <p>

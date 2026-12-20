@@ -51,7 +51,7 @@ const RITUAL = [
     icon: Leaf,
     step: "02",
     title: "Offer agarbatti",
-    text: "Light one Rose Agarbatti stick and let the soft fragrance settle the room before you sit down to pray.",
+    text: "Light one premium agarbatti stick — rose, mogra, lavender, sandalwood or loban — and let the soft fragrance settle the room before you sit down to pray.",
   },
   {
     icon: Sparkles,
@@ -436,7 +436,7 @@ export default function HomeView({ products, settings }: HomeViewProps) {
             </Reveal>
             <Reveal delay={0.08} className="max-w-sm md:text-right">
               <p className="text-[13.5px] leading-relaxed text-clay">
-                Pooja Ghee and Til Oil for your diya, Bhimseni Camphor for aarti and Rose Agarbatti for a calm room —
+                Pooja Ghee and Til Oil for your diya, Bhimseni Camphor for aarti and premium Agarbatti for a calm room —
                 handpicked for your home mandir.
               </p>
               <Link

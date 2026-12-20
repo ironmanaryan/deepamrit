@@ -85,8 +85,8 @@ export default function ShopView({ products, initialCategory }: ShopViewProps) {
               </h1>
             </div>
             <p className="max-w-sm text-sm leading-relaxed text-clay md:pb-1 md:text-right">
-              Pure Pooja Ghee, Til Oil, Bhimseni Camphor and Rose Agarbatti — the essentials that belong in every puja
-              room.
+              Pure Pooja Ghee, Til Oil, Bhimseni Camphor and premium Agarbatti — the essentials that belong in every
+              puja room.
             </p>
           </div>
         </div>
