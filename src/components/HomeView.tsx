@@ -7,10 +7,8 @@ import {
   ArrowRight,
   ArrowUpRight,
   Banknote,
-  Droplets,
   Flame,
   HeartHandshake,
-  Lamp,
   Leaf,
   PackageCheck,
   Plus,
@@ -18,10 +16,9 @@ import {
   ShoppingBag,
   Sparkles,
   Truck,
-  Wind,
 } from "lucide-react";
 import BannerSlider from "./BannerSlider";
-import ProductCard from "./ProductCard";
+import FavouriteProducts from "./FavouriteProducts";
 import Reveal from "./Reveal";
 import { formatINR } from "@/lib/format";
 import type { Product, Settings } from "@/lib/types";
@@ -150,14 +147,6 @@ const BANNER_SLIDES = [
   },
 ];
 
-const CATEGORY_ICONS: Record<string, typeof Flame> = {
-  "Puja Ghee": Droplets,
-  "Puja Oil": Lamp,
-  Camphor: Sparkles,
-  Agarbatti: Wind,
-  Wicks: Flame,
-};
-
 export default function HomeView({ products, settings }: HomeViewProps) {
   const reduce = useReducedMotion();
 
@@ -171,9 +160,6 @@ export default function HomeView({ products, settings }: HomeViewProps) {
     products.find((p) => p.slug === "pooja-til-oil-1l") ?? products.find((p) => p.id !== storyMain?.id) ?? null;
 
   const categories = Array.from(new Map(products.map((p) => [p.category, p])).values());
-
-  const featured = products.filter((p) => p.featured);
-  const collection = (featured.length > 0 ? featured : products).slice(0, 8);
 
   const fadeUp = {
     hidden: { opacity: 0, y: 26 },
@@ -454,127 +440,9 @@ export default function HomeView({ products, settings }: HomeViewProps) {
       )}
 
       {/* ---------------------------------------------------------------- */}
-      {/* Categories — rich tiles                                          */}
+      {/* Devotees' favourite — tabs + auto-sliding product cards          */}
       {/* ---------------------------------------------------------------- */}
-      {categories.length > 0 && (
-        <section className="relative bg-cream pt-2 pb-14 md:pb-20">
-          <div className="container-x">
-            <Reveal className="flex flex-col gap-4 sm:flex-row sm:items-end sm:justify-between">
-              <div>
-                <p className="eyebrow">Categories</p>
-                <h2 className="display-title mt-3 text-[1.65rem] text-espresso sm:text-[2rem] lg:text-[2.3rem]">
-                  Everything for your <em className="text-gleam not-italic">daily puja.</em>
-                </h2>
-              </div>
-              <Link
-                href="/shop"
-                className="link-underline text-[11.5px] font-bold tracking-[0.14em] text-espresso uppercase hover:text-saffron"
-              >
-                View all products
-                <ArrowUpRight className="h-3.5 w-3.5" aria-hidden />
-              </Link>
-            </Reveal>
-
-            <div
-              className={`mt-9 grid grid-cols-2 gap-4 sm:grid-cols-3 lg:mt-11 lg:gap-5 ${
-                categories.length >= 5 ? "lg:grid-cols-5" : "lg:grid-cols-4"
-              }`}
-            >
-              {categories.map((product, index) => {
-                const Icon = CATEGORY_ICONS[product.category] ?? Sparkles;
-                const count = products.filter((p) => p.category === product.category).length;
-                return (
-                  <Reveal key={product.category} delay={index * 0.05} className="h-full">
-                    <Link
-                      href={`/shop?category=${encodeURIComponent(product.category)}`}
-                      className="group relative flex h-full min-h-[170px] flex-col items-center justify-center overflow-hidden rounded-[1.4rem] border border-gold/35 px-4 py-7 text-center shadow-card transition-all duration-500 hover:-translate-y-1.5 hover:border-gold hover:shadow-soft sm:min-h-[195px]"
-                      style={{
-                        backgroundImage:
-                          "radial-gradient(80% 90% at 50% 0%, rgba(217,106,31,0.35), transparent 62%), linear-gradient(160deg, #4a1410 0%, #6d1d17 48%, #3a0f0c 100%)",
-                      }}
-                    >
-                      <span className="pointer-events-none absolute -right-10 -bottom-12 h-40 w-40 opacity-20 transition-transform duration-700 group-hover:scale-110 group-hover:rotate-12">
-                        <span className="mandala mandala-soft absolute inset-0 block" />
-                      </span>
-                      <span className="relative flex h-16 w-16 items-center justify-center rounded-full border border-gold/45 bg-cream/[0.07] text-butter transition-all duration-500 group-hover:border-flame/70 group-hover:bg-saffron group-hover:text-white">
-                        <Icon className="h-7 w-7" aria-hidden />
-                      </span>
-                      <span className="relative mt-4 block font-display text-[1.12rem] leading-tight text-cream sm:text-[1.22rem]">
-                        {product.category}
-                      </span>
-                      <span className="relative mt-1.5 block text-[9.5px] font-bold tracking-[0.2em] text-gold uppercase">
-                        {count} {count === 1 ? "product" : "products"}
-                      </span>
-                      <span className="relative mt-3 inline-flex items-center gap-1.5 text-[10px] font-bold tracking-[0.16em] text-butter/80 uppercase transition-colors duration-300 group-hover:text-flame">
-                        Shop now
-                        <ArrowRight className="h-3 w-3 transition-transform duration-300 group-hover:translate-x-1" aria-hidden />
-                      </span>
-                    </Link>
-                  </Reveal>
-                );
-              })}
-            </div>
-          </div>
-        </section>
-      )}
-
-      {/* ---------------------------------------------------------------- */}
-      {/* Collection                                                       */}
-      {/* ---------------------------------------------------------------- */}
-      <section id="collection" className="section-pad relative bg-cream">
-        <div className="container-x">
-          <div className="flex flex-col gap-5 md:flex-row md:items-end md:justify-between">
-            <Reveal className="max-w-2xl">
-              <p className="eyebrow">Shop puja essentials</p>
-              <h2 className="display-title mt-3 text-[1.65rem] text-espresso sm:text-[2rem] lg:text-[2.3rem]">
-                Everything for your daily puja, <em className="text-gleam not-italic">all pure.</em>
-              </h2>
-            </Reveal>
-            <Reveal delay={0.08} className="max-w-sm md:text-right">
-              <p className="text-[13.5px] leading-relaxed text-clay">
-                Pooja Ghee, Til Oil and Cow Ghee Wicks for your diya, Bhimseni Camphor for aarti and premium Agarbatti
-                for a calm room — handpicked for your home mandir.
-              </p>
-              <Link
-                href="/shop"
-                className="link-underline mt-3 text-[11.5px] font-bold tracking-[0.14em] text-espresso uppercase hover:text-saffron"
-              >
-                View all products
-                <ArrowUpRight className="h-3.5 w-3.5" aria-hidden />
-              </Link>
-            </Reveal>
-          </div>
-
-          {collection.length > 0 ? (
-            <div className="mt-10 grid grid-cols-1 gap-x-5 gap-y-10 sm:grid-cols-2 lg:mt-12 lg:grid-cols-4 lg:gap-x-6">
-              {collection.map((product, index) => (
-                <Reveal key={product.id} delay={index * 0.07} className="h-full">
-                  <ProductCard product={product} />
-                </Reveal>
-              ))}
-            </div>
-          ) : (
-            <div className="mt-10 rounded-3xl border border-dashed border-espresso/15 bg-ivory px-6 py-14 text-center">
-              <p className="font-display text-2xl text-espresso">New products are on the way.</p>
-              <p className="mt-2 text-sm text-clay">Please check back soon.</p>
-            </div>
-          )}
-
-          <Reveal className="mt-10 flex flex-wrap items-center justify-center gap-x-7 gap-y-3 text-[10.5px] font-semibold tracking-[0.16em] text-clay uppercase">
-            <span className="inline-flex items-center gap-2">
-              <Truck className="h-4 w-4 text-saffron" aria-hidden />
-              Free shipping above {formatINR(settings.freeShippingAbove)}
-            </span>
-            <span className="hidden h-1 w-1 rounded-full bg-gold sm:block" />
-            <span className="inline-flex items-center gap-2">
-              <ShoppingBag className="h-4 w-4 text-saffron" aria-hidden />
-              Cash on Delivery &amp; UPI
-            </span>
-            <span className="hidden h-1 w-1 rounded-full bg-gold sm:block" />
-            <span>Well-sealed packing</span>
-          </Reveal>
-        </div>
-      </section>
+      <FavouriteProducts products={products} freeShippingAbove={settings.freeShippingAbove} />
 
       {/* ---------------------------------------------------------------- */}
       {/* Promo band                                                       */}

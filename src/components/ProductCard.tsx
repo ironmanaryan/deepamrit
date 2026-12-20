@@ -2,15 +2,17 @@
 
 import Image from "next/image";
 import Link from "next/link";
-import { ArrowUpRight, ShoppingBag } from "lucide-react";
+import { ArrowUpRight, ShoppingBag, Star } from "lucide-react";
 import { useCart } from "./CartProvider";
 import { discountPercent, formatINR } from "@/lib/format";
+import { ratingFor } from "@/lib/rating";
 import type { Product } from "@/lib/types";
 
 export default function ProductCard({ product }: { product: Product }) {
   const { addItem } = useCart();
   const available = product.inStock && product.stock > 0;
   const off = discountPercent(product.price, product.mrp);
+  const { rating, reviews } = ratingFor(product);
 
   return (
     <article className="group flex h-full flex-col transition-transform duration-500 ease-out hover:-translate-y-1.5">
@@ -54,7 +56,15 @@ export default function ProductCard({ product }: { product: Product }) {
         </Link>
         <p className="mt-1.5 line-clamp-2 text-[13px] leading-relaxed text-clay">{product.tagline}</p>
 
-        <div className="mt-4 flex flex-wrap items-baseline gap-x-2 gap-y-1">
+        <div className="mt-3 flex items-center gap-1.5">
+          <span className="inline-flex items-center gap-1 rounded-md bg-leaf/10 px-1.5 py-0.5 text-[11px] font-bold text-leaf">
+            <Star className="h-3 w-3 fill-leaf" aria-hidden />
+            {rating.toFixed(1)}
+          </span>
+          <span className="text-[11px] text-clay/80">({reviews} reviews)</span>
+        </div>
+
+        <div className="mt-3 flex flex-wrap items-baseline gap-x-2 gap-y-1">
           <span className="text-[1.05rem] font-semibold text-espresso tabular-nums">{formatINR(product.price)}</span>
           {off > 0 && (
             <>
