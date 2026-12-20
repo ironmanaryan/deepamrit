@@ -7,8 +7,10 @@ import {
   ArrowRight,
   ArrowUpRight,
   Banknote,
+  Droplets,
   Flame,
   HeartHandshake,
+  Lamp,
   Leaf,
   PackageCheck,
   Plus,
@@ -16,7 +18,9 @@ import {
   ShoppingBag,
   Sparkles,
   Truck,
+  Wind,
 } from "lucide-react";
+import BannerSlider from "./BannerSlider";
 import ProductCard from "./ProductCard";
 import Reveal from "./Reveal";
 import { formatINR } from "@/lib/format";
@@ -112,6 +116,47 @@ const FAQS = [
     a: "Yes. For functions, gifting or bulk orders, message us on WhatsApp or through the contact page. We reply quickly.",
   },
 ];
+
+const BANNER_SLIDES = [
+  {
+    image: "/images/banners/slide-1.webp",
+    alt: "Deepamrit puja essentials — transform your daily prayers into a divine experience",
+    href: "/shop",
+  },
+  {
+    image: "/images/banners/slide-2.webp",
+    alt: "Pooja Til Oil — 100% pure and natural for pooja, deepam and daily rituals",
+    href: "/shop?category=Puja%20Oil",
+  },
+  {
+    image: "/images/banners/slide-3.webp",
+    alt: "Bhimseni Camphor and Ghee Wicks — 100% pure, smokeless and divine flame",
+    href: "/shop?category=Camphor",
+  },
+  {
+    image: "/images/banners/slide-4.webp",
+    alt: "Premium incense collection — agarbatti, dhoop sticks and dhoop cones",
+    href: "/shop?category=Agarbatti",
+  },
+  {
+    image: "/images/banners/slide-5.webp",
+    alt: "Shri Hanuman Chalisa — sacred wooden keepsake, perfect for gifting",
+    href: "/shop",
+  },
+  {
+    image: "/images/banners/slide-6.webp",
+    alt: "Pure Pooja Ghee — enhances your rituals for a more divine experience",
+    href: "/shop?category=Puja%20Ghee",
+  },
+];
+
+const CATEGORY_ICONS: Record<string, typeof Flame> = {
+  "Puja Ghee": Droplets,
+  "Puja Oil": Lamp,
+  Camphor: Sparkles,
+  Agarbatti: Wind,
+  Wicks: Flame,
+};
 
 export default function HomeView({ products, settings }: HomeViewProps) {
   const reduce = useReducedMotion();
@@ -357,66 +402,117 @@ export default function HomeView({ products, settings }: HomeViewProps) {
       </section>
 
       {/* ---------------------------------------------------------------- */}
-      {/* Shop by category                                                 */}
+      {/* Banner slider                                                    */}
+      {/* ---------------------------------------------------------------- */}
+      <BannerSlider slides={BANNER_SLIDES} />
+
+      {/* ---------------------------------------------------------------- */}
+      {/* Shop by category — round thumbnails                              */}
       {/* ---------------------------------------------------------------- */}
       {categories.length > 0 && (
-        <section className="section-pad relative bg-cream">
+        <section className="section-pad relative overflow-hidden bg-ivory">
+          <div className="pointer-events-none absolute -top-24 -right-24 h-80 w-80 rounded-full bg-saffron/8 blur-3xl" />
+          <div className="container-x relative">
+            <Reveal className="mx-auto max-w-2xl text-center">
+              <p className="eyebrow eyebrow-center justify-center">Fragrances for divine experiences</p>
+              <h2 className="display-title mt-3 text-[1.65rem] text-espresso sm:text-[2rem] lg:text-[2.3rem]">
+                Pick what your <em className="text-gleam not-italic">puja needs.</em>
+              </h2>
+            </Reveal>
+
+            <div className="mt-9 flex flex-wrap justify-center gap-x-6 gap-y-7 sm:gap-x-10 lg:mt-12 lg:gap-x-12">
+              {categories.map((product, index) => {
+                const count = products.filter((p) => p.category === product.category).length;
+                return (
+                  <Reveal key={product.category} delay={index * 0.05}>
+                    <Link
+                      href={`/shop?category=${encodeURIComponent(product.category)}`}
+                      className="group flex w-[104px] flex-col items-center text-center sm:w-[132px] lg:w-[148px]"
+                    >
+                      <span className="relative block aspect-square w-full overflow-hidden rounded-full border-[3px] border-gold/50 bg-sand shadow-card transition-all duration-500 group-hover:-translate-y-1.5 group-hover:border-saffron group-hover:shadow-glow">
+                        <Image
+                          src={product.image}
+                          alt={product.category}
+                          fill
+                          sizes="150px"
+                          className="object-cover transition-transform duration-700 ease-out group-hover:scale-110"
+                        />
+                      </span>
+                      <span className="mt-3 block font-display text-[0.95rem] leading-tight text-espresso transition-colors duration-300 group-hover:text-saffron sm:text-[1.05rem]">
+                        {product.category}
+                      </span>
+                      <span className="mt-1 block text-[9.5px] font-semibold tracking-[0.16em] text-clay/80 uppercase">
+                        {count} {count === 1 ? "product" : "products"}
+                      </span>
+                    </Link>
+                  </Reveal>
+                );
+              })}
+            </div>
+          </div>
+        </section>
+      )}
+
+      {/* ---------------------------------------------------------------- */}
+      {/* Categories — rich tiles                                          */}
+      {/* ---------------------------------------------------------------- */}
+      {categories.length > 0 && (
+        <section className="relative bg-cream pt-2 pb-14 md:pb-20">
           <div className="container-x">
             <Reveal className="flex flex-col gap-4 sm:flex-row sm:items-end sm:justify-between">
               <div>
-                <p className="eyebrow">Shop by category</p>
+                <p className="eyebrow">Categories</p>
                 <h2 className="display-title mt-3 text-[1.65rem] text-espresso sm:text-[2rem] lg:text-[2.3rem]">
-                  Pick what your <em className="text-gleam not-italic">puja needs.</em>
+                  Everything for your <em className="text-gleam not-italic">daily puja.</em>
                 </h2>
               </div>
               <Link
                 href="/shop"
                 className="link-underline text-[11.5px] font-bold tracking-[0.14em] text-espresso uppercase hover:text-saffron"
               >
-                Browse the full range
+                View all products
                 <ArrowUpRight className="h-3.5 w-3.5" aria-hidden />
               </Link>
             </Reveal>
 
             <div
-              className={`mt-9 grid grid-cols-2 gap-4 lg:mt-11 lg:gap-5 ${
-                categories.length > 4 ? "lg:grid-cols-5" : categories.length > 2 ? "lg:grid-cols-4" : ""
+              className={`mt-9 grid grid-cols-2 gap-4 sm:grid-cols-3 lg:mt-11 lg:gap-5 ${
+                categories.length >= 5 ? "lg:grid-cols-5" : "lg:grid-cols-4"
               }`}
             >
-              {categories.map((product, index) => (
-                <Reveal key={product.category} delay={index * 0.07} className="h-full">
-                  <Link
-                    href={`/shop?category=${encodeURIComponent(product.category)}`}
-                    className={`group relative block overflow-hidden rounded-[1.6rem] border border-espresso/8 bg-sand shadow-card transition-all duration-500 hover:-translate-y-1.5 hover:border-gold/50 hover:shadow-soft ${
-                      categories.length > 2
-                        ? "aspect-[4/5] sm:aspect-[5/4] lg:aspect-[4/5]"
-                        : "aspect-[4/5] sm:aspect-[16/10] lg:aspect-[16/9]"
-                    }`}
-                  >
-                    <Image
-                      src={product.image}
-                      alt={product.category}
-                      fill
-                      sizes="(max-width: 640px) 46vw, (max-width: 1024px) 24vw, 22vw"
-                      className="object-cover transition-transform duration-700 ease-out group-hover:scale-110"
-                    />
-                    <div className="absolute inset-0 bg-gradient-to-t from-espresso/85 via-espresso/15 to-transparent" />
-                    <div className="absolute inset-x-0 bottom-0 flex items-end justify-between gap-2 p-4 sm:p-5">
-                      <div>
-                        <span className="block text-[9px] font-bold tracking-[0.2em] text-butter uppercase">
-                          0{index + 1}
-                        </span>
-                        <span className="mt-1 block font-display text-[1.12rem] leading-tight text-cream sm:text-[1.25rem]">
-                          {product.category}
-                        </span>
-                      </div>
-                      <span className="flex h-9 w-9 shrink-0 items-center justify-center rounded-full bg-ivory/95 text-espresso transition-all duration-300 group-hover:bg-saffron group-hover:text-white">
-                        <ArrowRight className="h-4 w-4" aria-hidden />
+              {categories.map((product, index) => {
+                const Icon = CATEGORY_ICONS[product.category] ?? Sparkles;
+                const count = products.filter((p) => p.category === product.category).length;
+                return (
+                  <Reveal key={product.category} delay={index * 0.05} className="h-full">
+                    <Link
+                      href={`/shop?category=${encodeURIComponent(product.category)}`}
+                      className="group relative flex h-full min-h-[170px] flex-col items-center justify-center overflow-hidden rounded-[1.4rem] border border-gold/35 px-4 py-7 text-center shadow-card transition-all duration-500 hover:-translate-y-1.5 hover:border-gold hover:shadow-soft sm:min-h-[195px]"
+                      style={{
+                        backgroundImage:
+                          "radial-gradient(80% 90% at 50% 0%, rgba(217,106,31,0.35), transparent 62%), linear-gradient(160deg, #4a1410 0%, #6d1d17 48%, #3a0f0c 100%)",
+                      }}
+                    >
+                      <span className="pointer-events-none absolute -right-10 -bottom-12 h-40 w-40 opacity-20 transition-transform duration-700 group-hover:scale-110 group-hover:rotate-12">
+                        <span className="mandala mandala-soft absolute inset-0 block" />
                       </span>
-                    </div>
-                  </Link>
-                </Reveal>
-              ))}
+                      <span className="relative flex h-16 w-16 items-center justify-center rounded-full border border-gold/45 bg-cream/[0.07] text-butter transition-all duration-500 group-hover:border-flame/70 group-hover:bg-saffron group-hover:text-white">
+                        <Icon className="h-7 w-7" aria-hidden />
+                      </span>
+                      <span className="relative mt-4 block font-display text-[1.12rem] leading-tight text-cream sm:text-[1.22rem]">
+                        {product.category}
+                      </span>
+                      <span className="relative mt-1.5 block text-[9.5px] font-bold tracking-[0.2em] text-gold uppercase">
+                        {count} {count === 1 ? "product" : "products"}
+                      </span>
+                      <span className="relative mt-3 inline-flex items-center gap-1.5 text-[10px] font-bold tracking-[0.16em] text-butter/80 uppercase transition-colors duration-300 group-hover:text-flame">
+                        Shop now
+                        <ArrowRight className="h-3 w-3 transition-transform duration-300 group-hover:translate-x-1" aria-hidden />
+                      </span>
+                    </Link>
+                  </Reveal>
+                );
+              })}
             </div>
           </div>
         </section>
