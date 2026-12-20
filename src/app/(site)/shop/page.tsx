@@ -6,7 +6,7 @@ export const dynamic = "force-dynamic";
 
 export const metadata = pageMetadata(
   "Shop Puja Essentials",
-  "Shop Deepamrit Pure Pooja Ghee, Pooja Til Oil, Bhimseni Camphor and Premium Agarbatti. Pure puja essentials, made with devotion.",
+  "Shop Deepamrit Pure Pooja Ghee, Pooja Til Oil, Cow Ghee Wicks, Bhimseni Camphor and Premium Agarbatti. Pure puja essentials, made with devotion.",
 );
 
 export default async function ShopPage({

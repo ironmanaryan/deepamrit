@@ -6,7 +6,7 @@ export const DEFAULT_SETTINGS: Settings = {
   heroTitle: "Pure puja essentials,",
   heroHighlight: "made for every home.",
   heroText:
-    "Pure Pooja Ghee and Til Oil for your diya, Bhimseni Camphor for aarti and premium Agarbatti for a calm, fragrant room — everything your daily puja needs. Made with care, packed tight and delivered to your door. Pay by Cash on Delivery or UPI.",
+    "Pure Pooja Ghee and Til Oil for your diya, Cow Ghee Wicks to light it, Bhimseni Camphor for aarti and premium Agarbatti for a calm room — everything your daily puja needs. Made with care, packed tight and delivered to your door. Pay by Cash on Delivery or UPI.",
   heroNote: "Pure • Authentic • Fast delivery",
   shippingFee: 49,
   freeShippingAbove: 499,
@@ -16,7 +16,7 @@ export const DEFAULT_SETTINGS: Settings = {
   whatsapp: "918169514286",
   instagram: "",
   footerNote:
-    "Deepamrit is a small Indian brand for daily puja essentials. We keep our range short — pure Pooja Ghee, Til Oil, Bhimseni Camphor and premium Agarbatti — and make each one with care.",
+    "Deepamrit is a small Indian brand for daily puja essentials. We keep our range short — pure Pooja Ghee, Til Oil, Cow Ghee Wicks, Bhimseni Camphor and premium Agarbatti — and make each one with care.",
 };
 
 const SEED_DATE = "2026-01-01T00:00:00.000Z";
@@ -164,6 +164,34 @@ function seedProducts(): Product[] {
       createdAt: SEED_DATE,
     },
     {
+      id: "til-oil-5l",
+      slug: "pooja-til-oil-pack-of-5",
+      name: "Pooja Til Oil Pack of 5",
+      tagline: "Bulk pack — five 900 ml bottles of pure til oil (4.5 L)",
+      description:
+        "A bulk pack of five 900 ml bottles (4.5 litres) of pure sesame (til) oil for diyas, havan and religious rituals. Light, clean-burning and smoke-free, with a steady flame for long puja sessions and festivals. For puja use only.",
+      price: 998,
+      mrp: 2499,
+      weight: "5 × 900 ml",
+      category: "Puja Oil",
+      image: "/images/products/pooja-til-oil-pack-of-5.webp",
+      badge: "Best value",
+      featured: true,
+      inStock: true,
+      stock: 30,
+      features: [
+        "Pack of five 900 ml bottles (4.5 L total)",
+        "Pure sesame oil — smoke-free for havan and diyas",
+        "Best value for festivals and long puja sessions",
+        "Not for cooking",
+        "Sealed bottles, packed tight",
+      ],
+      ingredients: "Pure sesame (til) oil.",
+      usage:
+        "Pour into a clean diya with a cotton wick. For puja use only — not for cooking. Store in a cool, dry place away from sunlight.",
+      createdAt: SEED_DATE,
+    },
+    {
       id: "camphor-jar",
       slug: "bhimseni-camphor-jar",
       name: "Bhimseni Camphor Jar",
@@ -213,6 +241,34 @@ function seedProducts(): Product[] {
         "Resealable 100 g pouch stays fresh",
         "For aarti, havan and daily puja",
         "Easy to store and carry",
+      ],
+      ingredients: "Pure Bhimseni camphor.",
+      usage:
+        "Light a small piece in an aarti plate or camphor holder. Keep away from children, pets and curtains.",
+      createdAt: SEED_DATE,
+    },
+    {
+      id: "camphor-pack-of-2",
+      slug: "bhimseni-camphor-pack-of-2",
+      name: "Bhimseni Camphor Pack of 2",
+      tagline: "Family pack — two 250 g pouches of pure camphor crystals",
+      description:
+        "A value pack of two 250 g pouches (500 g total) of pure Bhimseni camphor crystals. A small piece burns down fully and spreads a fresh, divine aroma for aarti, havan and daily puja. Nothing is left behind in the plate. Tight zip-lock pouches keep it fresh.",
+      price: 896,
+      mrp: 3998,
+      weight: "2 × 250 g",
+      category: "Camphor",
+      image: "/images/products/bhimseni-camphor-pack-of-2.webp",
+      badge: "Family pack",
+      featured: true,
+      inStock: true,
+      stock: 40,
+      features: [
+        "Pack of two 250 g pouches (500 g total)",
+        "Pure Bhimseni camphor crystals",
+        "Burns completely, leaves no residue",
+        "For aarti, havan and daily puja",
+        "Tight zip-lock pouches stay fresh",
       ],
       ingredients: "Pure Bhimseni camphor.",
       usage:
@@ -357,6 +413,62 @@ function seedProducts(): Product[] {
       ingredients: "Natural masala blend with loban fragrance.",
       usage:
         "Light the tip, let it glow and place it in an agarbatti holder. Burn in a ventilated room, away from children and curtains.",
+      createdAt: SEED_DATE,
+    },
+    {
+      id: "agarbatti-oudh",
+      slug: "oudh-agarbatti-pack-of-2",
+      name: "Oudh Agarbatti Pack of 2",
+      tagline: "Rich oudh fragrance for daily puja and a peaceful atmosphere",
+      description:
+        "Premium oudh agarbatti in a pack of two 100 g jars. Made with natural ingredients and charcoal free, it spreads a rich, long-lasting oudh fragrance for daily pooja, havan and a peaceful atmosphere. Light one stick and turn your daily prayer into a divine experience.",
+      price: 126,
+      mrp: 199,
+      weight: "2 × 100 g",
+      category: "Agarbatti",
+      image: "/images/products/oudh-agarbatti.webp",
+      badge: "Royal fragrance",
+      featured: true,
+      inStock: true,
+      stock: 70,
+      features: [
+        "Oudh fragrance — premium agarbatti",
+        "Made with natural ingredients",
+        "Charcoal free",
+        "Long-lasting fragrance",
+        "Pack of 2 jars (100 g each)",
+      ],
+      ingredients: "Natural masala blend with oudh fragrance.",
+      usage:
+        "Light the tip, let it glow and place it in an agarbatti holder. Burn in a ventilated room, away from children and curtains.",
+      createdAt: SEED_DATE,
+    },
+    {
+      id: "ghee-wicks-100",
+      slug: "cow-ghee-wicks-100-pieces",
+      name: "Cow Ghee Wicks (100 pcs)",
+      tagline: "Ready-to-use ghee batti for a clean, steady diya flame",
+      description:
+        "Ready-to-use ghee wicks (batti) made from premium natural cotton and infused with pure cow ghee. Just place one in your diya and light it — a clean, consistent flame for diya, pooja and temple rituals. Food grade, safe and easy to use. Box of 100 ghee wicks.",
+      price: 198,
+      mrp: 499,
+      weight: "100 pieces",
+      category: "Wicks",
+      image: "/images/products/cow-ghee-wicks.webp",
+      badge: "Ready to use",
+      featured: true,
+      inStock: true,
+      stock: 80,
+      features: [
+        "100 ready-to-use ghee wicks (batti)",
+        "Premium natural cotton, infused with cow ghee",
+        "Clean and consistent flame",
+        "Food grade, safe and easy to use",
+        "For home and temple — with ghee or oil",
+      ],
+      ingredients: "Premium natural cotton wicks infused with pure cow ghee.",
+      usage:
+        "Place one wick in a clean diya, add ghee or oil and light the tip. Store the box closed in a cool, dry place.",
       createdAt: SEED_DATE,
     },
   ];

@@ -11,6 +11,7 @@ export default function SiteFooter({ settings }: { settings: Settings }) {
     { label: "Puja Oil", category: "Puja Oil" },
     { label: "Camphor", category: "Camphor" },
     { label: "Agarbatti", category: "Agarbatti" },
+    { label: "Ghee Wicks", category: "Wicks" },
   ];
 
   return (

@@ -9,7 +9,7 @@ export const dynamic = "force-dynamic";
 
 export const metadata = pageMetadata(
   "Our Story",
-  "Deepamrit is a small Indian brand for daily puja essentials — pure Pooja Ghee, Til Oil, Bhimseni Camphor and premium Agarbatti. Read our story.",
+  "Deepamrit is a small Indian brand for daily puja essentials — pure Pooja Ghee, Til Oil, Cow Ghee Wicks, Bhimseni Camphor and premium Agarbatti. Read our story.",
 );
 
 const VALUES = [
@@ -114,13 +114,14 @@ export default async function AboutPage() {
                 like small things, but our days are built around them.
               </p>
               <p>
-                We believe the things used in those moments should be as clean as your intention. A diya that burns
-                clean with pure ghee and til oil. Camphor that burns away completely, and a fragrant agarbatti that
-                settles the mind.
+                We believe the things used in those moments should be as clean as your intention. A diya that lights
+                easily with cow ghee wicks and burns clean with pure ghee and til oil. Camphor that burns away
+                completely, and a fragrant agarbatti that settles the mind.
               </p>
               <p>
-                That is why our collection is small — only Pooja Ghee, Pooja Til Oil, Bhimseni Camphor and premium
-                Agarbatti, in a few easy sizes. We use and test every single one ourselves before selling it.
+                That is why our collection is small — only Pooja Ghee, Pooja Til Oil, Cow Ghee Wicks, Bhimseni Camphor
+                and premium Agarbatti, in a few easy sizes. We use and test every single one ourselves before selling
+                it.
               </p>
               <p>
                 We are not a big company, and we do not pretend to be. We are a small Indian brand that cares about

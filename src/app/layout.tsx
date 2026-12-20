@@ -18,7 +18,7 @@ export const metadata: Metadata = {
     template: "%s | Deepamrit",
   },
   description:
-    "Buy Pure Pooja Ghee, Pooja Til Oil, Bhimseni Camphor and Premium Agarbatti (rose, mogra, lavender, sandalwood, loban) online. Pure puja essentials delivered across India with Cash on Delivery and UPI.",
+    "Buy Pure Pooja Ghee, Pooja Til Oil, Cow Ghee Wicks, Bhimseni Camphor and Premium Agarbatti online. Pure puja essentials delivered across India with Cash on Delivery and UPI.",
   keywords: [
     "Deepamrit",
     "pooja ghee",
@@ -31,6 +31,9 @@ export const metadata: Metadata = {
     "lavender agarbatti",
     "sandalwood agarbatti",
     "loban agarbatti",
+    "oudh agarbatti",
+    "cow ghee wicks",
+    "diya batti",
     "puja essentials online",
     "puja products online",
   ],
@@ -42,14 +45,14 @@ export const metadata: Metadata = {
     siteName: "Deepamrit",
     title: "Deepamrit — Pure Puja Essentials, Made with Devotion",
     description:
-      "Pure Pooja Ghee, Til Oil, Bhimseni Camphor and Premium Agarbatti for your daily puja. Pure, authentic essentials delivered across India.",
+      "Pure Pooja Ghee, Til Oil, Cow Ghee Wicks, Bhimseni Camphor and Premium Agarbatti for your daily puja. Pure, authentic essentials delivered across India.",
     url: siteUrl,
   },
   twitter: {
     card: "summary_large_image",
     title: "Deepamrit — Pure Puja Essentials, Made with Devotion",
     description:
-      "Pure Pooja Ghee, Til Oil, Bhimseni Camphor and Premium Agarbatti for your daily puja. Made in India.",
+      "Pure Pooja Ghee, Til Oil, Cow Ghee Wicks, Bhimseni Camphor and Premium Agarbatti for your daily puja. Made in India.",
   },
   icons: {
     icon: [{ url: "/icon.png", type: "image/png" }],

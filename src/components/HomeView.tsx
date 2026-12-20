@@ -37,7 +37,7 @@ const BENEFITS = [
   { icon: Truck, title: "Fast delivery", text: "Dispatched in 1–2 working days" },
   { icon: Banknote, title: "COD & UPI", text: "Pay at your door or scan to pay" },
   { icon: PackageCheck, title: "Safe packing", text: "Leak-proof, tightly sealed" },
-  { icon: Sparkles, title: "Puja, all sorted", text: "Ghee, til oil, camphor & agarbatti" },
+  { icon: Sparkles, title: "Puja, all sorted", text: "Ghee, wicks, camphor & agarbatti" },
 ];
 
 const RITUAL = [
@@ -45,7 +45,7 @@ const RITUAL = [
     icon: Flame,
     step: "01",
     title: "Light the diya",
-    text: "Fill a clean diya with a little Pure Pooja Ghee or Pooja Til Oil. A cotton wick and a steady flame is all it takes.",
+    text: "Place a Cow Ghee Wick in a clean diya and fill it with a little Pure Pooja Ghee or Pooja Til Oil. A steady flame is all it takes.",
   },
   {
     icon: Leaf,
@@ -380,7 +380,7 @@ export default function HomeView({ products, settings }: HomeViewProps) {
 
             <div
               className={`mt-9 grid grid-cols-2 gap-4 lg:mt-11 lg:gap-5 ${
-                categories.length > 2 ? "lg:grid-cols-4" : ""
+                categories.length > 4 ? "lg:grid-cols-5" : categories.length > 2 ? "lg:grid-cols-4" : ""
               }`}
             >
               {categories.map((product, index) => (
@@ -436,8 +436,8 @@ export default function HomeView({ products, settings }: HomeViewProps) {
             </Reveal>
             <Reveal delay={0.08} className="max-w-sm md:text-right">
               <p className="text-[13.5px] leading-relaxed text-clay">
-                Pooja Ghee and Til Oil for your diya, Bhimseni Camphor for aarti and premium Agarbatti for a calm room —
-                handpicked for your home mandir.
+                Pooja Ghee, Til Oil and Cow Ghee Wicks for your diya, Bhimseni Camphor for aarti and premium Agarbatti
+                for a calm room — handpicked for your home mandir.
               </p>
               <Link
                 href="/shop"
@@ -613,9 +613,9 @@ export default function HomeView({ products, settings }: HomeViewProps) {
                 are actually pure? We could not find a brand we fully trusted, so we made our own.
               </p>
               <p className="mt-3.5 text-[14px] leading-relaxed text-clay">
-                So we kept the range small. Just Pooja Ghee, Til Oil, Bhimseni Camphor and Rose Agarbatti — the few
-                things a puja at home really needs. No fifty-product catalogue, no big claims. Only products we use
-                ourselves.
+                So we kept the range small. Just Pooja Ghee, Til Oil, Cow Ghee Wicks, Bhimseni Camphor and premium
+                Agarbatti — the few things a puja at home really needs. No fifty-product catalogue, no big claims. Only
+                products we use ourselves.
               </p>
             </Reveal>
 

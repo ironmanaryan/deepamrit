@@ -85,8 +85,8 @@ export default function ShopView({ products, initialCategory }: ShopViewProps) {
               </h1>
             </div>
             <p className="max-w-sm text-sm leading-relaxed text-clay md:pb-1 md:text-right">
-              Pure Pooja Ghee, Til Oil, Bhimseni Camphor and premium Agarbatti — the essentials that belong in every
-              puja room.
+              Pure Pooja Ghee, Til Oil, Cow Ghee Wicks, Bhimseni Camphor and premium Agarbatti — the essentials that
+              belong in every puja room.
             </p>
           </div>
         </div>
@@ -106,7 +106,7 @@ export default function ShopView({ products, initialCategory }: ShopViewProps) {
                 type="search"
                 value={search}
                 onChange={(event) => setSearch(event.target.value)}
-                placeholder="Search ghee, til oil, camphor…"
+                placeholder="Search ghee, wicks, camphor…"
                 className="field !rounded-full !py-3 !pr-10 !pl-11 text-sm"
               />
               {search && (
