@@ -125,6 +125,8 @@ export default function HomeView({ products, settings }: HomeViewProps) {
   const storySmall =
     products.find((p) => p.slug === "pooja-til-oil") ?? products.find((p) => p.id !== storyMain?.id) ?? null;
 
+  const categories = Array.from(new Map(products.map((p) => [p.category, p])).values());
+
   const featured = products.filter((p) => p.featured);
   const collection = (featured.length > 0 ? featured : products).slice(0, 8);
 
@@ -355,6 +357,64 @@ export default function HomeView({ products, settings }: HomeViewProps) {
       </section>
 
       {/* ---------------------------------------------------------------- */}
+      {/* Shop by category                                                 */}
+      {/* ---------------------------------------------------------------- */}
+      {categories.length > 0 && (
+        <section className="section-pad relative bg-cream">
+          <div className="container-x">
+            <Reveal className="flex flex-col gap-4 sm:flex-row sm:items-end sm:justify-between">
+              <div>
+                <p className="eyebrow">Shop by category</p>
+                <h2 className="display-title mt-3 text-[1.65rem] text-espresso sm:text-[2rem] lg:text-[2.3rem]">
+                  Pick what your <em className="text-gleam not-italic">puja needs.</em>
+                </h2>
+              </div>
+              <Link
+                href="/shop"
+                className="link-underline text-[11.5px] font-bold tracking-[0.14em] text-espresso uppercase hover:text-saffron"
+              >
+                Browse the full range
+                <ArrowUpRight className="h-3.5 w-3.5" aria-hidden />
+              </Link>
+            </Reveal>
+
+            <div className="mt-9 grid grid-cols-2 gap-4 lg:mt-11 lg:grid-cols-4 lg:gap-5">
+              {categories.map((product, index) => (
+                <Reveal key={product.category} delay={index * 0.07} className="h-full">
+                  <Link
+                    href={`/shop?category=${encodeURIComponent(product.category)}`}
+                    className="group relative block aspect-[4/5] overflow-hidden rounded-[1.6rem] border border-espresso/8 bg-sand shadow-card transition-all duration-500 hover:-translate-y-1.5 hover:border-gold/50 hover:shadow-soft sm:aspect-[5/4] lg:aspect-[4/5]"
+                  >
+                    <Image
+                      src={product.image}
+                      alt={product.category}
+                      fill
+                      sizes="(max-width: 640px) 46vw, (max-width: 1024px) 24vw, 22vw"
+                      className="object-cover transition-transform duration-700 ease-out group-hover:scale-110"
+                    />
+                    <div className="absolute inset-0 bg-gradient-to-t from-espresso/85 via-espresso/15 to-transparent" />
+                    <div className="absolute inset-x-0 bottom-0 flex items-end justify-between gap-2 p-4 sm:p-5">
+                      <div>
+                        <span className="block text-[9px] font-bold tracking-[0.2em] text-butter uppercase">
+                          0{index + 1}
+                        </span>
+                        <span className="mt-1 block font-display text-[1.12rem] leading-tight text-cream sm:text-[1.25rem]">
+                          {product.category}
+                        </span>
+                      </div>
+                      <span className="flex h-9 w-9 shrink-0 items-center justify-center rounded-full bg-ivory/95 text-espresso transition-all duration-300 group-hover:bg-saffron group-hover:text-white">
+                        <ArrowRight className="h-4 w-4" aria-hidden />
+                      </span>
+                    </div>
+                  </Link>
+                </Reveal>
+              ))}
+            </div>
+          </div>
+        </section>
+      )}
+
+      {/* ---------------------------------------------------------------- */}
       {/* Collection                                                       */}
       {/* ---------------------------------------------------------------- */}
       <section id="collection" className="section-pad relative bg-cream">
@@ -408,6 +468,46 @@ export default function HomeView({ products, settings }: HomeViewProps) {
             </span>
             <span className="hidden h-1 w-1 rounded-full bg-gold sm:block" />
             <span>Well-sealed packing</span>
+          </Reveal>
+        </div>
+      </section>
+
+      {/* ---------------------------------------------------------------- */}
+      {/* Promo band                                                       */}
+      {/* ---------------------------------------------------------------- */}
+      <section className="relative bg-cream pb-4 md:pb-8">
+        <div className="container-x">
+          <Reveal>
+            <div
+              className="relative flex flex-col items-center gap-6 overflow-hidden rounded-[2rem] px-6 py-9 text-center sm:px-10 md:flex-row md:justify-between md:text-left"
+              style={{
+                backgroundImage:
+                  "radial-gradient(70% 120% at 92% 0%, rgba(240,138,36,0.4), transparent 60%), linear-gradient(120deg, #2b170e 0%, #3d2113 55%, #2b170e 100%)",
+              }}
+            >
+              <div className="pointer-events-none absolute -top-24 -left-16 h-64 w-64 opacity-25">
+                <div className="mandala mandala-soft absolute inset-0" />
+              </div>
+              <div className="relative">
+                <p className="text-[10px] font-bold tracking-[0.24em] text-butter uppercase">Limited-time comfort</p>
+                <h2 className="display-title mt-2 text-[1.5rem] leading-tight text-cream sm:text-[1.9rem] lg:text-[2.1rem]">
+                  Free delivery on orders above{" "}
+                  <em className="text-flame not-italic">{formatINR(settings.freeShippingAbove)}</em>
+                </h2>
+                <p className="mt-2 text-[13px] leading-relaxed text-cream/70">
+                  Pay by Cash on Delivery or UPI. Packed tight and shipped across India.
+                </p>
+              </div>
+              <div className="relative flex flex-wrap justify-center gap-3 md:shrink-0">
+                <Link href="/shop" className="btn btn-primary shine shadow-glow">
+                  Order now
+                  <ArrowRight className="h-4 w-4" aria-hidden />
+                </Link>
+                <a href={`tel:${settings.contactPhone.replace(/\s+/g, "")}`} className="btn border border-cream/30 text-cream hover:bg-cream hover:text-espresso">
+                  Call to order
+                </a>
+              </div>
+            </div>
           </Reveal>
         </div>
       </section>

@@ -1,5 +1,5 @@
 const WHATSAPP_URL =
-  "https://wa.me/919137166399?text=" +
+  "https://wa.me/918169514286?text=" +
   encodeURIComponent("Hello Deepamrit! I would like to know more about your puja essentials.");
 
 export default function WhatsAppButton() {

@@ -154,7 +154,7 @@ export default function SiteFooter({ settings }: { settings: Settings }) {
 
         <div className="mt-8 flex flex-col gap-4 border-t border-cream/10 pt-6 text-xs text-cream/50 md:flex-row md:items-center md:justify-between">
           <p>
-            © {year} Deepamrit Products Private Limited. All rights reserved.
+            © {year} Deepamrit. All rights reserved.
           </p>
           <div className="flex flex-wrap items-center gap-x-5 gap-y-2">
             <span>Made with devotion in India</span>
