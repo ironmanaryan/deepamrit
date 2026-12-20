@@ -37,7 +37,7 @@ const BENEFITS = [
   { icon: Truck, title: "Fast delivery", text: "Dispatched in 1–2 working days" },
   { icon: Banknote, title: "COD & UPI", text: "Pay at your door or scan to pay" },
   { icon: PackageCheck, title: "Safe packing", text: "Leak-proof, tightly sealed" },
-  { icon: Sparkles, title: "Only 4 products", text: "Tried, tested and trusted" },
+  { icon: Sparkles, title: "Just 2 essentials", text: "Til oil & camphor, tried and trusted" },
 ];
 
 const RITUAL = [
@@ -45,19 +45,19 @@ const RITUAL = [
     icon: Flame,
     step: "01",
     title: "Light the diya",
-    text: "Fill a clean diya with a little Pure Pooja Ghee or Pooja Til Oil. A cotton wick and a steady flame is all it takes.",
+    text: "Fill a clean diya with a little Pooja Til Oil. A cotton wick and a steady flame is all it takes.",
   },
   {
     icon: Leaf,
     step: "02",
-    title: "Offer dhoop",
-    text: "Light one Lavender Dhoop Stick and let the soft fragrance settle the room before you sit down to pray.",
+    title: "Offer camphor",
+    text: "Place a small piece of Bhimseni Camphor in the aarti plate. Its fresh, divine aroma settles the room before you sit down to pray.",
   },
   {
     icon: Sparkles,
     step: "03",
     title: "Do the aarti",
-    text: "Circle the thali with Bhimseni Camphor burning in the plate. The clean, fresh scent stays gently in the air.",
+    text: "Circle the thali while the camphor glows in the plate. The clean, fresh scent stays gently in the air.",
   },
   {
     icon: HeartHandshake,
@@ -70,8 +70,8 @@ const RITUAL = [
 const PROMISES = [
   {
     icon: Leaf,
-    title: "No adulteration in ghee",
-    text: "Only pure desi ghee goes into every jar. No blends, no excuses.",
+    title: "No mixing in til oil",
+    text: "Only pure sesame til oil goes into every bottle. No blends, no shortcuts.",
   },
   {
     icon: Flame,
@@ -80,8 +80,8 @@ const PROMISES = [
   },
   {
     icon: Sparkles,
-    title: "Light fragrance, less smoke",
-    text: "Our lavender dhoop is never harsh — just enough to make the room feel calm.",
+    title: "Clean burn, less smoke",
+    text: "Our til oil and camphor burn clean — a steady flame and a fresh, light fragrance.",
   },
   {
     icon: PackageCheck,
@@ -97,7 +97,7 @@ const FAQS = [
   },
   {
     q: "How should I store the products?",
-    a: "Keep ghee and til oil in a cool, dry place away from sunlight. Store camphor and dhoop sticks in their sealed pouch or jar, away from heat and fire.",
+    a: "Keep til oil in a cool, dry place away from sunlight. Store camphor in its sealed jar or pouch, away from heat and fire.",
   },
   {
     q: "How long does delivery take?",
@@ -117,13 +117,13 @@ export default function HomeView({ products, settings }: HomeViewProps) {
   const reduce = useReducedMotion();
 
   const heroProduct =
-    products.find((p) => p.slug === "pure-pooja-ghee") ?? products.find((p) => p.featured) ?? products[0] ?? null;
-  const tilOil = products.find((p) => p.slug === "pooja-til-oil") ?? products[1] ?? null;
-  const camphor = products.find((p) => p.slug === "bhimseni-camphor") ?? products[2] ?? null;
+    products.find((p) => p.slug === "pooja-til-oil-pack-of-3") ?? products.find((p) => p.featured) ?? products[0] ?? null;
+  const tilOil = products.find((p) => p.slug === "pooja-til-oil-1l") ?? products[1] ?? null;
+  const camphor = products.find((p) => p.slug === "bhimseni-camphor-jar") ?? products[2] ?? null;
   const storyMain =
-    products.find((p) => p.slug === "lavender-dhoop-stick") ?? products.find((p) => p.id !== heroProduct?.id) ?? products[0] ?? null;
+    products.find((p) => p.slug === "bhimseni-camphor-jar") ?? products.find((p) => p.id !== heroProduct?.id) ?? products[0] ?? null;
   const storySmall =
-    products.find((p) => p.slug === "pooja-til-oil") ?? products.find((p) => p.id !== storyMain?.id) ?? null;
+    products.find((p) => p.slug === "pooja-til-oil-1l") ?? products.find((p) => p.id !== storyMain?.id) ?? null;
 
   const categories = Array.from(new Map(products.map((p) => [p.category, p])).values());
 
@@ -378,12 +378,20 @@ export default function HomeView({ products, settings }: HomeViewProps) {
               </Link>
             </Reveal>
 
-            <div className="mt-9 grid grid-cols-2 gap-4 lg:mt-11 lg:grid-cols-4 lg:gap-5">
+            <div
+              className={`mt-9 grid grid-cols-2 gap-4 lg:mt-11 lg:gap-5 ${
+                categories.length > 2 ? "lg:grid-cols-4" : ""
+              }`}
+            >
               {categories.map((product, index) => (
                 <Reveal key={product.category} delay={index * 0.07} className="h-full">
                   <Link
                     href={`/shop?category=${encodeURIComponent(product.category)}`}
-                    className="group relative block aspect-[4/5] overflow-hidden rounded-[1.6rem] border border-espresso/8 bg-sand shadow-card transition-all duration-500 hover:-translate-y-1.5 hover:border-gold/50 hover:shadow-soft sm:aspect-[5/4] lg:aspect-[4/5]"
+                    className={`group relative block overflow-hidden rounded-[1.6rem] border border-espresso/8 bg-sand shadow-card transition-all duration-500 hover:-translate-y-1.5 hover:border-gold/50 hover:shadow-soft ${
+                      categories.length > 2
+                        ? "aspect-[4/5] sm:aspect-[5/4] lg:aspect-[4/5]"
+                        : "aspect-[4/5] sm:aspect-[16/10] lg:aspect-[16/9]"
+                    }`}
                   >
                     <Image
                       src={product.image}
@@ -428,8 +436,8 @@ export default function HomeView({ products, settings }: HomeViewProps) {
             </Reveal>
             <Reveal delay={0.08} className="max-w-sm md:text-right">
               <p className="text-[13.5px] leading-relaxed text-clay">
-                Just four products, because that is all a daily puja really needs. Pure ghee, til oil, lavender dhoop
-                and Bhimseni camphor — handpicked for your home mandir.
+                Just two essentials in four easy packs. Pure Pooja Til Oil for your diya and Bhimseni Camphor for
+                aarti — handpicked for your home mandir.
               </p>
               <Link
                 href="/shop"
@@ -524,8 +532,8 @@ export default function HomeView({ products, settings }: HomeViewProps) {
               Four small steps, <em className="text-gleam not-italic">one calm moment.</em>
             </h2>
             <p className="mx-auto mt-4 max-w-xl text-[13.5px] leading-relaxed text-clay">
-              A puja at home does not need to be long or loud. These four essentials and a few quiet minutes are
-              enough to start the day well, or to close it with a peaceful mind.
+              A puja at home does not need to be long or loud. Two essentials and a few quiet minutes are enough to
+              start the day well, or to close it with a peaceful mind.
             </p>
           </Reveal>
 
@@ -601,11 +609,11 @@ export default function HomeView({ products, settings }: HomeViewProps) {
             </Reveal>
             <Reveal delay={0.07}>
               <p className="mt-5 text-[14px] leading-relaxed text-clay">
-                Deepamrit started with a simple question: if we light a diya every day, why not use ghee that is
+                Deepamrit started with a simple question: if we light a diya every day, why not use til oil that is
                 actually pure? We could not find a brand we fully trusted, so we made our own.
               </p>
               <p className="mt-3.5 text-[14px] leading-relaxed text-clay">
-                So we kept the range small. Just ghee, til oil, dhoop and camphor — the four things a puja at home
+                So we kept the range small. Just Pooja Til Oil and Bhimseni Camphor — the two things a puja at home
                 really needs. No fifty-product catalogue, no big claims. Only products we use ourselves.
               </p>
             </Reveal>
@@ -655,7 +663,7 @@ export default function HomeView({ products, settings }: HomeViewProps) {
               No mixing. <em className="text-flame not-italic">No excuses.</em>
             </h2>
             <p className="mx-auto mt-4 max-w-xl text-[13.5px] leading-relaxed text-cream/65">
-              We do not make fifty things. We make four, and we stand behind each one — honestly.
+              We do not make fifty things. We make two essentials, and we stand behind each one — honestly.
             </p>
           </Reveal>
 

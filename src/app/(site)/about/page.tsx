@@ -9,7 +9,7 @@ export const dynamic = "force-dynamic";
 
 export const metadata = pageMetadata(
   "Our Story",
-  "Deepamrit is a small Indian brand for daily puja essentials — pure ghee, til oil, dhoop and camphor. Read our story.",
+  "Deepamrit is a small Indian brand for daily puja essentials — pure Pooja Til Oil and Bhimseni Camphor. Read our story.",
 );
 
 const VALUES = [
@@ -32,13 +32,13 @@ const VALUES = [
 
 export default async function AboutPage() {
   const { products, settings } = await getCatalog();
-  const ghee = products.find((p) => p.slug === "pure-pooja-ghee") ?? products[0] ?? null;
-  const dhoop = products.find((p) => p.slug === "lavender-dhoop-stick") ?? products[1] ?? products[0] ?? null;
-  const camphor = products.find((p) => p.slug === "bhimseni-camphor") ?? products[2] ?? products[0] ?? null;
+  const tilOil = products.find((p) => p.slug === "pooja-til-oil-1l") ?? products[0] ?? null;
+  const camphor = products.find((p) => p.slug === "bhimseni-camphor-jar") ?? products[1] ?? products[0] ?? null;
+  const packOf3 = products.find((p) => p.slug === "pooja-til-oil-pack-of-3") ?? products[2] ?? products[0] ?? null;
   const frames = [
-    { product: ghee, label: "For the daily diya" },
-    { product: dhoop, label: "For a calmer room" },
+    { product: tilOil, label: "For the daily diya" },
     { product: camphor, label: "For the evening aarti" },
+    { product: packOf3, label: "For festivals and havan" },
   ].filter((frame) => frame.product);
 
   return (
@@ -62,7 +62,7 @@ export default async function AboutPage() {
             Started with one diya. <em className="text-gleam not-italic">Now at your door.</em>
           </h1>
           <p className="mx-auto mt-6 max-w-2xl text-[15px] leading-relaxed text-clay sm:text-base">
-            Deepamrit is a small, family-run brand. We do not make many things — only the four puja essentials every
+            Deepamrit is a small, family-run brand. We do not make many things — only the puja essentials every
             home needs, made honestly.
           </p>
         </div>
@@ -110,17 +110,16 @@ export default async function AboutPage() {
             <div className="mt-6 space-y-4 text-[15px] leading-relaxed text-clay">
               <p>
                 Every home has its own small ritual. A diya lit before tea. Two quiet minutes in front of the mandir.
-                The soft smell of dhoop that settles over the whole house in the evening. These seem like small
+                The soft smell of camphor that settles over the whole house in the evening. These seem like small
                 things, but our days are built around them.
               </p>
               <p>
                 We believe the things used in those moments should be as clean as your intention. A diya that burns
-                clean. Ghee that keeps a steady flame. Camphor that burns away completely. And a dhoop that leaves the
-                mind light.
+                clean with pure til oil. Camphor that burns away completely and leaves the air fresh.
               </p>
               <p>
-                That is why our collection is small — only Pure Pooja Ghee, Pooja Til Oil, Lavender Dhoop Sticks and
-                Bhimseni Camphor. We use and test every single one ourselves before selling it.
+                That is why our collection is small — only Pooja Til Oil and Bhimseni Camphor, in a few easy sizes.
+                We use and test every single one ourselves before selling it.
               </p>
               <p>
                 We are not a big company, and we do not pretend to be. We are a small Indian brand that cares about

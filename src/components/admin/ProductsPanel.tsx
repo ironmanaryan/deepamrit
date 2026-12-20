@@ -613,7 +613,7 @@ export default function ProductsPanel({ products, onRefresh, toast }: ProductsPa
                   type="text"
                   value={form.name}
                   onChange={(event) => onNameChange(event.target.value)}
-                  placeholder="e.g. Pure Pooja Ghee"
+                  placeholder="e.g. Pooja Til Oil 1 L"
                   className="field"
                 />
               </div>
@@ -640,7 +640,7 @@ export default function ProductsPanel({ products, onRefresh, toast }: ProductsPa
                   list="pf-category-list"
                   value={form.category}
                   onChange={(event) => setField("category", event.target.value)}
-                  placeholder="e.g. Puja Ghee"
+                  placeholder="e.g. Puja Oil"
                   className="field"
                 />
                 <datalist id="pf-category-list">
@@ -658,7 +658,7 @@ export default function ProductsPanel({ products, onRefresh, toast }: ProductsPa
                   type="text"
                   value={form.weight}
                   onChange={(event) => setField("weight", event.target.value)}
-                  placeholder="e.g. 500 ml or 250 g"
+                  placeholder="e.g. 1 Litre or 100 g"
                   className="field"
                 />
               </div>
@@ -739,7 +739,7 @@ export default function ProductsPanel({ products, onRefresh, toast }: ProductsPa
                       setSlugTouched(true);
                       setField("slug", slugify(event.target.value));
                     }}
-                    placeholder="pure-pooja-ghee"
+                    placeholder="pooja-til-oil-1l"
                     className="w-full bg-transparent px-3 py-3 text-[13px] text-espresso outline-none"
                   />
                 </div>

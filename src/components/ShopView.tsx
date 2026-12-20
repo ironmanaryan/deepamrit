@@ -85,8 +85,7 @@ export default function ShopView({ products, initialCategory }: ShopViewProps) {
               </h1>
             </div>
             <p className="max-w-sm text-sm leading-relaxed text-clay md:pb-1 md:text-right">
-              Pure desi ghee, til oil, lavender dhoop and Bhimseni camphor. Four products that belong in every puja
-              room.
+              Pure Pooja Til Oil and Bhimseni Camphor — the two essentials that belong in every puja room.
             </p>
           </div>
         </div>
@@ -106,7 +105,7 @@ export default function ShopView({ products, initialCategory }: ShopViewProps) {
                 type="search"
                 value={search}
                 onChange={(event) => setSearch(event.target.value)}
-                placeholder="Search ghee, dhoop, camphor…"
+                placeholder="Search til oil, camphor…"
                 className="field !rounded-full !py-3 !pr-10 !pl-11 text-sm"
               />
               {search && (
@@ -208,7 +207,7 @@ export default function ShopView({ products, initialCategory }: ShopViewProps) {
           <div className="mt-16 flex flex-col items-center justify-between gap-4 rounded-[1.75rem] border border-gold/25 bg-ivory px-6 py-7 text-center sm:flex-row sm:text-left">
             <div>
               <h2 className="font-display text-2xl leading-tight text-espresso">Shopping here for the first time?</h2>
-              <p className="mt-1 text-sm text-clay">Start with Pure Pooja Ghee, or message us and we will help you choose.</p>
+              <p className="mt-1 text-sm text-clay">Start with Pooja Til Oil 1 L, or message us and we will help you choose.</p>
             </div>
             <Link href="/contact" className="btn btn-outline btn-sm shrink-0">
               Message us

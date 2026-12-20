@@ -18,13 +18,14 @@ export const metadata: Metadata = {
     template: "%s | Deepamrit",
   },
   description:
-    "Buy Pure Pooja Ghee, Pooja Til Oil, Lavender Dhoop Sticks and Bhimseni Camphor online. Pure, authentic puja essentials delivered across India with Cash on Delivery and UPI.",
+    "Buy Pooja Til Oil and Bhimseni Camphor online. Pure sesame oil for diyas and havan, and pure camphor for aarti — delivered across India with Cash on Delivery and UPI.",
   keywords: [
     "Deepamrit",
-    "pooja ghee",
     "pooja til oil",
-    "lavender dhoop stick",
+    "puja oil",
+    "sesame oil for diya",
     "bhimseni camphor",
+    "bhimseni kapoor",
     "puja essentials online",
     "puja products online",
   ],
@@ -36,14 +37,14 @@ export const metadata: Metadata = {
     siteName: "Deepamrit",
     title: "Deepamrit — Pure Puja Essentials, Made with Devotion",
     description:
-      "Handpicked ghee, til oil, dhoop and camphor for your daily puja. Pure, authentic essentials delivered across India.",
+      "Pure Pooja Til Oil and Bhimseni Camphor for your daily puja. Pure, authentic essentials delivered across India.",
     url: siteUrl,
   },
   twitter: {
     card: "summary_large_image",
     title: "Deepamrit — Pure Puja Essentials, Made with Devotion",
     description:
-      "Handpicked ghee, til oil, dhoop and camphor for your daily puja. Made in India.",
+      "Pure Pooja Til Oil and Bhimseni Camphor for your daily puja. Made in India.",
   },
   icons: {
     icon: [{ url: "/icon.png", type: "image/png" }],

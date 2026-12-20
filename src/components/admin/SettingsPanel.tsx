@@ -251,7 +251,7 @@ export default function SettingsPanel({ settings, onRefresh, toast }: SettingsPa
                   rows={3}
                   value={form.heroText}
                   onChange={(event) => setField("heroText", event.target.value)}
-                  placeholder="Handpicked ghee, til oil, dhoop and camphor for your daily puja…"
+                  placeholder="Handpicked til oil and camphor for your daily puja…"
                   className="field resize-y"
                 />
               </div>

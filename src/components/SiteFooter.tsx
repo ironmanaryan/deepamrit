@@ -7,9 +7,7 @@ import { whatsappLink } from "@/lib/format";
 export default function SiteFooter({ settings }: { settings: Settings }) {
   const year = new Date().getFullYear();
   const collections = [
-    { label: "Puja Ghee", category: "Puja Ghee" },
     { label: "Puja Oil", category: "Puja Oil" },
-    { label: "Dhoop & Fragrance", category: "Dhoop & Fragrance" },
     { label: "Camphor", category: "Camphor" },
   ];
 
