@@ -9,9 +9,6 @@ import {
   Award,
   BadgeCheck,
   BookOpen,
-  Droplets,
-  Flame,
-  Leaf,
   PackageCheck,
   Plus,
   ShieldCheck,
@@ -20,6 +17,7 @@ import {
   Star,
   Truck,
 } from "lucide-react";
+import HeroSlider from "./HeroSlider";
 import Reveal from "./Reveal";
 import TrustBadges from "./TrustBadges";
 import { useCart } from "./CartProvider";
@@ -31,13 +29,6 @@ type HomeViewProps = {
   products: Product[];
   settings: Settings;
 };
-
-const HERO_FEATURES = [
-  { icon: Leaf, label: "Pure & High Quality" },
-  { icon: Flame, label: "Ideal for Daily Pooja" },
-  { icon: Sparkles, label: "Long Lasting Aroma" },
-  { icon: Droplets, label: "Non-Edible Pooja Use Only" },
-];
 
 const TRUST_STRIP = [
   { icon: Truck, label: "PAN India Delivery" },
@@ -141,6 +132,14 @@ export default function HomeView({ products }: HomeViewProps) {
     return picked.slice(0, 5);
   })();
 
+  const newArrivals = (() => {
+    const byNewest = [...products].sort(
+      (a, b) => new Date(b.createdAt).getTime() - new Date(a.createdAt).getTime(),
+    );
+    const flagged = byNewest.filter((p) => p.newArrival);
+    return (flagged.length > 0 ? flagged : byNewest).slice(0, 5);
+  })();
+
   const categoryTiles = [
     { label: "Camphor (Bhimseni)", href: "/shop?category=Camphor", image: firstIn("Camphor")?.image },
     { label: "Agarbatti (Incense Sticks)", href: "/shop?category=Agarbatti", image: firstIn("Agarbatti")?.image },
@@ -186,61 +185,9 @@ export default function HomeView({ products }: HomeViewProps) {
   return (
     <>
       {/* ---------------------------------------------------------------- */}
-      {/* Hero                                                             */}
+      {/* Auto-sliding banner carousel                                     */}
       {/* ---------------------------------------------------------------- */}
-      <section className="relative overflow-hidden border-b border-gold/20 bg-cream">
-        <div
-          className="pointer-events-none absolute inset-0"
-          style={{
-            backgroundImage:
-              "radial-gradient(55% 75% at 82% 40%, rgba(240,138,36,0.22), transparent 65%), radial-gradient(50% 60% at 0% 100%, rgba(196,154,82,0.2), transparent 70%), linear-gradient(90deg, #fdf8ef 0%, #fbf1e0 55%, #f3e2c8 100%)",
-          }}
-        />
-        <div className="container-x relative grid items-center gap-8 py-8 lg:grid-cols-[1.02fr_0.98fr] lg:gap-6 lg:py-12">
-          <div className="text-center lg:text-left">
-            <h1 className="display-title text-[2rem] leading-[1.08] text-maroon sm:text-[2.5rem] lg:text-[2.75rem] xl:text-[3rem]">
-              Pure, Traditional &amp; Trusted <span className="text-gleam">Pooja Essentials</span>
-            </h1>
-            <p className="mx-auto mt-4 max-w-lg text-[14.5px] leading-relaxed text-cocoa sm:text-base lg:mx-0">
-              Bring Divinity to Your Home with Deepamrit&rsquo;s Satvik Range
-            </p>
-
-            <div className="mt-7 grid grid-cols-2 gap-3 sm:grid-cols-4 lg:gap-4">
-              {HERO_FEATURES.map((item) => (
-                <div key={item.label} className="flex flex-col items-center gap-2 text-center lg:items-start lg:text-left">
-                  <span className="flex h-11 w-11 items-center justify-center rounded-full border border-maroon/25 bg-ivory/80 text-maroon shadow-[0_8px_20px_-16px_rgba(43,23,14,0.5)]">
-                    <item.icon className="h-[18px] w-[18px]" aria-hidden />
-                  </span>
-                  <span className="max-w-[110px] text-[11px] leading-snug font-semibold text-espresso">{item.label}</span>
-                </div>
-              ))}
-            </div>
-
-            <div className="mt-8 flex justify-center lg:justify-start">
-              <Link href="/shop" className="btn btn-primary shine shadow-glow">
-                Shop Now
-                <ArrowRight className="h-4 w-4" aria-hidden />
-              </Link>
-            </div>
-          </div>
-
-          <div className="relative mx-auto w-full max-w-[300px] sm:max-w-[370px] lg:max-w-[430px]">
-            <div className="pointer-events-none absolute top-1/2 left-1/2 h-[80%] w-[80%] -translate-x-1/2 -translate-y-1/2 rounded-full bg-[radial-gradient(circle,rgba(240,138,36,0.32),rgba(240,138,36,0)_65%)] blur-2xl" />
-            <div className="pointer-events-none absolute top-1/2 left-1/2 h-[104%] w-[104%] -translate-x-1/2 -translate-y-1/2">
-              <div className="mandala absolute inset-0" />
-            </div>
-            <Image
-              src="/images/hero-collection.webp"
-              alt="Deepamrit pooja essentials — Pooja Ghee, Pooja Til Oil, Bhimseni Camphor, Agarbatti, Dhoop and Ghee Wicks"
-              width={1335}
-              height={1178}
-              priority
-              sizes="(max-width: 1024px) 70vw, 430px"
-              className="relative z-10 h-auto w-full drop-shadow-[0_26px_32px_rgba(43,23,14,0.24)]"
-            />
-          </div>
-        </div>
-      </section>
+      <HeroSlider />
 
       {/* ---------------------------------------------------------------- */}
       {/* Trust strip                                                      */}
@@ -331,6 +278,60 @@ export default function HomeView({ products }: HomeViewProps) {
                 <BestsellerCard key={product.id} product={product} onAdd={() => addItem(product)} />
               ))}
             </div>
+          </div>
+        </section>
+      )}
+
+      {/* ---------------------------------------------------------------- */}
+      {/* New arrivals                                                     */}
+      {/* ---------------------------------------------------------------- */}
+      {newArrivals.length > 0 && (
+        <section className="bg-cream pb-10 md:pb-12">
+          <div className="container-x">
+            <Reveal className="flex flex-col items-center gap-4 sm:flex-row sm:justify-between">
+              <div className="flex items-center gap-3">
+                <span className="flex h-12 w-12 shrink-0 flex-col items-center justify-center rounded-full border-2 border-gold bg-ivory leading-none shadow-[0_8px_18px_-12px_rgba(196,154,82,0.9)]">
+                  <Sparkles className="h-4 w-4 text-maroon" aria-hidden />
+                  <span className="mt-1 font-display text-[8px] tracking-[0.12em] text-maroon uppercase">New</span>
+                </span>
+                <div>
+                  <h2 className="display-title text-[1.5rem] leading-tight text-maroon sm:text-[1.8rem] lg:text-[2rem]">
+                    New Arrivals
+                  </h2>
+                  <p className="mt-0.5 text-[11.5px] text-clay sm:text-xs">Fresh additions to our pooja range.</p>
+                </div>
+              </div>
+              <Link
+                href="/shop"
+                className="inline-flex items-center gap-1.5 rounded-full bg-maroon px-5 py-2.5 text-[11.5px] font-bold tracking-[0.08em] text-cream uppercase transition-colors hover:bg-espresso"
+              >
+                View All Products
+                <ArrowRight className="h-3.5 w-3.5" aria-hidden />
+              </Link>
+            </Reveal>
+
+            <div className="mt-6 grid grid-cols-2 gap-3 sm:grid-cols-3 lg:grid-cols-5 lg:gap-4">
+              {newArrivals.map((product) => (
+                <BestsellerCard key={product.id} product={product} onAdd={() => addItem(product)} />
+              ))}
+            </div>
+
+            <Reveal className="mt-6">
+              <Link
+                href="/shop"
+                aria-label="Shop the Deepamrit Diwali Essentials Collection"
+                className="group relative block overflow-hidden rounded-2xl border border-gold/30 shadow-soft"
+              >
+                <Image
+                  src="/images/banners/diwali-collection.webp"
+                  alt="Deepamrit Diwali Essentials Collection — pooja ghee, til oil, loban agarbatti, chandan dhoop stick, loban dhoop cones, Bhimseni camphor and ghee wicks"
+                  width={1600}
+                  height={633}
+                  sizes="(max-width: 1280px) 100vw, 1240px"
+                  className="h-auto w-full transition-transform duration-700 group-hover:scale-[1.02]"
+                />
+              </Link>
+            </Reveal>
           </div>
         </section>
       )}

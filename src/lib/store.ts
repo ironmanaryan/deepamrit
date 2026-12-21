@@ -96,6 +96,7 @@ function normalizeProduct(raw: Partial<Product>): Product {
     image: String(raw.image ?? "/images/logo-mark.png"),
     badge: String(raw.badge ?? ""),
     featured: Boolean(raw.featured),
+    newArrival: raw.newArrival === undefined ? true : Boolean(raw.newArrival),
     inStock: raw.inStock !== false,
     stock: Number.isFinite(Number(raw.stock)) ? Number(raw.stock) : 0,
     features: Array.isArray(raw.features) ? raw.features.map(String) : [],

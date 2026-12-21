@@ -37,6 +37,7 @@ function seedProducts(): Product[] {
       image: "/images/products/pure-pooja-ghee-1l.webp",
       badge: "Bestseller",
       featured: true,
+      newArrival: true,
       inStock: true,
       stock: 60,
       features: [
@@ -65,6 +66,7 @@ function seedProducts(): Product[] {
       image: "/images/products/pure-pooja-ghee-pack-of-2.webp",
       badge: "Family pack",
       featured: true,
+      newArrival: true,
       inStock: true,
       stock: 40,
       features: [
@@ -93,6 +95,7 @@ function seedProducts(): Product[] {
       image: "/images/products/pure-pooja-ghee-pack-of-3.webp",
       badge: "Best value",
       featured: true,
+      newArrival: true,
       inStock: true,
       stock: 30,
       features: [
@@ -121,6 +124,7 @@ function seedProducts(): Product[] {
       image: "/images/products/pooja-til-oil-1l.webp",
       badge: "Everyday favourite",
       featured: true,
+      newArrival: true,
       inStock: true,
       stock: 60,
       features: [
@@ -149,6 +153,7 @@ function seedProducts(): Product[] {
       image: "/images/products/pooja-til-oil-3l-pack.webp",
       badge: "Best value",
       featured: true,
+      newArrival: true,
       inStock: true,
       stock: 36,
       features: [
@@ -177,6 +182,7 @@ function seedProducts(): Product[] {
       image: "/images/products/pooja-til-oil-pack-of-5.webp",
       badge: "Best value",
       featured: true,
+      newArrival: true,
       inStock: true,
       stock: 30,
       features: [
@@ -205,6 +211,7 @@ function seedProducts(): Product[] {
       image: "/images/products/bhimseni-camphor-jar.webp",
       badge: "Customer favourite",
       featured: true,
+      newArrival: true,
       inStock: true,
       stock: 48,
       features: [
@@ -233,6 +240,7 @@ function seedProducts(): Product[] {
       image: "/images/products/bhimseni-camphor-pouch.webp",
       badge: "Value pack",
       featured: true,
+      newArrival: true,
       inStock: true,
       stock: 60,
       features: [
@@ -261,6 +269,7 @@ function seedProducts(): Product[] {
       image: "/images/products/bhimseni-camphor-pack-of-2.webp",
       badge: "Family pack",
       featured: true,
+      newArrival: true,
       inStock: true,
       stock: 40,
       features: [
@@ -289,6 +298,7 @@ function seedProducts(): Product[] {
       image: "/images/products/rose-agarbatti.webp",
       badge: "New",
       featured: true,
+      newArrival: true,
       inStock: true,
       stock: 70,
       features: [
@@ -317,6 +327,7 @@ function seedProducts(): Product[] {
       image: "/images/products/mogra-agarbatti.webp",
       badge: "Floral favourite",
       featured: true,
+      newArrival: true,
       inStock: true,
       stock: 70,
       features: [
@@ -345,6 +356,7 @@ function seedProducts(): Product[] {
       image: "/images/products/lavender-agarbatti.webp",
       badge: "Calm & soothing",
       featured: true,
+      newArrival: true,
       inStock: true,
       stock: 70,
       features: [
@@ -373,6 +385,7 @@ function seedProducts(): Product[] {
       image: "/images/products/sandalwood-agarbatti.webp",
       badge: "Classic chandan",
       featured: true,
+      newArrival: true,
       inStock: true,
       stock: 70,
       features: [
@@ -401,6 +414,7 @@ function seedProducts(): Product[] {
       image: "/images/products/loban-agarbatti.webp",
       badge: "Havan special",
       featured: true,
+      newArrival: true,
       inStock: true,
       stock: 60,
       features: [
@@ -429,6 +443,7 @@ function seedProducts(): Product[] {
       image: "/images/products/oudh-agarbatti.webp",
       badge: "Royal fragrance",
       featured: true,
+      newArrival: true,
       inStock: true,
       stock: 70,
       features: [
@@ -457,6 +472,7 @@ function seedProducts(): Product[] {
       image: "/images/products/cow-ghee-wicks.webp",
       badge: "Ready to use",
       featured: true,
+      newArrival: true,
       inStock: true,
       stock: 80,
       features: [

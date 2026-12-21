@@ -32,6 +32,7 @@ export type ProductInput = {
   image: string;
   badge: string;
   featured: boolean;
+  newArrival: boolean;
   inStock: boolean;
   stock: number;
   features: string[];
@@ -75,6 +76,7 @@ export function parseProductInput(raw: unknown): ProductInput {
     image,
     badge: text(r.badge, 40),
     featured: Boolean(r.featured),
+    newArrival: r.newArrival === undefined ? true : Boolean(r.newArrival),
     inStock: Boolean(r.inStock),
     stock,
     features,

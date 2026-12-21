@@ -40,6 +40,7 @@ type FormState = {
   ingredients: string;
   usage: string;
   featured: boolean;
+  newArrival: boolean;
   inStock: boolean;
 };
 
@@ -59,6 +60,7 @@ const EMPTY_FORM: FormState = {
   ingredients: "",
   usage: "",
   featured: true,
+  newArrival: true,
   inStock: true,
 };
 
@@ -81,6 +83,7 @@ function toForm(product: Product): FormState {
     ingredients: product.ingredients,
     usage: product.usage,
     featured: product.featured,
+    newArrival: product.newArrival,
     inStock: product.inStock,
   };
 }
@@ -232,6 +235,7 @@ export default function ProductsPanel({ products, onRefresh, toast }: ProductsPa
       ingredients: form.ingredients,
       usage: form.usage,
       featured: form.featured,
+      newArrival: form.newArrival,
       inStock: form.inStock,
     };
     try {
@@ -818,6 +822,19 @@ export default function ProductsPanel({ products, onRefresh, toast }: ProductsPa
                 checked={form.featured}
                 onChange={() => setField("featured", !form.featured)}
                 label="Feature on the home page"
+              />
+            </div>
+            <div className="flex items-center justify-between gap-4 rounded-2xl border border-espresso/8 bg-cream/50 px-4 py-3.5">
+              <div>
+                <p className="text-[13px] font-semibold text-espresso">Show in New Arrivals</p>
+                <p className="mt-0.5 text-[11.5px] text-clay">
+                  Show this product in the New Arrivals section on the home page.
+                </p>
+              </div>
+              <AdminSwitch
+                checked={form.newArrival}
+                onChange={() => setField("newArrival", !form.newArrival)}
+                label="Show in New Arrivals"
               />
             </div>
             <div className="flex items-center justify-between gap-4 rounded-2xl border border-espresso/8 bg-cream/50 px-4 py-3.5">

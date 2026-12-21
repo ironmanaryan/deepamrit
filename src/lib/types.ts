@@ -11,6 +11,7 @@ export type Product = {
   image: string;
   badge: string;
   featured: boolean;
+  newArrival: boolean;
   inStock: boolean;
   stock: number;
   features: string[];
