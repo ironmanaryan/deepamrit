@@ -149,7 +149,7 @@ export default function SiteFooter({ settings }: { settings: Settings }) {
             Pure puja essentials, delivered with care.
           </p>
           <p className="mt-1 text-[11.5px] tracking-[0.06em] text-cream/45 uppercase">
-            Cash on Delivery • UPI • Free delivery above ₹499
+            Cash on Delivery • UPI available across India
           </p>
         </div>
 

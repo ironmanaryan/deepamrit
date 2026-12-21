@@ -58,7 +58,7 @@ export default function SiteHeader({ settings, products }: { settings: Settings;
     ...products.map((product) => product.name),
     ...(settings.announcements.length > 0
       ? settings.announcements
-      : ["Free delivery above ₹499 · Cash on Delivery & UPI across India"]),
+      : ["Cash on Delivery & UPI across India"]),
   ];
 
   const marqueeGroup = (ariaHidden: boolean) => (

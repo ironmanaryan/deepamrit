@@ -1,7 +1,7 @@
 import type { Catalog, Product, Settings } from "./types";
 
 export const DEFAULT_SETTINGS: Settings = {
-  announcements: ["Free delivery above ₹499 · Cash on Delivery & UPI across India"],
+  announcements: ["Cash on Delivery & UPI across India"],
   heroEyebrow: "Puja essentials, delivered",
   heroTitle: "Pure puja essentials,",
   heroHighlight: "made for every home.",

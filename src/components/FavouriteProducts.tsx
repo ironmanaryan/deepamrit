@@ -12,7 +12,6 @@ import type { Product } from "@/lib/types";
 
 type FavouriteProductsProps = {
   products: Product[];
-  freeShippingAbove: number;
   interval?: number;
 };
 
@@ -30,7 +29,7 @@ function isCombo(product: Product) {
   return /pack of|combo|set/i.test(product.name);
 }
 
-export default function FavouriteProducts({ products, freeShippingAbove, interval = 3500 }: FavouriteProductsProps) {
+export default function FavouriteProducts({ products, interval = 3500 }: FavouriteProductsProps) {
   const tabs = useMemo<Tab[]>(() => {
     const categories = Array.from(new Set(products.map((p) => p.category)));
     const list: Tab[] = [
@@ -199,7 +198,7 @@ export default function FavouriteProducts({ products, freeShippingAbove, interva
         <Reveal className="mt-9 flex flex-wrap items-center justify-center gap-x-7 gap-y-3 text-[10.5px] font-semibold tracking-[0.16em] text-clay uppercase">
           <span className="inline-flex items-center gap-2">
             <Truck className="h-4 w-4 text-saffron" aria-hidden />
-            Free shipping above {formatINR(freeShippingAbove)}
+            Fast delivery across India
           </span>
           <span className="hidden h-1 w-1 rounded-full bg-gold sm:block" />
           <span className="inline-flex items-center gap-2">

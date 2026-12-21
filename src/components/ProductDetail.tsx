@@ -223,9 +223,6 @@ export default function ProductDetail({ product, related, settings }: ProductDet
 
               <p className="mt-3 text-center text-[11.5px] text-clay/80 sm:text-left">
                 Cash on Delivery and UPI are available across India.
-                {settings.freeShippingAbove > 0 && (
-                  <> Free delivery on orders above {formatINR(settings.freeShippingAbove)}.</>
-                )}
               </p>
 
               {/* Highlights */}

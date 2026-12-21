@@ -22,7 +22,6 @@ import BannerSlider from "./BannerSlider";
 import FavouriteProducts from "./FavouriteProducts";
 import Reveal from "./Reveal";
 import TrustBadges from "./TrustBadges";
-import { formatINR } from "@/lib/format";
 import type { Product, Settings } from "@/lib/types";
 
 type HomeViewProps = {
@@ -367,7 +366,7 @@ export default function HomeView({ products, settings }: HomeViewProps) {
       {/* ---------------------------------------------------------------- */}
       {/* Devotees' favourite — tabs + auto-sliding product cards          */}
       {/* ---------------------------------------------------------------- */}
-      <FavouriteProducts products={products} freeShippingAbove={settings.freeShippingAbove} />
+      <FavouriteProducts products={products} />
 
       {/* ---------------------------------------------------------------- */}
       {/* Daily ritual                                                     */}
@@ -492,7 +491,7 @@ export default function HomeView({ products, settings }: HomeViewProps) {
       <section className="relative overflow-hidden py-12 md:py-16">
         <div className="container-x">
           <Reveal>
-            <div className="relative overflow-hidden rounded-[2rem] border border-gold/25 bg-sand px-6 py-12 text-center sm:rounded-[2.25rem] sm:px-10 md:py-16">
+            <div className="relative overflow-hidden rounded-[2rem] border border-gold/25 bg-sand px-6 py-10 sm:rounded-[2.25rem] sm:px-10 md:py-12">
               <div className="pointer-events-none absolute inset-0 bg-[radial-gradient(60%_80%_at_50%_0%,rgba(255,250,242,0.85),transparent_70%)]" />
               <div className="pointer-events-none absolute -top-24 -left-24 h-72 w-72 opacity-50">
                 <div className="mandala absolute inset-0" />
@@ -501,26 +500,43 @@ export default function HomeView({ products, settings }: HomeViewProps) {
                 <div className="mandala absolute inset-0" />
               </div>
 
-              <div className="relative mx-auto max-w-2xl">
-                <div className="mx-auto flex h-14 w-14 items-center justify-center rounded-full border border-gold/30 bg-ivory shadow-card">
-                  <Image src="/images/logo-mark.png" alt="" width={128} height={128} className="h-9 w-9" />
+              <div className="relative grid items-center gap-8 lg:grid-cols-[1.05fr_0.95fr] lg:gap-10">
+                <div className="text-center lg:text-left">
+                  <div className="mx-auto flex h-14 w-14 items-center justify-center rounded-full border border-gold/30 bg-ivory shadow-card lg:mx-0">
+                    <Image src="/images/logo-mark.png" alt="" width={128} height={128} className="h-9 w-9" />
+                  </div>
+                  <p className="eyebrow mt-5 justify-center lg:justify-start">Start today</p>
+                  <h2 className="display-title mt-3 text-[1.65rem] text-espresso sm:text-[2rem] lg:text-[2.2rem]">
+                    Complete your puja thali, <em className="text-gleam not-italic">with pure essentials.</em>
+                  </h2>
+                  <p className="mx-auto mt-4 max-w-xl text-[13.5px] leading-relaxed text-clay sm:text-sm lg:mx-0">
+                    From Pooja Ghee and Til Oil to Bhimseni Camphor, Agarbatti and Cow Ghee Wicks — everything a daily
+                    puja needs, delivered to your door. Choose Cash on Delivery or UPI.
+                  </p>
+                  <div className="mt-7 flex flex-wrap justify-center gap-3 lg:justify-start">
+                    <Link href="/shop" className="btn btn-primary shine shadow-glow">
+                      Shop all products
+                      <ArrowRight className="h-4 w-4" aria-hidden />
+                    </Link>
+                    <Link href="/contact" className="btn btn-outline">
+                      Talk to us
+                    </Link>
+                  </div>
                 </div>
-                <p className="eyebrow eyebrow-center mt-5 justify-center">Start today</p>
-                <h2 className="display-title mt-3 text-[1.65rem] text-espresso sm:text-[2rem] lg:text-[2.3rem]">
-                  Pure puja essentials, <em className="text-gleam not-italic">at your door.</em>
-                </h2>
-                <p className="mx-auto mt-4 max-w-xl text-[13.5px] leading-relaxed text-clay sm:text-sm">
-                  Order your daily puja essentials today. Choose Cash on Delivery or UPI — and get free delivery on
-                  orders above {formatINR(settings.freeShippingAbove)}.
-                </p>
-                <div className="mt-7 flex flex-wrap justify-center gap-3">
-                  <Link href="/shop" className="btn btn-primary shine shadow-glow">
-                    Shop all products
-                    <ArrowRight className="h-4 w-4" aria-hidden />
-                  </Link>
-                  <Link href="/contact" className="btn btn-outline">
-                    Talk to us
-                  </Link>
+
+                <div className="relative mx-auto w-full max-w-[330px] sm:max-w-[380px]">
+                  <div className="pointer-events-none absolute top-1/2 left-1/2 h-[78%] w-[78%] -translate-x-1/2 -translate-y-1/2 rounded-full bg-[radial-gradient(circle,rgba(240,138,36,0.28),rgba(240,138,36,0)_65%)] blur-2xl" />
+                  <div className="pointer-events-none absolute top-1/2 left-1/2 h-[104%] w-[104%] -translate-x-1/2 -translate-y-1/2">
+                    <div className="mandala absolute inset-0" />
+                  </div>
+                  <Image
+                    src="/images/puja-thali.webp"
+                    alt="Traditional Lakshmi puja thali with kalash, diya, flowers and Prasad"
+                    width={736}
+                    height={736}
+                    sizes="(max-width: 1024px) 80vw, 380px"
+                    className="relative z-10 h-auto w-full drop-shadow-[0_22px_26px_rgba(43,23,14,0.22)]"
+                  />
                 </div>
               </div>
             </div>
