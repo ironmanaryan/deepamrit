@@ -17,7 +17,7 @@ const VALUES = [
   {
     icon: Leaf,
     title: "Pure",
-    text: "Purity comes first. No shortcuts, only the real thing.",
+    text: "Purity comes first. No blends, no shortcuts — only the real thing.",
   },
   {
     icon: ShieldCheck,
@@ -31,8 +31,24 @@ const VALUES = [
   },
 ];
 
+const PRODUCT_NOTES: Record<string, string> = {
+  "Puja Ghee": "Pure non-edible ghee for a clean, steady diya and havan.",
+  "Puja Oil": "Pure sesame til oil for a steady, smoke-free diya flame.",
+  Camphor: "Bhimseni camphor that burns away fully in the aarti plate.",
+  Agarbatti: "Premium fragrance sticks for daily puja and a calm room.",
+  Wicks: "Ready-to-use cow ghee wicks for an easy, even diya flame.",
+};
+
+function shortNote(product: { name: string; category: string }) {
+  const base = PRODUCT_NOTES[product.category] ?? "Made and packed by us with care for daily puja.";
+  if (/pack of/i.test(product.name)) {
+    return `Value pack — ${base.charAt(0).toLowerCase()}${base.slice(1)}`;
+  }
+  return base;
+}
+
 export default async function AboutPage() {
-  const { settings } = await getCatalog();
+  const { products, settings } = await getCatalog();
 
   return (
     <>
@@ -55,14 +71,14 @@ export default async function AboutPage() {
             Started with one diya. <em className="text-gleam not-italic">Now at your door.</em>
           </h1>
           <p className="mx-auto mt-6 max-w-2xl text-[15px] leading-relaxed text-clay sm:text-base">
-            Deepamrit is a small, family-run brand. We do not make many things — only the puja essentials every
-            home needs, made honestly.
+            Deepamrit is a small, family-run Indian brand. We make only the puja essentials every home needs —
+            pure, honest and packed with care.
           </p>
         </div>
       </section>
 
       {/* Collection image */}
-      <section className="relative overflow-hidden bg-cream py-12 md:py-16">
+      <section className="relative overflow-hidden bg-cream py-10 md:py-14">
         <div className="pointer-events-none absolute top-1/2 left-1/2 h-[26rem] w-[26rem] -translate-x-1/2 -translate-y-1/2 rounded-full bg-saffron/12 blur-3xl" />
         <div className="container-x relative">
           <Reveal className="relative mx-auto w-full max-w-[300px] sm:max-w-[380px] lg:max-w-[440px]">
@@ -99,18 +115,18 @@ export default async function AboutPage() {
                 like small things, but our days are built around them.
               </p>
               <p>
-                We believe the things used in those moments should be as clean as your intention. A diya that lights
-                easily with cow ghee wicks and burns clean with pure ghee and til oil. Camphor that burns away
-                completely, and a fragrant agarbatti that settles the mind.
+                We started Deepamrit with a simple question: if we light a diya every day, why not use ghee and oil
+                that are actually pure? We could not find a brand we fully trusted, so we made our own.
               </p>
               <p>
-                That is why our collection is small — only Pooja Ghee, Pooja Til Oil, Cow Ghee Wicks, Bhimseni Camphor
-                and premium Agarbatti, in a few easy sizes. We use and test every single one ourselves before selling
-                it.
+                So we kept the range small. Just Pooja Ghee, Til Oil, Cow Ghee Wicks, Bhimseni Camphor and premium
+                Agarbatti — the few things a puja at home really needs. No fifty-product catalogue, no big claims.
+                Only products we use ourselves.
               </p>
               <p>
-                We are not a big company, and we do not pretend to be. We are a small Indian brand that cares about
-                your daily puja — pure, authentic and carefully packed.
+                Every jar, bottle and pouch is filled, checked and packed by us. We are not a big company, and we do
+                not pretend to be. We are a small Indian brand that cares about your daily puja — pure, authentic
+                and carefully packed.
               </p>
             </div>
           </Reveal>
@@ -152,6 +168,58 @@ export default async function AboutPage() {
               ))}
             </div>
           </Reveal>
+        </div>
+      </section>
+
+      {/* What we make */}
+      <section className="relative overflow-hidden bg-cream py-16 md:py-24">
+        <div className="pointer-events-none absolute -top-24 -left-24 h-80 w-80 rounded-full bg-saffron/8 blur-3xl" />
+        <div className="container-x relative">
+          <Reveal className="mx-auto max-w-2xl text-center">
+            <p className="eyebrow eyebrow-center justify-center">What we make</p>
+            <h2 className="display-title mt-3 text-[1.65rem] text-espresso sm:text-[2rem] lg:text-[2.3rem]">
+              A small range, <em className="text-gleam not-italic">made with one standard.</em>
+            </h2>
+            <p className="mx-auto mt-4 max-w-xl text-[13.5px] leading-relaxed text-clay">
+              Every product we sell, at a glance. Each one is made for daily puja and packed by us with care. Tap
+              any item to see its full details.
+            </p>
+          </Reveal>
+
+          {products.length > 0 && (
+            <div className="mt-10 grid gap-3.5 sm:grid-cols-2 lg:mt-12 lg:gap-4">
+              {products.map((product, index) => (
+                <Reveal key={product.id} delay={Math.min(index, 8) * 0.04}>
+                  <Link
+                    href={`/product/${product.slug}`}
+                    className="group flex items-center gap-4 rounded-2xl border border-espresso/8 bg-ivory/80 p-3 pr-4 transition-all duration-300 hover:-translate-y-0.5 hover:border-gold/45 hover:bg-ivory hover:shadow-card"
+                  >
+                    <span className="relative h-[68px] w-[68px] shrink-0 overflow-hidden rounded-xl border border-gold/20 bg-sand">
+                      <Image
+                        src={product.image}
+                        alt={product.name}
+                        fill
+                        sizes="68px"
+                        className="object-cover transition-transform duration-500 group-hover:scale-105"
+                      />
+                    </span>
+                    <span className="min-w-0 flex-1">
+                      <span className="block font-display text-[1.02rem] leading-tight text-espresso">
+                        {product.name}
+                      </span>
+                      <span className="mt-1 block text-[11.5px] leading-snug text-clay">
+                        {shortNote(product)}
+                      </span>
+                    </span>
+                    <ArrowUpRight
+                      className="h-4 w-4 shrink-0 text-clay/60 transition-all duration-300 group-hover:translate-x-0.5 group-hover:-translate-y-0.5 group-hover:text-saffron"
+                      aria-hidden
+                    />
+                  </Link>
+                </Reveal>
+              ))}
+            </div>
+          )}
         </div>
       </section>
 
