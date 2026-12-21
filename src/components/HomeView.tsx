@@ -150,11 +150,6 @@ const BANNER_SLIDES = [
 export default function HomeView({ products, settings }: HomeViewProps) {
   const reduce = useReducedMotion();
 
-  const heroProduct =
-    products.find((p) => p.slug === "pure-pooja-ghee-1l") ?? products.find((p) => p.featured) ?? products[0] ?? null;
-  const tilOil = products.find((p) => p.slug === "pooja-til-oil-1l") ?? products[1] ?? null;
-  const camphor = products.find((p) => p.slug === "bhimseni-camphor-jar") ?? products[2] ?? null;
-
   const categories = Array.from(new Map(products.map((p) => [p.category, p])).values());
 
   const fadeUp = {
@@ -260,41 +255,28 @@ export default function HomeView({ products, settings }: HomeViewProps) {
             initial={reduce ? false : { opacity: 0, scale: 0.94, y: 20 }}
             animate={{ opacity: 1, scale: 1, y: 0 }}
             transition={{ duration: 0.8, delay: 0.12, ease: "easeOut" }}
-            className="relative mx-auto w-full max-w-[460px]"
+            className="relative mx-auto w-full max-w-[560px]"
           >
             <div className="pointer-events-none absolute top-1/2 left-1/2 h-[380px] w-[380px] -translate-x-1/2 -translate-y-1/2 rounded-full bg-[radial-gradient(circle,rgba(240,138,36,0.3),rgba(240,138,36,0)_65%)] blur-2xl" />
-            <div className="pointer-events-none absolute top-1/2 left-1/2 h-[112%] w-[112%] -translate-x-1/2 -translate-y-1/2">
+            <div className="pointer-events-none absolute top-1/2 left-1/2 h-[104%] w-[104%] -translate-x-1/2 -translate-y-1/2">
               <div className="mandala absolute inset-0" />
             </div>
 
-            {/* Arch image */}
-            <div className="group relative mx-auto w-[70%] max-w-[320px] sm:w-[72%]">
-              <div className="arch shine relative aspect-[4/5] overflow-hidden border-[6px] border-ivory bg-sand shadow-soft transition-transform duration-500 group-hover:-translate-y-1.5">
-                {heroProduct ? (
-                  <Image
-                    src={heroProduct.image}
-                    alt={heroProduct.name}
-                    fill
-                    priority
-                    sizes="(max-width: 1024px) 70vw, 320px"
-                    className="object-cover transition-transform duration-700 group-hover:scale-105"
-                  />
-                ) : (
-                  <div className="flex h-full items-center justify-center bg-sand">
-                    <Image src="/images/logo-mark.png" alt="Deepamrit" width={128} height={128} className="h-24 w-24" />
-                  </div>
-                )}
-                <div className="absolute inset-x-0 bottom-0 h-1/3 bg-gradient-to-t from-espresso/60 via-espresso/10 to-transparent" />
-                {heroProduct && (
-                  <div className="absolute bottom-4 left-1/2 z-10 -translate-x-1/2 rounded-full border border-white/25 bg-espresso/55 px-3.5 py-1.5 text-[9px] font-semibold tracking-[0.16em] whitespace-nowrap text-cream uppercase backdrop-blur-md">
-                    {heroProduct.name} • {heroProduct.weight}
-                  </div>
-                )}
-              </div>
+            {/* Full product collection (background removed) */}
+            <div className="relative z-10">
+              <Image
+                src="/images/hero-collection.webp"
+                alt="Deepamrit pooja essentials — Pooja Ghee, Pooja Til Oil, Bhimseni Camphor, Loban Agarbatti, Chandan Dhoop Sticks, Loban Dhoop Cones and Ghee Wicks"
+                width={1335}
+                height={1178}
+                priority
+                sizes="(max-width: 1024px) 92vw, 560px"
+                className="h-auto w-full drop-shadow-[0_26px_32px_rgba(43,23,14,0.22)]"
+              />
             </div>
 
             {/* Rotating seal */}
-            <div className="shadow-glow absolute -top-1 right-0 z-20 h-[72px] w-[72px] rounded-full border border-gold/35 bg-ivory sm:h-[84px] sm:w-[84px]">
+            <div className="shadow-glow absolute -top-3 -right-2 z-20 h-[68px] w-[68px] rounded-full border border-gold/35 bg-ivory sm:h-[82px] sm:w-[82px]">
               <motion.div
                 className="absolute inset-0"
                 animate={reduce ? undefined : { rotate: 360 }}
@@ -315,49 +297,6 @@ export default function HomeView({ products, settings }: HomeViewProps) {
                 <Flame className="h-5 w-5 text-saffron" aria-hidden />
               </div>
             </div>
-
-            {/* Floating product cards */}
-            {tilOil && (
-              <Link
-                href={`/product/${tilOil.slug}`}
-                className="floaty absolute top-[20%] left-0 z-20 flex w-[134px] items-center gap-2 rounded-2xl border border-white/70 bg-ivory/95 p-2 shadow-card backdrop-blur-sm transition-transform duration-300 hover:scale-[1.04] sm:w-[156px] sm:gap-2.5 sm:p-2.5"
-              >
-                <span className="relative h-10 w-10 shrink-0 overflow-hidden rounded-full border border-gold/30 bg-sand sm:h-11 sm:w-11">
-                  <Image src={tilOil.image} alt="" fill sizes="48px" className="object-cover" />
-                </span>
-                <span className="min-w-0">
-                  <span className="block text-[8px] font-bold tracking-[0.16em] text-saffron uppercase">
-                    Daily puja
-                  </span>
-                  <span className="mt-0.5 block font-display text-[0.86rem] leading-[1.08] text-espresso">
-                    {tilOil.name}
-                  </span>
-                  <span className="mt-0.5 block text-[10.5px] font-semibold text-clay">{formatINR(tilOil.price)}</span>
-                </span>
-              </Link>
-            )}
-
-            {camphor && (
-              <Link
-                href={`/product/${camphor.slug}`}
-                className="floaty-slow absolute right-0 bottom-[9%] z-20 flex w-[134px] items-center gap-2 rounded-2xl border border-white/70 bg-ivory/95 p-2 shadow-card backdrop-blur-sm transition-transform duration-300 hover:scale-[1.04] sm:w-[156px] sm:gap-2.5 sm:p-2.5"
-              >
-                <span className="relative h-10 w-10 shrink-0 overflow-hidden rounded-full border border-gold/30 bg-sand sm:h-11 sm:w-11">
-                  <Image src={camphor.image} alt="" fill sizes="48px" className="object-cover" />
-                </span>
-                <span className="min-w-0">
-                  <span className="block text-[8px] font-bold tracking-[0.16em] text-saffron uppercase">
-                    Aarti favourite
-                  </span>
-                  <span className="mt-0.5 block font-display text-[0.86rem] leading-[1.08] text-espresso">
-                    {camphor.name}
-                  </span>
-                  <span className="mt-0.5 block text-[10.5px] font-semibold text-clay">
-                    {formatINR(camphor.price)}
-                  </span>
-                </span>
-              </Link>
-            )}
           </motion.div>
         </div>
       </section>
