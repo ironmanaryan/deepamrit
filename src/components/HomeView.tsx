@@ -102,33 +102,38 @@ const FAQS = [
 const BANNER_SLIDES = [
   {
     image: "/images/banners/slide-1.webp",
-    alt: "Deepamrit puja essentials — transform your daily prayers into a divine experience",
-    href: "/shop",
+    alt: "Shubh Pooja Essentials — Pure Pooja Ghee for pure devotion everyday",
+    href: "/shop?category=Puja%20Ghee",
   },
   {
     image: "/images/banners/slide-2.webp",
-    alt: "Pooja Til Oil — 100% pure and natural for pooja, deepam and daily rituals",
+    alt: "Divine Light & Aroma — Pooja Til Oil for sacred puja samagri",
     href: "/shop?category=Puja%20Oil",
   },
   {
     image: "/images/banners/slide-3.webp",
-    alt: "Bhimseni Camphor and Ghee Wicks — 100% pure, smokeless and divine flame",
+    alt: "Pure Camphor — Bhimseni Camphor for sacred aarti aroma",
     href: "/shop?category=Camphor",
   },
   {
     image: "/images/banners/slide-4.webp",
-    alt: "Premium incense collection — agarbatti, dhoop sticks and dhoop cones",
-    href: "/shop?category=Agarbatti",
-  },
-  {
-    image: "/images/banners/slide-5.webp",
-    alt: "Shri Hanuman Chalisa — sacred wooden keepsake, perfect for gifting",
+    alt: "Festival Puja Thali — 100% pure and natural puja essentials",
     href: "/shop",
   },
   {
+    image: "/images/banners/slide-5.webp",
+    alt: "Sacred Fragrance — Loban and Chandan agarbatti collection",
+    href: "/shop?category=Agarbatti",
+  },
+  {
     image: "/images/banners/slide-6.webp",
-    alt: "Pure Pooja Ghee — enhances your rituals for a more divine experience",
-    href: "/shop?category=Puja%20Ghee",
+    alt: "Divine Dhoop Cones — Loban temple peace dhoop cones",
+    href: "/shop?category=Agarbatti",
+  },
+  {
+    image: "/images/banners/slide-7.webp",
+    alt: "100 Cow Ghee Wicks — a brighter tomorrow",
+    href: "/shop?category=Wicks",
   },
 ];
 

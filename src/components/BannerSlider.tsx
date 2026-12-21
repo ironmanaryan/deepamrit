@@ -16,7 +16,7 @@ type BannerSliderProps = {
   interval?: number;
 };
 
-export default function BannerSlider({ slides, interval = 5000 }: BannerSliderProps) {
+export default function BannerSlider({ slides, interval = 4500 }: BannerSliderProps) {
   const count = slides.length;
   const [index, setIndex] = useState(0);
   const [paused, setPaused] = useState(false);
@@ -40,7 +40,7 @@ export default function BannerSlider({ slides, interval = 5000 }: BannerSliderPr
     <section aria-label="Featured collections" className="relative bg-cream pt-8 md:pt-10">
       <div className="container-x">
         <div
-          className="group relative mx-auto max-w-[820px] overflow-hidden rounded-[1.3rem] border border-gold/30 bg-sand shadow-soft sm:rounded-[1.7rem] lg:max-w-[920px]"
+          className="group relative mx-auto w-full overflow-hidden rounded-[1.1rem] border border-gold/30 bg-sand shadow-soft sm:rounded-[1.5rem]"
           onMouseEnter={() => setPaused(true)}
           onMouseLeave={() => setPaused(false)}
           onFocus={() => setPaused(true)}
@@ -55,7 +55,7 @@ export default function BannerSlider({ slides, interval = 5000 }: BannerSliderPr
             touchX.current = null;
           }}
         >
-          <div className="relative aspect-[16/9] w-full overflow-hidden">
+          <div className="relative aspect-[2/1] w-full overflow-hidden sm:aspect-[3/1] lg:aspect-[4/1]">
             <div
               className="flex h-full w-full transition-transform duration-700 ease-out"
               style={{ transform: `translateX(-${index * 100}%)` }}
@@ -82,7 +82,7 @@ export default function BannerSlider({ slides, interval = 5000 }: BannerSliderPr
             </div>
           </div>
 
-          <div className="pointer-events-none absolute inset-x-0 bottom-0 h-20 bg-gradient-to-t from-espresso/50 via-espresso/10 to-transparent" />
+          <div className="pointer-events-none absolute inset-x-0 bottom-0 h-12 bg-gradient-to-t from-espresso/40 via-espresso/5 to-transparent" />
 
           <button
             type="button"
