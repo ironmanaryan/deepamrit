@@ -32,15 +32,7 @@ const VALUES = [
 ];
 
 export default async function AboutPage() {
-  const { products, settings } = await getCatalog();
-  const ghee = products.find((p) => p.slug === "pure-pooja-ghee-1l") ?? products[0] ?? null;
-  const camphor = products.find((p) => p.slug === "bhimseni-camphor-jar") ?? products[1] ?? products[0] ?? null;
-  const agarbatti = products.find((p) => p.slug === "loban-agarbatti-100g") ?? products[2] ?? products[0] ?? null;
-  const frames = [
-    { product: ghee, label: "For the daily diya" },
-    { product: camphor, label: "For the evening aarti" },
-    { product: agarbatti, label: "For a calm, fragrant room" },
-  ].filter((frame) => frame.product);
+  const { settings } = await getCatalog();
 
   return (
     <>
@@ -69,31 +61,23 @@ export default async function AboutPage() {
         </div>
       </section>
 
-      {/* Image triptych */}
+      {/* Collection image */}
       <section className="relative overflow-hidden bg-cream py-12 md:py-16">
-        <div className="container-x">
-          <div className="grid grid-cols-3 gap-3 sm:gap-5 lg:gap-8">
-            {frames.map((frame, index) => (
-              <Reveal
-                key={frame.product!.id}
-                delay={index * 0.08}
-                className={index === 1 ? "md:mt-14" : index === 2 ? "md:mt-5" : ""}
-              >
-                <div className="arch shine group relative aspect-[3/4] overflow-hidden border-[5px] border-ivory bg-sand shadow-soft transition-transform duration-500 hover:-translate-y-1.5">
-                  <Image
-                    src={frame.product!.image}
-                    alt={frame.product!.name}
-                    fill
-                    sizes="(max-width: 768px) 32vw, 28vw"
-                    className="object-cover transition-transform duration-700 group-hover:scale-105"
-                  />
-                </div>
-                <p className="mt-3 text-center text-[10px] font-semibold tracking-[0.16em] text-clay uppercase sm:text-[11px]">
-                  {frame.label}
-                </p>
-              </Reveal>
-            ))}
-          </div>
+        <div className="pointer-events-none absolute top-1/2 left-1/2 h-[26rem] w-[26rem] -translate-x-1/2 -translate-y-1/2 rounded-full bg-saffron/12 blur-3xl" />
+        <div className="container-x relative">
+          <Reveal className="relative mx-auto w-full max-w-[560px]">
+            <div className="pointer-events-none absolute top-1/2 left-1/2 h-[108%] w-[108%] -translate-x-1/2 -translate-y-1/2">
+              <div className="mandala absolute inset-0" />
+            </div>
+            <Image
+              src="/images/hero-collection.webp"
+              alt="Deepamrit complete sacred pooja collection — pooja ghee, pooja til oil, Bhimseni camphor, agarbatti, dhoop sticks, dhoop cones and ghee wicks"
+              width={1335}
+              height={1178}
+              sizes="(max-width: 640px) 92vw, 560px"
+              className="relative z-10 h-auto w-full drop-shadow-[0_22px_28px_rgba(43,23,14,0.2)]"
+            />
+          </Reveal>
         </div>
       </section>
 

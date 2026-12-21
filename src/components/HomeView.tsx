@@ -455,19 +455,23 @@ export default function HomeView({ products, settings }: HomeViewProps) {
           </div>
 
           {/* Image — right */}
-          <Reveal delay={0.1} className="relative mx-auto w-full max-w-[470px]">
-            <div className="pointer-events-none absolute top-1/2 left-1/2 h-[320px] w-[320px] -translate-x-1/2 -translate-y-1/2 rounded-full bg-[radial-gradient(circle,rgba(240,138,36,0.28),rgba(240,138,36,0)_65%)] blur-2xl" />
-            <div className="pointer-events-none absolute top-1/2 left-1/2 h-[108%] w-[108%] -translate-x-1/2 -translate-y-1/2">
-              <div className="mandala absolute inset-0" />
-            </div>
-            <Image
-              src="/images/hero-collection.webp"
-              alt="Deepamrit complete sacred pooja collection — pooja ghee, pooja til oil, Bhimseni camphor, agarbatti, dhoop sticks, dhoop cones and ghee wicks"
-              width={1335}
-              height={1178}
-              sizes="(max-width: 1024px) 90vw, 470px"
-              className="relative z-10 h-auto w-full drop-shadow-[0_22px_28px_rgba(43,23,14,0.2)]"
-            />
+          <Reveal delay={0.1} className="relative mx-auto w-full max-w-[520px]">
+            <div className="pointer-events-none absolute top-1/2 left-1/2 h-[320px] w-[320px] -translate-x-1/2 -translate-y-1/2 rounded-full bg-[radial-gradient(circle,rgba(240,138,36,0.24),rgba(240,138,36,0)_65%)] blur-2xl" />
+            <Link
+              href="/shop"
+              aria-label="Explore the complete Deepamrit pooja collection"
+              className="group relative z-10 block overflow-hidden rounded-[1.3rem] border border-gold/30 bg-[#4a1216] shadow-soft transition-transform duration-500 hover:-translate-y-1"
+            >
+              <div className="sheen relative aspect-[16/9] w-full overflow-hidden">
+                <Image
+                  src="/images/pooja-collection-banner.webp"
+                  alt="Deepamrit complete sacred pooja collection — pooja ghee, pooja til oil, Bhimseni camphor, agarbatti, dhoop sticks, dhoop cones and ghee wicks"
+                  fill
+                  sizes="(max-width: 1024px) 100vw, 520px"
+                  className="object-cover transition-transform duration-700 group-hover:scale-[1.03]"
+                />
+              </div>
+            </Link>
           </Reveal>
         </div>
       </section>
