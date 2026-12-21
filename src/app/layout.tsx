@@ -9,7 +9,7 @@ const hammersmith = Hammersmith_One({
   display: "swap",
 });
 
-const siteUrl = process.env.NEXT_PUBLIC_SITE_URL || "https://deepamrit.vercel.app";
+const siteUrl = process.env.NEXT_PUBLIC_SITE_URL || "https://deepamrit.com";
 
 export const metadata: Metadata = {
   metadataBase: new URL(siteUrl),

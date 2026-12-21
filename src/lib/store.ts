@@ -2,6 +2,7 @@ import { randomUUID, randomBytes } from "node:crypto";
 import { mkdir, readFile, writeFile } from "node:fs/promises";
 import path from "node:path";
 import { get, put } from "@vercel/blob";
+import { getDataKv } from "./kv";
 import { defaultCatalog, DEFAULT_SETTINGS } from "./defaults";
 import {
   parseProductInput,
@@ -44,6 +45,11 @@ function withLock<T>(task: () => Promise<T>): Promise<T> {
 }
 
 async function readJson<T>(pathname: string): Promise<T | null> {
+  const kv = await getDataKv();
+  if (kv) {
+    const text = await kv.get(pathname, "text");
+    return text === null ? null : (JSON.parse(text) as T);
+  }
   if (!useRemoteStore()) {
     try {
       const file = await readFile(path.join(DATA_DIR, pathname.replace(/^data\//, "")), "utf8");
@@ -60,6 +66,11 @@ async function readJson<T>(pathname: string): Promise<T | null> {
 }
 
 async function writeJson(pathname: string, data: unknown): Promise<void> {
+  const kv = await getDataKv();
+  if (kv) {
+    await kv.put(pathname, JSON.stringify(data, null, 2));
+    return;
+  }
   if (!useRemoteStore()) {
     await mkdir(DATA_DIR, { recursive: true });
     await writeFile(
@@ -367,6 +378,13 @@ export async function saveMedia(file: File): Promise<string> {
   if (!ext) throw new ValidationError("Please upload a JPG, PNG, WebP or AVIF image.");
   if (file.size > 6 * 1024 * 1024) throw new ValidationError("Image must be 6 MB or smaller.");
   const filename = `${randomUUID()}.${ext}`;
+
+  const kv = await getDataKv();
+  if (kv) {
+    const buffer = Buffer.from(await file.arrayBuffer());
+    await kv.put(`media/${filename}`, buffer.toString("base64"));
+    return `/api/media/media/${filename}`;
+  }
 
   if (!useRemoteStore()) {
     await mkdir(UPLOADS_DIR, { recursive: true });
