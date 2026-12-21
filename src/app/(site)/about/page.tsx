@@ -65,7 +65,7 @@ export default async function AboutPage() {
       <section className="relative overflow-hidden bg-cream py-12 md:py-16">
         <div className="pointer-events-none absolute top-1/2 left-1/2 h-[26rem] w-[26rem] -translate-x-1/2 -translate-y-1/2 rounded-full bg-saffron/12 blur-3xl" />
         <div className="container-x relative">
-          <Reveal className="relative mx-auto w-full max-w-[560px]">
+          <Reveal className="relative mx-auto w-full max-w-[300px] sm:max-w-[380px] lg:max-w-[440px]">
             <div className="pointer-events-none absolute top-1/2 left-1/2 h-[108%] w-[108%] -translate-x-1/2 -translate-y-1/2">
               <div className="mandala absolute inset-0" />
             </div>
@@ -74,7 +74,7 @@ export default async function AboutPage() {
               alt="Deepamrit complete sacred pooja collection — pooja ghee, pooja til oil, Bhimseni camphor, agarbatti, dhoop sticks, dhoop cones and ghee wicks"
               width={1335}
               height={1178}
-              sizes="(max-width: 640px) 92vw, 560px"
+              sizes="(max-width: 640px) 80vw, 440px"
               className="relative z-10 h-auto w-full drop-shadow-[0_22px_28px_rgba(43,23,14,0.2)]"
             />
           </Reveal>

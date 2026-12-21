@@ -246,9 +246,9 @@ export default function HomeView({ products, settings }: HomeViewProps) {
             initial={reduce ? false : { opacity: 0, scale: 0.94, y: 20 }}
             animate={{ opacity: 1, scale: 1, y: 0 }}
             transition={{ duration: 0.8, delay: 0.12, ease: "easeOut" }}
-            className="relative mx-auto w-full max-w-[560px]"
+            className="relative mx-auto w-full max-w-[300px] sm:max-w-[370px] lg:max-w-[420px]"
           >
-            <div className="pointer-events-none absolute top-1/2 left-1/2 h-[380px] w-[380px] -translate-x-1/2 -translate-y-1/2 rounded-full bg-[radial-gradient(circle,rgba(240,138,36,0.3),rgba(240,138,36,0)_65%)] blur-2xl" />
+            <div className="pointer-events-none absolute top-1/2 left-1/2 h-[78%] w-[78%] -translate-x-1/2 -translate-y-1/2 rounded-full bg-[radial-gradient(circle,rgba(240,138,36,0.3),rgba(240,138,36,0)_65%)] blur-2xl" />
             <div className="pointer-events-none absolute top-1/2 left-1/2 h-[104%] w-[104%] -translate-x-1/2 -translate-y-1/2">
               <div className="mandala absolute inset-0" />
             </div>
@@ -261,13 +261,13 @@ export default function HomeView({ products, settings }: HomeViewProps) {
                 width={1335}
                 height={1178}
                 priority
-                sizes="(max-width: 1024px) 92vw, 560px"
+                sizes="(max-width: 1024px) 70vw, 420px"
                 className="h-auto w-full drop-shadow-[0_26px_32px_rgba(43,23,14,0.22)]"
               />
             </div>
 
             {/* Rotating seal */}
-            <div className="shadow-glow absolute -top-3 -right-2 z-20 h-[68px] w-[68px] rounded-full border border-gold/35 bg-ivory sm:h-[82px] sm:w-[82px]">
+            <div className="shadow-glow absolute -top-2 -right-1 z-20 h-[56px] w-[56px] rounded-full border border-gold/35 bg-ivory sm:h-[68px] sm:w-[68px]">
               <motion.div
                 className="absolute inset-0"
                 animate={reduce ? undefined : { rotate: 360 }}
