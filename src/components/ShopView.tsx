@@ -11,9 +11,10 @@ type SortKey = "featured" | "price-asc" | "price-desc" | "name";
 type ShopViewProps = {
   products: Product[];
   initialCategory?: string;
+  initialSearch?: string;
 };
 
-export default function ShopView({ products, initialCategory }: ShopViewProps) {
+export default function ShopView({ products, initialCategory, initialSearch }: ShopViewProps) {
   const categories = useMemo(() => {
     const seen: string[] = [];
     for (const p of products) if (!seen.includes(p.category)) seen.push(p.category);
@@ -22,7 +23,7 @@ export default function ShopView({ products, initialCategory }: ShopViewProps) {
 
   const startCategory = initialCategory && categories.includes(initialCategory) ? initialCategory : "All";
 
-  const [search, setSearch] = useState("");
+  const [search, setSearch] = useState(initialSearch ?? "");
   const [category, setCategory] = useState(startCategory);
   const [sort, setSort] = useState<SortKey>("featured");
 

@@ -12,9 +12,10 @@ export const metadata = pageMetadata(
 export default async function ShopPage({
   searchParams,
 }: {
-  searchParams: Promise<{ category?: string | string[] }>;
+  searchParams: Promise<{ category?: string | string[]; q?: string | string[] }>;
 }) {
   const [catalog, params] = await Promise.all([getCatalog(), searchParams]);
   const category = typeof params.category === "string" ? params.category : undefined;
-  return <ShopView products={catalog.products} initialCategory={category} />;
+  const query = typeof params.q === "string" ? params.q : undefined;
+  return <ShopView products={catalog.products} initialCategory={category} initialSearch={query} />;
 }
