@@ -154,10 +154,6 @@ export default function HomeView({ products, settings }: HomeViewProps) {
     products.find((p) => p.slug === "pure-pooja-ghee-1l") ?? products.find((p) => p.featured) ?? products[0] ?? null;
   const tilOil = products.find((p) => p.slug === "pooja-til-oil-1l") ?? products[1] ?? null;
   const camphor = products.find((p) => p.slug === "bhimseni-camphor-jar") ?? products[2] ?? null;
-  const storyMain =
-    products.find((p) => p.slug === "bhimseni-camphor-jar") ?? products.find((p) => p.id !== heroProduct?.id) ?? products[0] ?? null;
-  const storySmall =
-    products.find((p) => p.slug === "pooja-til-oil-1l") ?? products.find((p) => p.id !== storyMain?.id) ?? null;
 
   const categories = Array.from(new Map(products.map((p) => [p.category, p])).values());
 
@@ -445,46 +441,6 @@ export default function HomeView({ products, settings }: HomeViewProps) {
       <FavouriteProducts products={products} freeShippingAbove={settings.freeShippingAbove} />
 
       {/* ---------------------------------------------------------------- */}
-      {/* Promo band                                                       */}
-      {/* ---------------------------------------------------------------- */}
-      <section className="relative bg-cream pb-4 md:pb-8">
-        <div className="container-x">
-          <Reveal>
-            <div
-              className="relative flex flex-col items-center gap-6 overflow-hidden rounded-[2rem] px-6 py-9 text-center sm:px-10 md:flex-row md:justify-between md:text-left"
-              style={{
-                backgroundImage:
-                  "radial-gradient(70% 120% at 92% 0%, rgba(240,138,36,0.4), transparent 60%), linear-gradient(120deg, #2b170e 0%, #3d2113 55%, #2b170e 100%)",
-              }}
-            >
-              <div className="pointer-events-none absolute -top-24 -left-16 h-64 w-64 opacity-25">
-                <div className="mandala mandala-soft absolute inset-0" />
-              </div>
-              <div className="relative">
-                <p className="text-[10px] font-bold tracking-[0.24em] text-butter uppercase">Limited-time comfort</p>
-                <h2 className="display-title mt-2 text-[1.5rem] leading-tight text-cream sm:text-[1.9rem] lg:text-[2.1rem]">
-                  Free delivery on orders above{" "}
-                  <em className="text-flame not-italic">{formatINR(settings.freeShippingAbove)}</em>
-                </h2>
-                <p className="mt-2 text-[13px] leading-relaxed text-cream/70">
-                  Pay by Cash on Delivery or UPI. Packed tight and shipped across India.
-                </p>
-              </div>
-              <div className="relative flex flex-wrap justify-center gap-3 md:shrink-0">
-                <Link href="/shop" className="btn btn-primary shine shadow-glow">
-                  Order now
-                  <ArrowRight className="h-4 w-4" aria-hidden />
-                </Link>
-                <a href={`tel:${settings.contactPhone.replace(/\s+/g, "")}`} className="btn border border-cream/30 text-cream hover:bg-cream hover:text-espresso">
-                  Call to order
-                </a>
-              </div>
-            </div>
-          </Reveal>
-        </div>
-      </section>
-
-      {/* ---------------------------------------------------------------- */}
       {/* Daily ritual                                                     */}
       {/* ---------------------------------------------------------------- */}
       <section className="section-pad relative overflow-hidden bg-ivory">
@@ -525,65 +481,52 @@ export default function HomeView({ products, settings }: HomeViewProps) {
       {/* ---------------------------------------------------------------- */}
       <section className="section-pad relative overflow-hidden bg-cream">
         <div className="pointer-events-none absolute -top-24 -left-24 h-80 w-80 rounded-full bg-saffron/8 blur-3xl" />
-        <div className="container-x relative grid items-center gap-12 lg:grid-cols-2 lg:gap-16">
-          <Reveal className="relative mx-auto w-full max-w-[420px]">
-            {storyMain ? (
-              <>
-                <div className="group relative w-[80%] sm:ml-6">
-                  <div className="arch absolute -inset-3 border border-gold/45" aria-hidden />
-                  <div className="arch shine relative aspect-[4/5] overflow-hidden bg-sand shadow-soft">
-                    <Image
-                      src={storyMain.image}
-                      alt={storyMain.name}
-                      fill
-                      sizes="(max-width: 1024px) 70vw, 320px"
-                      className="object-cover transition-transform duration-700 group-hover:scale-105"
-                    />
-                  </div>
-                </div>
-                {storySmall && (
-                  <div className="absolute right-0 bottom-6 aspect-[4/5] w-[40%] max-w-[170px] overflow-hidden rounded-[1.5rem] border-[5px] border-cream bg-sand shadow-card">
-                    <Image
-                      src={storySmall.image}
-                      alt={storySmall.name}
-                      fill
-                      sizes="170px"
-                      className="object-cover"
-                    />
-                  </div>
-                )}
-              </>
-            ) : (
-              <div className="arch flex aspect-[4/5] w-[80%] items-center justify-center bg-sand">
-                <Image src="/images/logo-mark.png" alt="Deepamrit" width={128} height={128} className="h-24 w-24" />
+        <div className="pointer-events-none absolute -right-24 -bottom-24 h-80 w-80 rounded-full bg-gold/10 blur-3xl" />
+        <div className="container-x relative">
+          {/* Banner image on top */}
+          <Reveal className="mx-auto w-full max-w-[980px]">
+            <Link
+              href="/shop"
+              aria-label="Explore the complete Deepamrit pooja collection"
+              className="group relative block overflow-hidden rounded-[1.3rem] border border-gold/30 bg-[#4a1216] shadow-soft transition-transform duration-500 hover:-translate-y-1 sm:rounded-[1.8rem]"
+            >
+              <div className="sheen relative aspect-[16/9] w-full overflow-hidden">
+                <Image
+                  src="/images/pooja-collection-banner.webp"
+                  alt="Deepamrit complete sacred pooja collection — pooja ghee, pooja til oil, Bhimseni camphor, agarbatti, dhoop sticks, dhoop cones and ghee wicks"
+                  fill
+                  sizes="(max-width: 1024px) 100vw, 980px"
+                  className="object-cover transition-transform duration-700 group-hover:scale-[1.03]"
+                />
               </div>
-            )}
-            <div className="shadow-glow absolute top-5 left-0 flex h-[72px] w-[72px] flex-col items-center justify-center rounded-full border border-gold/30 bg-espresso text-cream sm:left-1">
-              <span className="font-display text-[1.15rem] leading-none">100%</span>
-              <span className="mt-1 text-[7.5px] font-semibold tracking-[0.24em] text-gold uppercase">Pure</span>
-            </div>
+              <div className="shadow-glow absolute top-4 left-4 z-10 flex h-[64px] w-[64px] flex-col items-center justify-center rounded-full border border-gold/40 bg-espresso text-cream sm:top-6 sm:left-6 sm:h-[76px] sm:w-[76px]">
+                <span className="font-display text-[1.1rem] leading-none sm:text-[1.25rem]">100%</span>
+                <span className="mt-1 text-[7.5px] font-semibold tracking-[0.24em] text-gold uppercase">Pure</span>
+              </div>
+            </Link>
           </Reveal>
 
-          <div>
+          {/* Text below */}
+          <div className="mx-auto mt-10 max-w-3xl text-center lg:mt-12">
             <Reveal>
-              <p className="eyebrow">Our story</p>
+              <p className="eyebrow eyebrow-center justify-center">Our story</p>
               <h2 className="display-title mt-3 text-[1.65rem] text-espresso sm:text-[2rem] lg:text-[2.3rem]">
                 A small brand with <em className="text-gleam not-italic">one simple standard.</em>
               </h2>
             </Reveal>
             <Reveal delay={0.07}>
-              <p className="mt-5 text-[14px] leading-relaxed text-clay">
+              <p className="mx-auto mt-5 max-w-2xl text-[14px] leading-relaxed text-clay">
                 Deepamrit started with a simple question: if we light a diya every day, why not use ghee and oil that
                 are actually pure? We could not find a brand we fully trusted, so we made our own.
               </p>
-              <p className="mt-3.5 text-[14px] leading-relaxed text-clay">
+              <p className="mx-auto mt-3.5 max-w-2xl text-[14px] leading-relaxed text-clay">
                 So we kept the range small. Just Pooja Ghee, Til Oil, Cow Ghee Wicks, Bhimseni Camphor and premium
                 Agarbatti — the few things a puja at home really needs. No fifty-product catalogue, no big claims. Only
                 products we use ourselves.
               </p>
             </Reveal>
 
-            <div className="mt-7 grid gap-3.5 sm:grid-cols-3">
+            <div className="mt-7 grid gap-3.5 text-left sm:grid-cols-3">
               {PILLARS.map((pillar, index) => (
                 <Reveal key={pillar.title} delay={0.1 + index * 0.06}>
                   <div className="h-full rounded-2xl border border-espresso/8 bg-ivory/80 p-4 transition-all duration-300 hover:-translate-y-0.5 hover:border-gold/40 hover:shadow-card">
