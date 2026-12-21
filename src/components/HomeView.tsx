@@ -9,8 +9,6 @@ import {
   Banknote,
   Check,
   Flame,
-  HeartHandshake,
-  Leaf,
   PackageCheck,
   Plus,
   ShieldCheck,
@@ -38,25 +36,29 @@ const BENEFITS = [
 
 const RITUAL = [
   {
-    icon: Flame,
+    image: "/images/ritual/ritual-1.webp",
+    alt: "Decorative golden diya with a glowing flame",
     step: "01",
     title: "Light the diya",
     text: "Place a Cow Ghee Wick in a clean diya and fill it with a little Pure Pooja Ghee or Pooja Til Oil. A steady flame is all it takes.",
   },
   {
-    icon: Leaf,
+    image: "/images/ritual/ritual-2.webp",
+    alt: "Golden incense holder with lit agarbatti sticks and a dhoop burner",
     step: "02",
     title: "Offer agarbatti",
     text: "Light one premium agarbatti stick — rose, mogra, lavender, sandalwood or loban — and let the soft fragrance settle the room before you sit down to pray.",
   },
   {
-    icon: Sparkles,
+    image: "/images/ritual/ritual-3.webp",
+    alt: "Golden kalash with coconut, mango leaves and flowers",
     step: "03",
     title: "Do the aarti",
     text: "Circle the thali while the camphor glows in the plate. The clean, fresh scent stays gently in the air.",
   },
   {
-    icon: HeartHandshake,
+    image: "/images/ritual/ritual-4.webp",
+    alt: "Radha Krishna in a calm prayer pose",
     step: "04",
     title: "Close with a prayer",
     text: "Fold your hands, take a quiet breath and begin your day — or end it — on a calm note.",
@@ -388,15 +390,22 @@ export default function HomeView({ products, settings }: HomeViewProps) {
           <div className="mt-10 grid gap-4 sm:grid-cols-2 lg:mt-12 lg:grid-cols-4 lg:gap-5">
             {RITUAL.map((item, index) => (
               <Reveal key={item.step} delay={index * 0.07} className="h-full">
-                <div className="group relative flex h-full flex-col rounded-[1.4rem] border border-espresso/8 bg-cream/70 p-5 transition-all duration-500 hover:-translate-y-1 hover:border-gold/40 hover:bg-cream hover:shadow-card">
-                  <div className="flex items-center justify-between">
-                    <span className="flex h-10 w-10 items-center justify-center rounded-full bg-saffron/10 text-saffron transition-colors duration-300 group-hover:bg-saffron group-hover:text-white">
-                      <item.icon className="h-[17px] w-[17px]" aria-hidden />
-                    </span>
-                    <span className="font-display text-lg text-gold/60">{item.step}</span>
+                <div className="group relative flex h-full flex-col overflow-hidden rounded-[1.4rem] border border-espresso/8 bg-cream/70 transition-all duration-500 hover:-translate-y-1 hover:border-gold/40 hover:bg-cream hover:shadow-card">
+                  <div className="relative flex h-[172px] items-center justify-center overflow-hidden bg-[radial-gradient(circle_at_50%_55%,rgba(240,138,36,0.16),rgba(255,250,242,0)_68%)] px-4 pt-5">
+                    <span className="absolute top-4 right-5 font-display text-lg text-gold/60">{item.step}</span>
+                    <Image
+                      src={item.image}
+                      alt={item.alt}
+                      width={736}
+                      height={736}
+                      sizes="(max-width: 640px) 60vw, (max-width: 1024px) 40vw, 280px"
+                      className="h-full w-auto max-w-full object-contain transition-transform duration-500 group-hover:scale-105"
+                    />
                   </div>
-                  <h3 className="mt-4 font-display text-[1.08rem] leading-tight text-espresso">{item.title}</h3>
-                  <p className="mt-2 text-[12.5px] leading-relaxed text-clay">{item.text}</p>
+                  <div className="flex flex-1 flex-col p-5 pt-4">
+                    <h3 className="font-display text-[1.08rem] leading-tight text-espresso">{item.title}</h3>
+                    <p className="mt-2 text-[12.5px] leading-relaxed text-clay">{item.text}</p>
+                  </div>
                 </div>
               </Reveal>
             ))}
