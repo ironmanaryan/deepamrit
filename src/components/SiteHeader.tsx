@@ -4,7 +4,7 @@ import { useState } from "react";
 import Image from "next/image";
 import Link from "next/link";
 import { usePathname, useRouter } from "next/navigation";
-import { BadgeCheck, Mail, Phone, Search, ShieldCheck, ShoppingBag, Truck } from "lucide-react";
+import { BadgeCheck, BookOpen, Mail, Phone, Search, ShieldCheck, ShoppingBag, Truck } from "lucide-react";
 import { useCart } from "./CartProvider";
 import type { Product, Settings } from "@/lib/types";
 
@@ -105,22 +105,36 @@ export default function SiteHeader({ settings }: { settings: Settings; products:
             </div>
           </form>
 
-          <button
-            type="button"
-            onClick={openCart}
-            aria-label={`Open cart${hydrated && count > 0 ? `, ${count} item${count > 1 ? "s" : ""}` : ""}`}
-            className="order-2 ml-auto inline-flex items-center gap-2 rounded-full border border-gold/35 bg-ivory px-4 py-2.5 text-[12.5px] font-semibold text-espresso transition-colors hover:border-maroon hover:bg-maroon hover:text-cream md:order-3"
-          >
-            <span className="relative">
-              <ShoppingBag className="h-[18px] w-[18px]" aria-hidden />
-              {hydrated && count > 0 && (
-                <span className="absolute -top-2 -right-2 flex h-4 min-w-4 items-center justify-center rounded-full bg-saffron px-1 text-[9px] font-bold text-white">
-                  {count > 99 ? "99+" : count}
-                </span>
-              )}
-            </span>
-            Cart
-          </button>
+          <div className="order-2 ml-auto flex items-center gap-2 md:order-3">
+            <Link
+              href="/story"
+              aria-current={pathname.startsWith("/story") ? "page" : undefined}
+              className={`inline-flex items-center gap-1.5 rounded-full border px-3 py-2.5 text-[12.5px] font-semibold transition-colors sm:px-4 ${
+                pathname.startsWith("/story")
+                  ? "border-maroon bg-maroon text-cream"
+                  : "border-gold/35 bg-ivory text-espresso hover:border-maroon hover:bg-maroon hover:text-cream"
+              }`}
+            >
+              <BookOpen className="h-4 w-4" aria-hidden />
+              Our Story
+            </Link>
+            <button
+              type="button"
+              onClick={openCart}
+              aria-label={`Open cart${hydrated && count > 0 ? `, ${count} item${count > 1 ? "s" : ""}` : ""}`}
+              className="inline-flex items-center gap-2 rounded-full border border-gold/35 bg-ivory px-3 py-2.5 text-[12.5px] font-semibold text-espresso transition-colors hover:border-maroon hover:bg-maroon hover:text-cream sm:px-4"
+            >
+              <span className="relative">
+                <ShoppingBag className="h-[18px] w-[18px]" aria-hidden />
+                {hydrated && count > 0 && (
+                  <span className="absolute -top-2 -right-2 flex h-4 min-w-4 items-center justify-center rounded-full bg-saffron px-1 text-[9px] font-bold text-white">
+                    {count > 99 ? "99+" : count}
+                  </span>
+                )}
+              </span>
+              Cart
+            </button>
+          </div>
         </div>
       </div>
 
