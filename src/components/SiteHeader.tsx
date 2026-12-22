@@ -1,11 +1,12 @@
 "use client";
 
-import { useState } from "react";
+import { useDeferredValue, useMemo, useState } from "react";
 import Image from "next/image";
 import Link from "next/link";
 import { usePathname, useRouter } from "next/navigation";
-import { BadgeCheck, BookOpen, Mail, Phone, Search, ShieldCheck, ShoppingBag, Truck } from "lucide-react";
+import { ArrowRight, BadgeCheck, BookOpen, Mail, Phone, Search, ShieldCheck, ShoppingBag, Truck } from "lucide-react";
 import { useCart } from "./CartProvider";
+import { formatINR } from "@/lib/format";
 import type { Product, Settings } from "@/lib/types";
 
 const NAV: { href: string; label: string; match: string }[] = [
@@ -28,18 +29,35 @@ function isActive(pathname: string, href: string) {
   return pathname.startsWith(href);
 }
 
-export default function SiteHeader({ settings }: { settings: Settings; products: Product[] }) {
+export default function SiteHeader({ settings, products }: { settings: Settings; products: Product[] }) {
   const pathname = usePathname();
   const router = useRouter();
   const { count, hydrated, openCart } = useCart();
   const [query, setQuery] = useState("");
+  const [searchOpen, setSearchOpen] = useState(false);
+  const deferredQuery = useDeferredValue(query);
 
   const phone = settings.contactPhone || "+91 81695 14286";
   const email = settings.contactEmail || "info@deepamrit.com";
 
+  const matches = useMemo(() => {
+    const q = deferredQuery.trim().toLowerCase();
+    if (!q) return [];
+    const terms = q.split(/\s+/);
+    return products
+      .filter((p) => {
+        const haystack = `${p.name} ${p.category} ${p.tagline} ${p.slug}`.toLowerCase();
+        return terms.every((term) => haystack.includes(term));
+      })
+      .slice(0, 6);
+  }, [products, deferredQuery]);
+
+  const showSuggestions = searchOpen && query.trim().length > 0;
+
   const submitSearch = (event: React.FormEvent) => {
     event.preventDefault();
     const q = query.trim();
+    setSearchOpen(false);
     router.push(q ? `/shop?q=${encodeURIComponent(q)}` : "/shop");
   };
 
@@ -85,15 +103,26 @@ export default function SiteHeader({ settings }: { settings: Settings; products:
             />
           </Link>
 
-          <form onSubmit={submitSearch} role="search" className="order-3 w-full md:order-2 md:flex-1">
+          <form onSubmit={submitSearch} role="search" className="relative order-3 w-full md:order-2 md:flex-1">
             <div className="flex items-center gap-1 rounded-full border border-gold/35 bg-ivory p-1 pl-4 shadow-[0_8px_22px_-18px_rgba(43,23,14,0.5)] transition-colors focus-within:border-maroon/60">
               <input
                 type="search"
                 value={query}
-                onChange={(event) => setQuery(event.target.value)}
+                onChange={(event) => {
+                  setQuery(event.target.value);
+                  setSearchOpen(true);
+                }}
+                onFocus={() => setSearchOpen(true)}
+                onBlur={() => setSearchOpen(false)}
                 placeholder="Search for Camphor, Agarbatti, Dhoop Sticks, Pooja Ghee..."
                 aria-label="Search products"
-                className="min-w-0 flex-1 bg-transparent py-2 text-[13px] text-espresso outline-none placeholder:text-clay/70"
+                autoComplete="off"
+                autoCorrect="off"
+                spellCheck={false}
+                enterKeyHint="search"
+                aria-expanded={showSuggestions}
+                aria-controls="header-search-results"
+                className="min-w-0 flex-1 bg-transparent py-2 text-[16px] text-espresso outline-none placeholder:text-clay/70 sm:text-[13px]"
               />
               <button
                 type="submit"
@@ -103,6 +132,60 @@ export default function SiteHeader({ settings }: { settings: Settings; products:
                 <Search className="h-4 w-4" aria-hidden />
               </button>
             </div>
+
+            {showSuggestions && (
+              <div
+                id="header-search-results"
+                className="absolute inset-x-0 top-[calc(100%+0.4rem)] z-[80] overflow-hidden rounded-2xl border border-gold/35 bg-ivory shadow-soft"
+              >
+                {matches.length > 0 ? (
+                  <>
+                    <ul className="max-h-[60vh] divide-y divide-espresso/8 overflow-y-auto">
+                      {matches.map((product) => (
+                        <li key={product.id}>
+                          <Link
+                            href={`/product/${product.slug}`}
+                            onMouseDown={(event) => event.preventDefault()}
+                            onClick={() => {
+                              setQuery("");
+                              setSearchOpen(false);
+                            }}
+                            className="flex items-center gap-3 px-3 py-2.5 transition-colors hover:bg-cream"
+                          >
+                            <span className="relative h-12 w-10 shrink-0 overflow-hidden rounded-lg bg-sand">
+                              <Image src={product.image} alt="" fill sizes="40px" className="object-cover" />
+                            </span>
+                            <span className="min-w-0 flex-1">
+                              <span className="block truncate font-display text-[13px] font-semibold text-espresso">
+                                {product.name}
+                              </span>
+                              <span className="block truncate text-[10.5px] text-clay">
+                                {product.category} · {product.weight}
+                              </span>
+                            </span>
+                            <span className="shrink-0 text-[12.5px] font-bold text-espresso tabular-nums">
+                              {formatINR(product.price)}
+                            </span>
+                          </Link>
+                        </li>
+                      ))}
+                    </ul>
+                    <button
+                      type="submit"
+                      onMouseDown={(event) => event.preventDefault()}
+                      className="flex w-full items-center justify-between border-t border-espresso/8 bg-cream/70 px-4 py-2.5 text-[10.5px] font-bold tracking-[0.1em] text-maroon uppercase transition-colors hover:bg-cream"
+                    >
+                      See all results
+                      <ArrowRight className="h-3.5 w-3.5" aria-hidden />
+                    </button>
+                  </>
+                ) : (
+                  <p className="px-4 py-3 text-[12.5px] text-clay">
+                    No products found for “{query.trim()}”.
+                  </p>
+                )}
+              </div>
+            )}
           </form>
 
           <div className="order-2 ml-auto flex items-center gap-2 md:order-3">

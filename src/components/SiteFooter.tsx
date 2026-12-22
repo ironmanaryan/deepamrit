@@ -156,28 +156,15 @@ export default function SiteFooter({ settings }: { settings: Settings }) {
           </span>
         </div>
 
-        <div className="mt-6 text-center">
-          <p className="font-display text-[1.05rem] leading-snug text-gold/90 sm:text-[1.2rem]">
-            Pure puja essentials, delivered with care.
-          </p>
-          <p className="mt-1.5 text-[11px] tracking-[0.06em] text-cream/45 uppercase">
-            Cash on Delivery • UPI available across India
-          </p>
-        </div>
-
-        <div className="mt-6 flex flex-col gap-3 border-t border-cream/10 pt-5 text-xs text-cream/50 md:flex-row md:items-center md:justify-between">
+        <div className="mt-5 flex flex-col items-center gap-1.5 border-t border-cream/10 pt-5 text-center text-xs text-cream/60">
           <p>© {year} Deepamrit Products Private Limited. All Rights Reserved.</p>
-          <div className="flex flex-wrap items-center gap-x-5 gap-y-2">
-            <span>Made with devotion in India</span>
-            <Link href="/admin" className="text-cream/45 transition-colors hover:text-gold">
-              Admin Studio
-            </Link>
-          </div>
         </div>
-        <p className="mt-4 text-center text-[10.5px] leading-relaxed text-cream/35">
-          CIN: U10500MH2026PTC474063 · GSTIN: 27AAMCD9370P1ZP · DPIIT Recognised Startup · MSME Registered · GST
-          Registered Business · Registered Office: R C Barrack No. 37/434, Chembur Colony, Mumbai, Maharashtra –
-          400074
+        <p className="mt-3 text-center text-[10.5px] leading-relaxed text-cream/35">
+          CIN: U10500MH2026PTC474063 · GSTIN: 27AAMCD9370P1ZP · Registered Office: R C Barrack No. 37/434, Chembur
+          Colony, Mumbai, Maharashtra – 400074 ·{" "}
+          <Link href="/admin" className="text-cream/45 transition-colors hover:text-gold">
+            Admin Studio
+          </Link>
         </p>
       </div>
     </footer>

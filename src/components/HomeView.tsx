@@ -267,22 +267,6 @@ export default function HomeView({ products, settings }: HomeViewProps) {
               ))}
             </div>
 
-            <Reveal className="mt-6">
-              <Link
-                href="/shop"
-                aria-label="Shop the Deepamrit Diwali Essentials Collection"
-                className="group relative block overflow-hidden rounded-2xl border border-gold/30 shadow-soft"
-              >
-                <Image
-                  src="/images/banners/diwali-collection.webp"
-                  alt="Deepamrit Diwali Essentials Collection — pooja ghee, til oil, loban agarbatti, chandan dhoop stick, loban dhoop cones, Bhimseni camphor and ghee wicks"
-                  width={1600}
-                  height={633}
-                  sizes="(max-width: 1280px) 100vw, 1240px"
-                  className="h-auto w-full transition-transform duration-700 group-hover:scale-[1.02]"
-                />
-              </Link>
-            </Reveal>
           </div>
         </section>
       )}
@@ -490,38 +474,49 @@ export default function HomeView({ products, settings }: HomeViewProps) {
       <section className="bg-cream pb-10 md:pb-12">
         <div className="container-x">
           <Reveal>
-            <div className="relative overflow-hidden rounded-[1.6rem] bg-maroon px-6 py-7 shadow-soft sm:px-9">
+            <div className="relative overflow-hidden rounded-[1.4rem] bg-maroon px-5 py-7 shadow-soft sm:px-9">
               <div
                 className="pointer-events-none absolute inset-0"
                 style={{
                   backgroundImage:
-                    "radial-gradient(60% 100% at 12% 50%, rgba(240,138,36,0.35), transparent 62%), linear-gradient(120deg, #4a1216 0%, #6a1c1e 60%, #8a3020 100%)",
+                    "radial-gradient(60% 100% at 12% 50%, rgba(240,138,36,0.32), transparent 62%), linear-gradient(120deg, #4a1216 0%, #641a1d 58%, #852d20 100%)",
                 }}
               />
-              <div className="pointer-events-none absolute inset-y-0 left-0 hidden w-40 opacity-30 sm:block">
-                <div className="mandala absolute inset-0" />
+              <div className="pointer-events-none absolute -bottom-5 -left-5 h-24 w-24 opacity-90 sm:-left-2 sm:h-36 sm:w-36">
+                <Image
+                  src="/images/ritual/ritual-1.webp"
+                  alt=""
+                  aria-hidden
+                  width={736}
+                  height={736}
+                  sizes="(max-width: 640px) 96px, 144px"
+                  className="h-full w-full object-contain drop-shadow-[0_10px_18px_rgba(0,0,0,0.45)]"
+                />
               </div>
-              <div className="pointer-events-none absolute inset-y-0 right-0 hidden w-40 opacity-30 sm:block">
-                <div className="mandala absolute inset-0" />
+              <div className="pointer-events-none absolute -right-4 -bottom-6 h-24 w-24 opacity-90 sm:-right-2 sm:h-36 sm:w-36">
+                <Image
+                  src="/images/ritual/ritual-2.webp"
+                  alt=""
+                  aria-hidden
+                  width={736}
+                  height={736}
+                  sizes="(max-width: 640px) 96px, 144px"
+                  className="h-full w-full object-contain drop-shadow-[0_10px_18px_rgba(0,0,0,0.45)]"
+                />
               </div>
 
-              <div className="relative grid items-center gap-5 lg:grid-cols-[1fr_auto] lg:gap-10">
-                <div className="flex items-center gap-4">
-                  <span className="hidden h-12 w-12 shrink-0 items-center justify-center rounded-xl bg-cream text-maroon sm:flex">
-                    <Sparkles className="h-5 w-5" aria-hidden />
-                  </span>
-                  <div className="text-center sm:text-left">
-                    <h2 className="display-title text-[1.35rem] leading-tight text-cream sm:text-[1.55rem]">
-                      Subscribe to Our Newsletter
-                    </h2>
-                    <p className="mt-1 text-[12px] leading-relaxed text-cream/80 sm:text-[12.5px]">
-                      Get latest offers, new product launches &amp; pooja tips.
-                    </p>
-                  </div>
-                </div>
+              <div className="relative flex flex-col items-center text-center">
+                <h2 className="display-title flex flex-wrap items-center justify-center gap-2 text-[1.35rem] leading-tight text-cream sm:text-[1.6rem]">
+                  <Mail className="h-5 w-5 shrink-0 text-gold" aria-hidden />
+                  Join the Deepamrit Family
+                </h2>
+                <p className="mt-1.5 max-w-md text-[12px] leading-relaxed text-cream/80 sm:text-[12.5px]">
+                  Get product updates, special offers and festival deals in your inbox.
+                </p>
 
-                <form onSubmit={submitNewsletter} className="w-full lg:w-auto">
-                  <div className="flex w-full flex-col gap-2 sm:flex-row sm:items-center sm:rounded-full sm:bg-cream sm:p-1.5 lg:w-[430px]">
+                <form onSubmit={submitNewsletter} className="relative z-10 mt-4 w-full max-w-md">
+                  <div className="flex w-full items-center gap-1 rounded-full bg-cream p-1 pl-3 shadow-[0_10px_24px_-18px_rgba(0,0,0,0.6)]">
+                    <Mail className="h-4 w-4 shrink-0 text-clay" aria-hidden />
                     <label htmlFor="newsletter-email" className="sr-only">
                       Email address
                     </label>
@@ -532,24 +527,24 @@ export default function HomeView({ products, settings }: HomeViewProps) {
                       value={email}
                       onChange={(event) => setEmail(event.target.value)}
                       placeholder="Enter your email address"
-                      className="min-w-0 flex-1 rounded-full border border-cream/30 bg-cream px-4 py-2.5 text-[13px] text-espresso outline-none placeholder:text-clay/70 sm:border-0 sm:bg-transparent"
+                      className="min-w-0 flex-1 bg-transparent px-2 py-2 text-[16px] text-espresso outline-none placeholder:text-clay/70 sm:text-[13px]"
                     />
                     <button
                       type="submit"
                       disabled={status === "loading"}
-                      className="inline-flex shrink-0 items-center justify-center gap-1.5 rounded-full bg-butter px-5 py-2.5 text-[11.5px] font-bold tracking-[0.08em] text-maroon uppercase transition-colors hover:bg-gold hover:text-espresso disabled:opacity-60"
+                      className="inline-flex shrink-0 items-center justify-center gap-1.5 rounded-full bg-gradient-to-r from-butter to-gold px-4 py-2.5 text-[11.5px] font-bold tracking-[0.08em] text-maroon uppercase transition-opacity hover:opacity-90 disabled:opacity-60 sm:px-5"
                     >
                       {status === "loading" ? "Sending..." : "Subscribe"}
                       <ArrowRight className="h-3.5 w-3.5" aria-hidden />
                     </button>
                   </div>
                   {status === "done" && (
-                    <p className="mt-2 text-center text-[11.5px] font-semibold text-butter sm:text-left">
+                    <p className="mt-2 text-center text-[11.5px] font-semibold text-butter">
                       Thank you! You are on the list.
                     </p>
                   )}
                   {status === "error" && (
-                    <p className="mt-2 text-center text-[11.5px] font-semibold text-butter sm:text-left">
+                    <p className="mt-2 text-center text-[11.5px] font-semibold text-butter">
                       Something went wrong. Please try again.
                     </p>
                   )}
