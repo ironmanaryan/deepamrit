@@ -367,52 +367,6 @@ export default function OverviewPanel({ data, newOrders, unreadMessages, onNavig
               </ul>
             )}
           </Card>
-          {/* Activity */}
-          <Card className="p-5 sm:p-6">
-            <div className="flex items-center justify-between gap-3">
-              <div>
-                <h3 className="font-display text-[1.5rem] leading-none font-semibold text-espresso">Recent activity</h3>
-                <p className="mt-1.5 text-[12px] text-clay">All orders and messages in one feed.</p>
-              </div>
-              <button
-                type="button"
-                onClick={() => onNavigate("messages")}
-                className="inline-flex shrink-0 items-center gap-1 text-[11px] font-bold tracking-[0.1em] text-saffron uppercase transition-colors hover:text-espresso"
-              >
-                Inbox
-                <ArrowRight className="h-3.5 w-3.5" aria-hidden />
-              </button>
-            </div>
-
-            {activity.length === 0 ? (
-              <p className="mt-4 rounded-xl bg-cream/70 px-3.5 py-3 text-[12.5px] text-clay">
-                No activity yet. New orders and messages will appear here.
-              </p>
-            ) : (
-              <ul className="mt-4 divide-y divide-espresso/8">
-                {activity.map((item) => (
-                  <li key={item.id} className="flex items-start gap-3 py-3 first:pt-0 last:pb-0">
-                    <span
-                      className={`mt-0.5 flex h-8 w-8 shrink-0 items-center justify-center rounded-full ${
-                        item.kind === "order" ? "bg-saffron/12 text-saffron" : "bg-leaf/10 text-leaf"
-                      }`}
-                    >
-                      {item.kind === "order" ? (
-                        <ShoppingBag className="h-4 w-4" aria-hidden />
-                      ) : (
-                        <MessageSquare className="h-4 w-4" aria-hidden />
-                      )}
-                    </span>
-                    <span className="min-w-0 flex-1">
-                      <span className="block truncate text-[13px] font-semibold text-espresso">{item.title}</span>
-                      <span className="mt-0.5 block truncate text-[11.5px] text-clay">{item.detail}</span>
-                    </span>
-                    <span className="shrink-0 text-[10.5px] text-clay/80">{formatDate(item.at)}</span>
-                  </li>
-                ))}
-              </ul>
-            )}
-          </Card>
         </div>
       </div>
     </div>

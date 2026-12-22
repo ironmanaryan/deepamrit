@@ -465,7 +465,7 @@ export default function SettingsPanel({ settings, onRefresh, toast }: SettingsPa
             </button>
             <p className="mt-4 border-t border-espresso/8 pt-4 text-[11px] leading-relaxed text-clay/80">
               To change the admin password, update the <code className="rounded bg-sand px-1 py-0.5 text-[10px]">ADMIN_PASSWORD</code>{" "}
-              environment variable in your Vercel project and redeploy.
+              secret in Cloudflare and redeploy.
             </p>
           </Card>
         </div>

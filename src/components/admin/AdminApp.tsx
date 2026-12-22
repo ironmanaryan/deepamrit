@@ -26,6 +26,7 @@ import MessagesPanel from "./MessagesPanel";
 import SettingsPanel from "./SettingsPanel";
 import { Spinner } from "./ui";
 import type { AdminData } from "@/lib/types";
+import { formatINR } from "@/lib/format";
 
 type Tab = "overview" | "products" | "orders" | "messages" | "settings";
 type AuthState = "loading" | "guest" | "authed";
@@ -55,6 +56,8 @@ export default function AdminApp() {
   const [dataError, setDataError] = useState("");
   const [toast, setToast] = useState<ToastState | null>(null);
   const toastTimer = useRef<ReturnType<typeof setTimeout> | null>(null);
+  const seenOrdersRef = useRef<Set<string> | null>(null);
+  const baseTitleRef = useRef<string>("");
 
   const showToast = useCallback((message: string, kind: "success" | "error" = "success") => {
     if (toastTimer.current) clearTimeout(toastTimer.current);
@@ -68,8 +71,8 @@ export default function AdminApp() {
     };
   }, []);
 
-  const loadData = useCallback(async (): Promise<boolean> => {
-    setDataError("");
+  const loadData = useCallback(async (opts?: { silent?: boolean }): Promise<boolean> => {
+    if (!opts?.silent) setDataError("");
     try {
       const response = await fetch("/api/admin/data", { cache: "no-store" });
       if (response.status === 401) {
@@ -81,19 +84,66 @@ export default function AdminApp() {
       if (!response.ok || !json.catalog || !json.orders || !json.messages) {
         throw new Error(json.error || "Could not load your store data.");
       }
+      const seen = seenOrdersRef.current;
+      if (seen) {
+        const fresh = json.orders.filter((order) => !seen.has(order.id));
+        if (fresh.length > 0) {
+          const first = fresh[0];
+          showToast(
+            fresh.length === 1
+              ? `New order ${first.id} from ${first.customer.name} • ${formatINR(first.total)}`
+              : `${fresh.length} new orders received. Latest: ${first.id} • ${formatINR(first.total)}`,
+          );
+        }
+      }
+      seenOrdersRef.current = new Set(json.orders.map((order) => order.id));
       setData({ catalog: json.catalog, orders: json.orders, messages: json.messages });
       setAuth("authed");
       return true;
     } catch (error) {
-      setDataError(error instanceof Error ? error.message : "Could not load your store data.");
-      setAuth((prev) => (prev === "loading" ? "guest" : prev));
+      if (!opts?.silent) {
+        setDataError(error instanceof Error ? error.message : "Could not load your store data.");
+        setAuth((prev) => (prev === "loading" ? "guest" : prev));
+      }
       return false;
     }
-  }, []);
+  }, [showToast]);
 
   useEffect(() => {
     void loadData();
   }, [loadData]);
+
+  useEffect(() => {
+    baseTitleRef.current = document.title;
+  }, []);
+
+  useEffect(() => {
+    if (auth !== "authed") return;
+    const count = data?.orders.filter((order) => order.status === "new").length ?? 0;
+    document.title =
+      count > 0 ? `(${count}) New order${count === 1 ? "" : "s"} • Deepamrit Admin` : baseTitleRef.current;
+    return () => {
+      document.title = baseTitleRef.current;
+    };
+  }, [auth, data]);
+
+  // Keep the studio fresh: new orders and messages show up without a manual refresh.
+  useEffect(() => {
+    if (auth !== "authed") return;
+    const tick = () => {
+      if (document.visibilityState !== "visible") return;
+      if (tab === "settings") return;
+      void loadData({ silent: true });
+    };
+    const id = window.setInterval(tick, 15000);
+    window.addEventListener("focus", tick);
+    document.addEventListener("visibilitychange", tick);
+    return () => {
+      window.clearInterval(id);
+      window.removeEventListener("focus", tick);
+      document.removeEventListener("visibilitychange", tick);
+    };
+  }, [auth, tab, loadData]);
 
   useEffect(() => {
     setSidebarOpen(false);
@@ -120,6 +170,7 @@ export default function AdminApp() {
     setAuth("guest");
     setTab("overview");
     setToast(null);
+    seenOrdersRef.current = null;
   };
 
   if (auth === "loading" && !data) {
@@ -210,7 +261,10 @@ export default function AdminApp() {
                 <li key={item.id}>
                   <button
                     type="button"
-                    onClick={() => setTab(item.id)}
+                    onClick={() => {
+                      setTab(item.id);
+                      if (item.id !== "settings") void loadData({ silent: true });
+                    }}
                     aria-current={active ? "page" : undefined}
                     className={`group flex w-full items-center gap-3 rounded-xl px-3 py-2.5 text-left text-[13.5px] font-medium transition-all duration-200 ${
                       active
@@ -355,7 +409,15 @@ export default function AdminApp() {
               transition={{ duration: 0.3, ease: "easeOut" }}
             >
               {tab === "overview" && (
-                <OverviewPanel data={data} newOrders={newOrders} unreadMessages={unreadMessages} onNavigate={setTab} />
+                <OverviewPanel
+                  data={data}
+                  newOrders={newOrders}
+                  unreadMessages={unreadMessages}
+                  onNavigate={(next) => {
+                    setTab(next);
+                    if (next !== "settings") void loadData({ silent: true });
+                  }}
+                />
               )}
               {tab === "products" && (
                 <ProductsPanel products={data.catalog.products} onRefresh={refresh} toast={showToast} />

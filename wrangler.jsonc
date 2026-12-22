@@ -21,6 +21,13 @@
       "id": "695dfbb41820466095472298b8e9e69a"
     }
   ],
+  "d1_databases": [
+    {
+      "binding": "DEEPAMRIT_DB",
+      "database_name": "deepamrit-db",
+      "database_id": "1218ab23-48e7-46e9-a6bd-ab98863b5bdc"
+    }
+  ],
   "routes": [
     { "pattern": "deepamrit.com", "custom_domain": true },
     { "pattern": "www.deepamrit.com", "custom_domain": true }

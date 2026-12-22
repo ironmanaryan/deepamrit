@@ -3,6 +3,7 @@ import { mkdir, readFile, writeFile } from "node:fs/promises";
 import path from "node:path";
 import { get, put } from "@vercel/blob";
 import { getDataKv } from "./kv";
+import { getDb } from "./d1";
 import { defaultCatalog, DEFAULT_SETTINGS } from "./defaults";
 import {
   parseProductInput,
@@ -226,7 +227,27 @@ export async function updateSettings(next: Settings): Promise<Settings> {
 /* Orders                                                              */
 /* ------------------------------------------------------------------ */
 
+const ORDER_COLUMNS =
+  "id, created_at, updated_at, status, payment, customer_name, customer_phone, total, data";
+
+async function readOrdersFromDb(): Promise<Order[]> {
+  const db = await getDb();
+  if (!db) return [];
+  const { results } = await db
+    .prepare("SELECT data FROM orders ORDER BY created_at DESC")
+    .all<{ data: string }>();
+  return (results ?? []).map((row) => JSON.parse(row.data) as Order);
+}
+
 export async function getOrders(): Promise<Order[]> {
+  const db = await getDb();
+  if (db) {
+    try {
+      return await readOrdersFromDb();
+    } catch (error) {
+      console.error("[store] D1 orders read failed, falling back to KV:", error);
+    }
+  }
   const raw = await readJson<Order[]>(ORDERS_PATH);
   return Array.isArray(raw) ? raw : [];
 }
@@ -284,8 +305,6 @@ export async function createOrder(input: OrderInput): Promise<Order> {
       status: "new",
     };
 
-    orders.unshift(order);
-
     // Reserve stock for the new order.
     for (const line of input.items) {
       const product = catalog.products.find((p) => p.id === line.id);
@@ -294,6 +313,32 @@ export async function createOrder(input: OrderInput): Promise<Order> {
       }
     }
 
+    const db = await getDb();
+    if (db) {
+      try {
+        await db
+          .prepare(`INSERT INTO orders (${ORDER_COLUMNS}) VALUES (?, ?, ?, ?, ?, ?, ?, ?, ?)`)
+          .bind(
+            order.id,
+            order.createdAt,
+            order.updatedAt,
+            order.status,
+            order.payment,
+            order.customer.name,
+            order.customer.phone,
+            order.total,
+            JSON.stringify(order),
+          )
+          .run();
+        await writeJson(CATALOG_PATH, catalog);
+        return order;
+      } catch (error) {
+        console.error("[store] D1 order insert failed, falling back to KV:", error);
+        await writeJson(CATALOG_PATH, catalog);
+      }
+    }
+
+    orders.unshift(order);
     await writeJson(ORDERS_PATH, orders);
     await writeJson(CATALOG_PATH, catalog);
     return order;
@@ -302,6 +347,28 @@ export async function createOrder(input: OrderInput): Promise<Order> {
 
 export async function updateOrderStatus(id: string, status: OrderStatus): Promise<Order> {
   return withLock(async () => {
+    const db = await getDb();
+    if (db) {
+      try {
+        const row = await db
+          .prepare("SELECT data FROM orders WHERE id = ?")
+          .bind(id)
+          .first<{ data: string }>();
+        if (row) {
+          const order = JSON.parse(row.data) as Order;
+          order.status = status;
+          order.updatedAt = new Date().toISOString();
+          await db
+            .prepare("UPDATE orders SET status = ?, updated_at = ?, data = ? WHERE id = ?")
+            .bind(order.status, order.updatedAt, JSON.stringify(order), id)
+            .run();
+          return order;
+        }
+        // Not in D1: fall through to KV so older orders can still be updated.
+      } catch (error) {
+        console.error("[store] D1 order update failed, falling back to KV:", error);
+      }
+    }
     const orders = await getOrders();
     const order = orders.find((o) => o.id === id);
     if (!order) throw new ValidationError("Order not found.");
@@ -317,6 +384,17 @@ export async function updateOrderStatus(id: string, status: OrderStatus): Promis
 /* ------------------------------------------------------------------ */
 
 export async function getMessages(): Promise<Message[]> {
+  const db = await getDb();
+  if (db) {
+    try {
+      const { results } = await db
+        .prepare("SELECT data FROM messages ORDER BY created_at DESC")
+        .all<{ data: string }>();
+      return (results ?? []).map((row) => JSON.parse(row.data) as Message);
+    } catch (error) {
+      console.error("[store] D1 messages read failed, falling back to KV:", error);
+    }
+  }
   const raw = await readJson<Message[]>(MESSAGES_PATH);
   return Array.isArray(raw) ? raw : [];
 }
@@ -336,6 +414,18 @@ export async function createMessage(input: {
       read: false,
       ...input,
     };
+    const db = await getDb();
+    if (db) {
+      try {
+        await db
+          .prepare("INSERT INTO messages (id, created_at, read, data) VALUES (?, ?, ?, ?)")
+          .bind(entry.id, entry.createdAt, entry.read ? 1 : 0, JSON.stringify(entry))
+          .run();
+        return entry;
+      } catch (error) {
+        console.error("[store] D1 message insert failed, falling back to KV:", error);
+      }
+    }
     messages.unshift(entry);
     await writeJson(MESSAGES_PATH, messages);
     return entry;
@@ -344,6 +434,26 @@ export async function createMessage(input: {
 
 export async function updateMessage(id: string, patch: { read?: boolean }): Promise<Message> {
   return withLock(async () => {
+    const db = await getDb();
+    if (db) {
+      try {
+        const row = await db
+          .prepare("SELECT data FROM messages WHERE id = ?")
+          .bind(id)
+          .first<{ data: string }>();
+        if (row) {
+          const message = JSON.parse(row.data) as Message;
+          if (typeof patch.read === "boolean") message.read = patch.read;
+          await db
+            .prepare("UPDATE messages SET read = ?, data = ? WHERE id = ?")
+            .bind(message.read ? 1 : 0, JSON.stringify(message), id)
+            .run();
+          return message;
+        }
+      } catch (error) {
+        console.error("[store] D1 message update failed, falling back to KV:", error);
+      }
+    }
     const messages = await getMessages();
     const message = messages.find((m) => m.id === id);
     if (!message) throw new ValidationError("Message not found.");
@@ -355,6 +465,15 @@ export async function updateMessage(id: string, patch: { read?: boolean }): Prom
 
 export async function deleteMessage(id: string): Promise<void> {
   await withLock(async () => {
+    const db = await getDb();
+    if (db) {
+      try {
+        const result = await db.prepare("DELETE FROM messages WHERE id = ?").bind(id).run();
+        if (result.success !== false) return;
+      } catch (error) {
+        console.error("[store] D1 message delete failed, falling back to KV:", error);
+      }
+    }
     const messages = await getMessages();
     const next = messages.filter((m) => m.id !== id);
     if (next.length === messages.length) throw new ValidationError("Message not found.");
