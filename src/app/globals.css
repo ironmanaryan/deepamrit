@@ -550,6 +550,20 @@
   color: var(--color-cream);
   border-color: var(--color-espresso);
 }
+.faq-item[open] .faq-chevron {
+  transform: rotate(180deg);
+}
+
+/* mobile search inputs: stop browser zoom and native decorations */
+input[type="search"] {
+  -webkit-appearance: none;
+  appearance: none;
+}
+input[type="search"]::-webkit-search-cancel-button,
+input[type="search"]::-webkit-search-decoration {
+  -webkit-appearance: none;
+  appearance: none;
+}
 
 /* form controls */
 .field {

@@ -1,6 +1,6 @@
 import Image from "next/image";
 import Link from "next/link";
-import { ArrowUpRight, Camera, Mail, MapPin, Phone, MessageCircle } from "lucide-react";
+import { Camera, Mail, MapPin, MessageCircle, Phone, ShieldCheck, Truck } from "lucide-react";
 import type { Settings } from "@/lib/types";
 import { whatsappLink } from "@/lib/format";
 
@@ -16,18 +16,21 @@ export default function SiteFooter({ settings }: { settings: Settings }) {
 
   return (
     <footer
-      className="relative overflow-hidden bg-espresso text-cream/75"
+      className="relative overflow-hidden text-cream/75"
       style={{
         backgroundImage:
-          "radial-gradient(60% 90% at 88% 0%, rgba(217,106,31,0.26), transparent 60%), radial-gradient(45% 70% at 0% 100%, rgba(196,154,82,0.14), transparent 65%)",
+          "radial-gradient(70% 90% at 12% 0%, rgba(217,106,31,0.2), transparent 58%), radial-gradient(55% 80% at 92% 100%, rgba(196,154,82,0.16), transparent 62%), linear-gradient(160deg, #4a1116 0%, #57151b 48%, #3d0d12 100%)",
       }}
     >
-      <div className="pointer-events-none absolute -top-32 right-[-6rem] h-[26rem] w-[26rem] rounded-full opacity-40">
+      <div className="pointer-events-none absolute -top-24 -left-20 h-[22rem] w-[22rem] opacity-25">
+        <div className="mandala mandala-soft absolute inset-0" />
+      </div>
+      <div className="pointer-events-none absolute -right-24 -bottom-28 h-[24rem] w-[24rem] opacity-25">
         <div className="mandala mandala-soft absolute inset-0" />
       </div>
 
-      <div className="container-x relative pt-16 pb-8 md:pt-20">
-        <div className="grid gap-12 md:grid-cols-2 lg:grid-cols-12 lg:gap-8">
+      <div className="container-x relative pt-12 pb-8 md:pt-16">
+        <div className="grid gap-10 md:grid-cols-2 lg:grid-cols-12 lg:gap-8">
           <div className="lg:col-span-4">
             <Link
               href="/"
@@ -36,24 +39,44 @@ export default function SiteFooter({ settings }: { settings: Settings }) {
             >
               <Image src="/images/logo.png" alt="Deepamrit" width={307} height={132} className="h-9 w-auto sm:h-10" />
             </Link>
-            <p className="mt-5 max-w-sm text-sm leading-relaxed text-cream/65">{settings.footerNote}</p>
-            <div className="mt-6 flex items-center gap-2.5 text-[10.5px] font-semibold tracking-[0.22em] text-gold uppercase">
-              <span>Pure</span>
-              <span className="h-1 w-1 rounded-full bg-gold/70" />
-              <span>Authentic</span>
-              <span className="h-1 w-1 rounded-full bg-gold/70" />
-              <span>Fast delivery</span>
+            <p className="mt-3 font-display text-[1.05rem] tracking-[0.04em] text-cream/85">— Pooja Essentials —</p>
+            <p className="mt-3 max-w-sm text-sm leading-relaxed text-cream/65">{settings.footerNote}</p>
+
+            <div className="mt-5 flex items-center gap-2.5">
+              {settings.whatsapp && (
+                <a
+                  href={whatsappLink(settings.whatsapp, "Namaste Deepamrit! I have a question about your puja products.")}
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  aria-label="Chat on WhatsApp"
+                  className="flex h-9 w-9 items-center justify-center rounded-full border border-gold/40 text-gold transition-colors hover:bg-gold hover:text-espresso"
+                >
+                  <MessageCircle className="h-4 w-4" aria-hidden />
+                </a>
+              )}
+              {settings.instagram && (
+                <a
+                  href={settings.instagram}
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  aria-label="Follow on Instagram"
+                  className="flex h-9 w-9 items-center justify-center rounded-full border border-gold/40 text-gold transition-colors hover:bg-gold hover:text-espresso"
+                >
+                  <Camera className="h-4 w-4" aria-hidden />
+                </a>
+              )}
             </div>
           </div>
 
           <div className="lg:col-span-2">
-            <h3 className="text-[11px] font-semibold tracking-[0.22em] text-gold uppercase">Explore</h3>
-            <ul className="mt-5 space-y-3 text-sm">
+            <h3 className="font-display text-[1.15rem] font-semibold text-cream">Explore</h3>
+            <span className="mt-2 block h-px w-10 bg-gold/60" aria-hidden />
+            <ul className="mt-4 space-y-2.5 text-sm">
               {[
                 { href: "/", label: "Home" },
-                { href: "/shop", label: "Shop all" },
+                { href: "/shop", label: "Shop All" },
                 { href: "/about", label: "Our Story" },
-                { href: "/contact", label: "Contact" },
+                { href: "/contact", label: "Contact Us" },
               ].map((link) => (
                 <li key={link.href}>
                   <Link href={link.href} className="link-underline text-cream/70 transition-colors hover:text-cream">
@@ -65,8 +88,9 @@ export default function SiteFooter({ settings }: { settings: Settings }) {
           </div>
 
           <div className="lg:col-span-3">
-            <h3 className="text-[11px] font-semibold tracking-[0.22em] text-gold uppercase">The Collection</h3>
-            <ul className="mt-5 space-y-3 text-sm">
+            <h3 className="font-display text-[1.15rem] font-semibold text-cream">The Collection</h3>
+            <span className="mt-2 block h-px w-10 bg-gold/60" aria-hidden />
+            <ul className="mt-4 space-y-2.5 text-sm">
               {collections.map((item) => (
                 <li key={item.category}>
                   <Link
@@ -81,17 +105,9 @@ export default function SiteFooter({ settings }: { settings: Settings }) {
           </div>
 
           <div className="lg:col-span-3">
-            <h3 className="text-[11px] font-semibold tracking-[0.22em] text-gold uppercase">Reach Us</h3>
-            <ul className="mt-5 space-y-3.5 text-sm">
-              <li>
-                <a
-                  href={`mailto:${settings.contactEmail}`}
-                  className="flex items-start gap-2.5 text-cream/70 transition-colors hover:text-cream"
-                >
-                  <Mail className="mt-0.5 h-4 w-4 shrink-0 text-gold" aria-hidden />
-                  <span>{settings.contactEmail}</span>
-                </a>
-              </li>
+            <h3 className="font-display text-[1.15rem] font-semibold text-cream">Customer Care</h3>
+            <span className="mt-2 block h-px w-10 bg-gold/60" aria-hidden />
+            <ul className="mt-4 space-y-3 text-sm">
               {settings.contactPhone && (
                 <li>
                   <a
@@ -103,32 +119,15 @@ export default function SiteFooter({ settings }: { settings: Settings }) {
                   </a>
                 </li>
               )}
-              {settings.whatsapp && (
-                <li>
-                  <a
-                    href={whatsappLink(settings.whatsapp, "Namaste Deepamrit! I have a question about your puja products.")}
-                    target="_blank"
-                    rel="noopener noreferrer"
-                    className="flex items-start gap-2.5 text-cream/70 transition-colors hover:text-cream"
-                  >
-                    <MessageCircle className="mt-0.5 h-4 w-4 shrink-0 text-gold" aria-hidden />
-                    <span>Chat on WhatsApp</span>
-                  </a>
-                </li>
-              )}
-              {settings.instagram && (
-                <li>
-                  <a
-                    href={settings.instagram}
-                    target="_blank"
-                    rel="noopener noreferrer"
-                    className="flex items-start gap-2.5 text-cream/70 transition-colors hover:text-cream"
-                  >
-                    <Camera className="mt-0.5 h-4 w-4 shrink-0 text-gold" aria-hidden />
-                    <span>Follow on Instagram</span>
-                  </a>
-                </li>
-              )}
+              <li>
+                <a
+                  href={`mailto:${settings.contactEmail}`}
+                  className="flex items-start gap-2.5 text-cream/70 transition-colors hover:text-cream"
+                >
+                  <Mail className="mt-0.5 h-4 w-4 shrink-0 text-gold" aria-hidden />
+                  <span>{settings.contactEmail}</span>
+                </a>
+              </li>
               <li className="flex items-start gap-2.5 text-cream/65">
                 <MapPin className="mt-0.5 h-4 w-4 shrink-0 text-gold" aria-hidden />
                 <span>{settings.address}</span>
@@ -136,25 +135,38 @@ export default function SiteFooter({ settings }: { settings: Settings }) {
             </ul>
             <Link
               href="/contact"
-              className="mt-6 inline-flex items-center gap-1.5 text-[12px] font-semibold tracking-[0.08em] text-cream uppercase transition-colors hover:text-flame"
+              className="mt-4 inline-flex text-[11.5px] font-semibold tracking-[0.1em] text-gold uppercase transition-colors hover:text-cream"
             >
               Send us a message
-              <ArrowUpRight className="h-3.5 w-3.5" aria-hidden />
             </Link>
           </div>
         </div>
 
-        <div className="mt-14 border-t border-cream/10 pt-8 text-center">
-          <p className="font-display text-[1.1rem] leading-snug text-gold/90 sm:text-[1.25rem]">
+        <div className="mt-10 flex flex-wrap items-center justify-center gap-x-6 gap-y-3 border-y border-cream/10 py-4 text-[11px] font-semibold tracking-[0.1em] text-cream/75 uppercase">
+          <span className="flex items-center gap-2">
+            <ShieldCheck className="h-4 w-4 text-gold" aria-hidden />
+            Secure Payments
+          </span>
+          <span className="hidden h-4 w-px bg-cream/15 sm:block" aria-hidden />
+          <span className="font-display text-[15px] leading-none font-bold tracking-normal text-butter normal-case">UPI</span>
+          <span className="hidden h-4 w-px bg-cream/15 sm:block" aria-hidden />
+          <span className="flex items-center gap-2">
+            <Truck className="h-4 w-4 text-gold" aria-hidden />
+            Cash on Delivery
+          </span>
+        </div>
+
+        <div className="mt-6 text-center">
+          <p className="font-display text-[1.05rem] leading-snug text-gold/90 sm:text-[1.2rem]">
             Pure puja essentials, delivered with care.
           </p>
-          <p className="mt-1 text-[11.5px] tracking-[0.06em] text-cream/45 uppercase">
+          <p className="mt-1.5 text-[11px] tracking-[0.06em] text-cream/45 uppercase">
             Cash on Delivery • UPI available across India
           </p>
         </div>
 
-        <div className="mt-8 flex flex-col gap-4 border-t border-cream/10 pt-6 text-xs text-cream/50 md:flex-row md:items-center md:justify-between">
-          <p>© {year} Deepamrit Products Private Limited. All rights reserved.</p>
+        <div className="mt-6 flex flex-col gap-3 border-t border-cream/10 pt-5 text-xs text-cream/50 md:flex-row md:items-center md:justify-between">
+          <p>© {year} Deepamrit Products Private Limited. All Rights Reserved.</p>
           <div className="flex flex-wrap items-center gap-x-5 gap-y-2">
             <span>Made with devotion in India</span>
             <Link href="/admin" className="text-cream/45 transition-colors hover:text-gold">

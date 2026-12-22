@@ -1,6 +1,6 @@
 "use client";
 
-import { useMemo, useState } from "react";
+import { useDeferredValue, useMemo, useState } from "react";
 import Image from "next/image";
 import {
   Check,
@@ -42,6 +42,7 @@ async function parseError(response: Response): Promise<string> {
 export default function OrdersPanel({ orders, onRefresh, toast }: OrdersPanelProps) {
   const [filter, setFilter] = useState<"all" | OrderStatus>("all");
   const [query, setQuery] = useState("");
+  const deferredQuery = useDeferredValue(query);
   const [selected, setSelected] = useState<Order | null>(null);
   const [nextStatus, setNextStatus] = useState<OrderStatus>("new");
   const [updating, setUpdating] = useState(false);
@@ -54,7 +55,7 @@ export default function OrdersPanel({ orders, onRefresh, toast }: OrdersPanelPro
   }, [orders]);
 
   const filtered = useMemo(() => {
-    const q = query.trim().toLowerCase();
+    const q = deferredQuery.trim().toLowerCase();
     return orders.filter((order) => {
       const matchesStatus = filter === "all" || order.status === filter;
       const matchesQuery =
@@ -66,7 +67,7 @@ export default function OrdersPanel({ orders, onRefresh, toast }: OrdersPanelPro
         order.customer.state.toLowerCase().includes(q);
       return matchesStatus && matchesQuery;
     });
-  }, [orders, filter, query]);
+  }, [orders, filter, deferredQuery]);
 
   const openOrder = (order: Order) => {
     setSelected(order);
@@ -152,8 +153,22 @@ export default function OrdersPanel({ orders, onRefresh, toast }: OrdersPanelPro
             value={query}
             onChange={(event) => setQuery(event.target.value)}
             placeholder="Search ID, name, phone, city…"
-            className="field !rounded-full !bg-ivory !py-2.5 !pr-4 !pl-10 text-[13px]"
+            autoComplete="off"
+            autoCorrect="off"
+            spellCheck={false}
+            enterKeyHint="search"
+            className="field !min-h-[44px] !w-full !rounded-full !bg-ivory !py-2.5 !pr-11 !pl-10 !text-[16px] sm:!text-[13px]"
           />
+          {query && (
+            <button
+              type="button"
+              onClick={() => setQuery("")}
+              aria-label="Clear search"
+              className="absolute top-1/2 right-3 flex h-7 w-7 -translate-y-1/2 items-center justify-center rounded-full bg-sand text-clay transition-colors hover:bg-espresso hover:text-cream"
+            >
+              <X className="h-3.5 w-3.5" aria-hidden />
+            </button>
+          )}
         </div>
       </div>
 

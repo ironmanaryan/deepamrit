@@ -1,8 +1,8 @@
 "use client";
 
-import { useMemo, useRef, useState, type ChangeEvent, type FormEvent } from "react";
+import { useDeferredValue, useMemo, useRef, useState, type ChangeEvent, type FormEvent } from "react";
 import Image from "next/image";
-import { Image as ImageIcon, Package, Pencil, Plus, Search, Trash2, Upload } from "lucide-react";
+import { Image as ImageIcon, Package, Pencil, Plus, Search, Trash2, Upload, X } from "lucide-react";
 import {
   AdminEmpty,
   AdminSwitch,
@@ -95,6 +95,7 @@ async function parseError(response: Response): Promise<string> {
 
 export default function ProductsPanel({ products, onRefresh, toast }: ProductsPanelProps) {
   const [query, setQuery] = useState("");
+  const deferredQuery = useDeferredValue(query);
   const [togglingId, setTogglingId] = useState<string | null>(null);
 
   const [formOpen, setFormOpen] = useState(false);
@@ -116,7 +117,7 @@ export default function ProductsPanel({ products, onRefresh, toast }: ProductsPa
   }, [products]);
 
   const filtered = useMemo(() => {
-    const q = query.trim().toLowerCase();
+    const q = deferredQuery.trim().toLowerCase();
     if (!q) return products;
     return products.filter(
       (p) =>
@@ -125,7 +126,7 @@ export default function ProductsPanel({ products, onRefresh, toast }: ProductsPa
         p.slug.toLowerCase().includes(q) ||
         p.tagline.toLowerCase().includes(q),
     );
-  }, [products, query]);
+  }, [products, deferredQuery]);
 
   /* ---------------- form helpers ---------------- */
 
@@ -322,8 +323,22 @@ export default function ProductsPanel({ products, onRefresh, toast }: ProductsPa
             value={query}
             onChange={(event) => setQuery(event.target.value)}
             placeholder="Search products…"
-            className="field !rounded-full !bg-ivory !py-2.5 !pr-4 !pl-10 text-[13px]"
+            autoComplete="off"
+            autoCorrect="off"
+            spellCheck={false}
+            enterKeyHint="search"
+            className="field !min-h-[44px] !w-full !rounded-full !bg-ivory !py-2.5 !pr-11 !pl-10 !text-[16px] sm:!text-[13px]"
           />
+          {query && (
+            <button
+              type="button"
+              onClick={() => setQuery("")}
+              aria-label="Clear search"
+              className="absolute top-1/2 right-3 flex h-7 w-7 -translate-y-1/2 items-center justify-center rounded-full bg-sand text-clay transition-colors hover:bg-espresso hover:text-cream"
+            >
+              <X className="h-3.5 w-3.5" aria-hidden />
+            </button>
+          )}
         </div>
         <p className="text-[12px] text-clay">
           Showing <span className="font-semibold text-espresso">{filtered.length}</span> of{" "}

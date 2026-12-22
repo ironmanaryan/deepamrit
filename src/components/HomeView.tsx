@@ -5,12 +5,14 @@ import Image from "next/image";
 import Link from "next/link";
 import {
   ArrowRight,
-  ArrowUpRight,
   Award,
   BadgeCheck,
   BookOpen,
+  ChevronDown,
+  Headphones,
+  Mail,
   PackageCheck,
-  Plus,
+  Phone,
   ShieldCheck,
   ShoppingBag,
   Sparkles,
@@ -73,14 +75,6 @@ const FAQS = [
   },
 ];
 
-const BESTSELLER_SLUGS = [
-  "pure-pooja-ghee-1l",
-  "bhimseni-camphor-jar",
-  "mogra-agarbatti-pack-of-2",
-  "pooja-til-oil-1l",
-  "cow-ghee-wicks-100-pieces",
-];
-
 const ARTICLES = [
   { slug: "daily-pooja-essentials-checklist", title: "Daily Pooja Essentials Checklist" },
   { slug: "agarbatti-vs-dhoop-sticks", title: "Agarbatti vs Dhoop Sticks: What to Choose?" },
@@ -115,22 +109,13 @@ function SectionTitle({ children }: { children: React.ReactNode }) {
   );
 }
 
-export default function HomeView({ products }: HomeViewProps) {
+export default function HomeView({ products, settings }: HomeViewProps) {
   const { addItem } = useCart();
   const [email, setEmail] = useState("");
   const [status, setStatus] = useState<"idle" | "loading" | "done" | "error">("idle");
 
   const find = (slug: string) => products.find((p) => p.slug === slug);
   const firstIn = (category: string) => products.find((p) => p.category === category);
-
-  const bestsellers = (() => {
-    const picked = BESTSELLER_SLUGS.map(find).filter((p): p is Product => Boolean(p));
-    for (const product of products) {
-      if (picked.length >= 5) break;
-      if (!picked.some((p) => p.id === product.id)) picked.push(product);
-    }
-    return picked.slice(0, 5);
-  })();
 
   const newArrivals = (() => {
     const byNewest = [...products].sort(
@@ -249,44 +234,10 @@ export default function HomeView({ products }: HomeViewProps) {
       )}
 
       {/* ---------------------------------------------------------------- */}
-      {/* Bestsellers                                                      */}
-      {/* ---------------------------------------------------------------- */}
-      {bestsellers.length > 0 && (
-        <section className="bg-cream pb-10 md:pb-12">
-          <div className="container-x">
-            <Reveal className="flex flex-col items-center gap-4 sm:flex-row sm:justify-between">
-              <div className="flex items-center gap-3">
-                <span className="flex h-12 w-12 shrink-0 flex-col items-center justify-center rounded-full border-2 border-gold bg-ivory leading-none shadow-[0_8px_18px_-12px_rgba(196,154,82,0.9)]">
-                  <span className="font-display text-[15px] text-maroon">#1</span>
-                  <Star className="h-2.5 w-2.5 fill-gold text-gold" aria-hidden />
-                </span>
-                <h2 className="display-title text-[1.5rem] leading-tight text-maroon sm:text-[1.8rem] lg:text-[2rem]">
-                  Bestsellers at Deepamrit
-                </h2>
-              </div>
-              <Link
-                href="/shop"
-                className="inline-flex items-center gap-1.5 rounded-full bg-maroon px-5 py-2.5 text-[11.5px] font-bold tracking-[0.08em] text-cream uppercase transition-colors hover:bg-espresso"
-              >
-                View All Products
-                <ArrowRight className="h-3.5 w-3.5" aria-hidden />
-              </Link>
-            </Reveal>
-
-            <div className="mt-6 grid grid-cols-2 gap-3 sm:grid-cols-3 lg:grid-cols-5 lg:gap-4">
-              {bestsellers.map((product) => (
-                <BestsellerCard key={product.id} product={product} onAdd={() => addItem(product)} />
-              ))}
-            </div>
-          </div>
-        </section>
-      )}
-
-      {/* ---------------------------------------------------------------- */}
       {/* New arrivals                                                     */}
       {/* ---------------------------------------------------------------- */}
       {newArrivals.length > 0 && (
-        <section className="bg-cream pb-10 md:pb-12">
+        <section className="bg-cream pt-2 pb-10 md:pb-12">
           <div className="container-x">
             <Reveal className="flex flex-col items-center gap-4 sm:flex-row sm:justify-between">
               <div className="flex items-center gap-3">
@@ -614,38 +565,86 @@ export default function HomeView({ products }: HomeViewProps) {
       {/* ---------------------------------------------------------------- */}
       <TrustBadges />
 
-      <section className="relative bg-cream pb-16 md:pb-20">
-        <div className="container-x grid gap-10 lg:grid-cols-[0.8fr_1.2fr] lg:gap-16">
-          <Reveal>
-            <p className="eyebrow">Your questions</p>
-            <h2 className="display-title mt-3 text-[1.65rem] text-espresso sm:text-[2rem]">
+      <section className="relative overflow-hidden bg-cream pt-4 pb-12 md:pt-8 md:pb-16">
+        <div className="pointer-events-none absolute top-12 -left-16 h-[15rem] w-[15rem] opacity-[0.13]">
+          <div className="mandala mandala-soft absolute inset-0" />
+        </div>
+        <div className="pointer-events-none absolute -right-16 bottom-16 h-[15rem] w-[15rem] opacity-[0.13]">
+          <div className="mandala mandala-soft absolute inset-0" />
+        </div>
+
+        <div className="container-x relative">
+          <Reveal className="text-center">
+            <h2 className="display-title text-[1.7rem] text-espresso sm:text-[2rem]">
               Asked often, <em className="text-gleam not-italic">answered simply.</em>
             </h2>
-            <p className="mt-4 max-w-sm text-[13.5px] leading-relaxed text-clay">
-              These are the questions we hear most. Still unsure about something? Message us on WhatsApp — we reply
-              quickly.
+            <p className="mx-auto mt-2 max-w-xl text-[12.5px] leading-relaxed text-clay sm:text-[13px]">
+              Quick answers to common questions about our products and services.
             </p>
-            <Link href="/contact" className="btn btn-outline btn-sm shine mt-5">
-              Ask us anything
-              <ArrowUpRight className="h-3.5 w-3.5" aria-hidden />
-            </Link>
           </Reveal>
 
-          <Reveal delay={0.08}>
-            <div className="divide-y divide-espresso/10 border-y border-espresso/10">
-              {FAQS.map((faq) => (
-                <details key={faq.q} className="faq-item group py-4">
-                  <summary className="flex items-center justify-between gap-5 text-left">
-                    <span className="font-display text-[1.05rem] leading-snug text-espresso transition-colors group-hover:text-saffron sm:text-[1.15rem]">
-                      {faq.q}
+          <Reveal delay={0.08} className="mx-auto mt-5 max-w-4xl space-y-2.5">
+            {FAQS.map((faq) => (
+              <details
+                key={faq.q}
+                className="faq-item group overflow-hidden rounded-xl border border-gold/45 bg-ivory/90 transition-colors hover:border-gold"
+              >
+                <summary className="flex cursor-pointer items-center justify-between gap-4 px-4 py-3 text-left sm:px-5">
+                  <span className="font-display text-[0.98rem] leading-snug font-semibold text-espresso transition-colors group-hover:text-maroon sm:text-[1.05rem]">
+                    {faq.q}
+                  </span>
+                  <span className="faq-chevron flex h-7 w-7 shrink-0 items-center justify-center rounded-full text-maroon transition-transform duration-300">
+                    <ChevronDown className="h-4 w-4" aria-hidden />
+                  </span>
+                </summary>
+                <p className="px-4 pb-3.5 text-[12.5px] leading-relaxed text-clay sm:px-5 sm:pr-12 sm:pb-4">{faq.a}</p>
+              </details>
+            ))}
+          </Reveal>
+
+          <Reveal delay={0.12} className="mx-auto mt-7 max-w-4xl">
+            <div className="flex flex-col items-stretch gap-3 rounded-2xl border border-gold/50 bg-ivory/85 px-4 py-4 shadow-[0_16px_36px_-30px_rgba(43,23,14,0.55)] sm:flex-row sm:items-center sm:justify-between sm:gap-4 sm:px-6">
+              <div className="flex items-center justify-center gap-3 sm:justify-start">
+                <span className="flex h-10 w-10 shrink-0 items-center justify-center rounded-full border border-gold/45 bg-cream text-maroon">
+                  <Headphones className="h-[18px] w-[18px]" aria-hidden />
+                </span>
+                <p className="font-display text-[1.02rem] leading-tight font-semibold text-maroon">
+                  Need Help?
+                  <span className="block text-[0.96rem]">We&apos;re Here for You.</span>
+                </p>
+              </div>
+
+              {settings.contactPhone && (
+                <>
+                  <span className="hidden h-10 w-px bg-gold/35 sm:block" aria-hidden />
+                  <a
+                    href={`tel:${settings.contactPhone.replace(/\s+/g, "")}`}
+                    className="flex items-center justify-center gap-2.5 rounded-xl border border-gold/30 bg-cream/70 px-3 py-2.5 transition-colors hover:border-gold sm:border-0 sm:bg-transparent sm:px-0 sm:py-0"
+                  >
+                    <span className="flex h-9 w-9 shrink-0 items-center justify-center rounded-full bg-maroon text-cream">
+                      <Phone className="h-4 w-4" aria-hidden />
                     </span>
-                    <span className="faq-icon flex h-7 w-7 shrink-0 items-center justify-center rounded-full border border-espresso/15 text-espresso transition-all duration-300">
-                      <Plus className="h-3.5 w-3.5" aria-hidden />
+                    <span className="text-left">
+                      <span className="block text-[13px] font-bold text-espresso">{settings.contactPhone}</span>
+                      <span className="block text-[10px] leading-tight text-clay">(Call / WhatsApp Support)</span>
                     </span>
-                  </summary>
-                  <p className="max-w-2xl pt-2.5 pr-10 text-[13px] leading-relaxed text-clay">{faq.a}</p>
-                </details>
-              ))}
+                  </a>
+                </>
+              )}
+
+              <span className="hidden h-10 w-px bg-gold/35 sm:block" aria-hidden />
+              <a
+                href={`mailto:${settings.contactEmail}`}
+                className="flex items-center justify-center gap-2.5 rounded-xl border border-gold/30 bg-cream/70 px-3 py-2.5 transition-colors hover:border-gold sm:border-0 sm:bg-transparent sm:px-0 sm:py-0"
+              >
+                <span className="flex h-9 w-9 shrink-0 items-center justify-center rounded-full bg-maroon text-cream">
+                  <Mail className="h-4 w-4" aria-hidden />
+                </span>
+                <span className="text-left">
+                  <span className="block text-[13px] font-bold text-espresso">{settings.contactEmail}</span>
+                  <span className="block text-[10px] leading-tight text-clay">(Write to Us Anytime)</span>
+                </span>
+              </a>
             </div>
           </Reveal>
         </div>
